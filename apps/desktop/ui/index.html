@@ -101,7 +101,7 @@ const T = {
   ev:'Evidence "RoughEstimate" means a simple teaching model; the rate is your choice, not a measurement.',
   sres:(g,d,o,m)=>`${g} ${d} (${o}), mean confidence ${m}.`, hit:(r,v)=>` Residue ${r} has confidence ${v}.`,
   warn:' Warning: this DNA does not translate to the same protein as this AlphaFold entry.',
-  note:' The 3D shows the unmodified protein with the changed residue highlighted in green; Use the button below to predict the changed protein's shape. A confidence score is a prediction, not a measurement.',
+  note:' The 3D shows the unmodified protein with the changed residue highlighted in green. Use the button below to predict the changed protein shape. A confidence score is a prediction, not a measurement.',
   no3d:e=>` (3D view unavailable: ${e})`, bands:(a,b,c,d)=>` Of the amino acids: ${a}% very high, ${b}% confident, ${c}% low, ${d}% very low confidence.`,
   geneinfo:(g)=>`Chromosome ${g.chromosome} · UniProt ${g.uniprot}`,
   foot:'Data: Ensembl (GRCh38) and UniProt sequences; AlphaFold Protein Structure Database (EMBL-EBI and Google DeepMind), CC BY 4.0; Mol* viewer (MIT).',
