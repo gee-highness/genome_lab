@@ -11,6 +11,7 @@ tauri-build = { version = "2", features = [] }
 tauri = { version = "2", features = [] }
 serde = { version = "1", features = ["derive"] }
 genome-core = { path = "../../../crates/genome-core" }
+genome-data = { path = "../../../crates/genome-data" }
 
 # Not part of the root workspace: it needs platform GUI libraries.
 [workspace]

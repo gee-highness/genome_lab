@@ -29,3 +29,6 @@ cargo test --all          # core library
 cd apps/desktop/src-tauri && cargo tauri dev   # desktop demo (needs Tauri prerequisites)
 ```
 The desktop shell has not been compiled in CI yet; see `docs/RELEASING.md`.
+
+## Data credits
+Protein structures: AlphaFold Protein Structure Database (EMBL-EBI and Google DeepMind), CC BY 4.0.

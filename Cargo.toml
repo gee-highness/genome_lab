@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/genome-core"]
+members = ["crates/genome-core", "crates/genome-data"]
 # apps/desktop/src-tauri is built separately (needs platform GUI libraries).
 
 [workspace.package]

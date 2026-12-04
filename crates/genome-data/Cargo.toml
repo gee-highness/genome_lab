@@ -1,0 +1,12 @@
+[package]
+name = "genome-data"
+description = "Genome Lab data access: AlphaFold DB structures and confidence"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+ureq = { version = "2", features = ["native-certs"] }

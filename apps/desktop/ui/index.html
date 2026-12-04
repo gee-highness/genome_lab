@@ -14,6 +14,11 @@ code{word-break:break-all}
 <label>New base <select id="base"><option>A</option><option>C</option><option>G</option><option selected>T</option></select></label><br>
 <button id="go">Mutate</button>
 <p id="out" aria-live="polite"></p>
+<h2>Protein structure confidence</h2>
+<label>UniProt accession <input id="acc" size="10" value="P68871"></label> <small>(P68871 = human HBB)</small>
+<canvas id="strip" width="600" height="60" style="width:100%;max-width:600px;display:block" role="img" aria-label="AlphaFold confidence for each amino acid"></canvas>
+<p id="sinfo" aria-live="polite"></p>
+<p><small>Colours: dark blue very high, light blue confident, yellow low, orange very low (AlphaFold pLDDT bands).</small></p>
 <script>
 document.getElementById('go').onclick = async () => {
   const out = document.getElementById('out');
@@ -25,6 +30,26 @@ document.getElementById('go').onclick = async () => {
     out.innerHTML = '';
     for (const t of [r.effect, 'Before: ' + r.protein_before, 'After: ' + r.protein_after]) {
       const d = document.createElement('div'); d.textContent = t; out.appendChild(d); }
+    await showStructure(r);
   } catch (e) { out.textContent = String(e); }
 };
+const COL = v => v > 90 ? '#0053d6' : v > 70 ? '#65cbf3' : v > 50 ? '#ffdb13' : '#ff7d45';
+async function showStructure(r) {
+  const info = document.getElementById('sinfo'), cv = document.getElementById('strip'), cx = cv.getContext('2d');
+  cx.clearRect(0, 0, cv.width, cv.height);
+  try {
+    const s = await window.__TAURI__.core.invoke('structure', { accession: document.getElementById('acc').value, protein: r.protein_before });
+    const n = s.residues.length, w = cv.width / n;
+    s.residues.forEach(([res, v], i) => { cx.fillStyle = COL(v); cx.fillRect(i * w, 14, Math.ceil(w), 30); });
+    let text = (s.gene || '') + ' ' + (s.description || '') + ' (' + (s.organism || '') + '), mean confidence ' + s.mean_plddt.toFixed(1) + '.';
+    if (!s.sequence_matches) text += ' Warning: this DNA does not translate to the same protein as this AlphaFold entry.';
+    if (r.residue) {
+      const hit = s.residues.find(x => x[0] === r.residue);
+      const x = (r.residue - 0.5) * w;
+      cx.fillStyle = '#d4493f'; cx.fillRect(x - 1.5, 4, 3, 52);
+      if (hit) text += ' Changed residue ' + r.residue + ' has confidence ' + hit[1].toFixed(1) + '.';
+    }
+    info.textContent = text + ' ' + s.credit + '. A confidence score is a prediction, not a measurement.';
+  } catch (e) { info.textContent = String(e); }
+}
 </script>
