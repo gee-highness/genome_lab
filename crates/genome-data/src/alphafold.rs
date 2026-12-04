@@ -54,8 +54,12 @@ pub struct Prediction {
 /// Uses the system certificate store (and SSL_CERT_FILE) and honours HTTPS_PROXY,
 /// so it works behind school and corporate proxies.
 fn agent() -> ureq::Agent {
+    agent_with(Duration::from_secs(30))
+}
+
+fn agent_with(timeout: Duration) -> ureq::Agent {
     let mut b = ureq::AgentBuilder::new()
-        .timeout(Duration::from_secs(30))
+        .timeout(timeout)
         .user_agent("genome-lab");
     let env = ["HTTPS_PROXY", "https_proxy", "ALL_PROXY", "all_proxy"]
         .iter()
@@ -138,4 +142,73 @@ pub fn confidence_band(plddt: f32) -> Band {
 pub fn sequence_matches(translated: &str, prediction: &Prediction) -> bool {
     translated == prediction.sequence
         || prediction.sequence.starts_with(translated) && !translated.is_empty()
+}
+
+const ESM_URL: &str = "https://api.esmatlas.com/foldSequence/v1/pdb/";
+/// The public ESMFold service accepts up to this many residues.
+pub const ESMFOLD_MAX: usize = 400;
+
+/// Predict a structure for an arbitrary protein with ESMFold (Meta, public ESM Atlas API).
+/// Only the amino-acid sequence is sent. The result is an approximate prediction: the
+/// B-factor column holds per-residue confidence on a 0 to 1 scale, converted here to 0 to 100.
+pub fn fold_sequence(seq: &str) -> Result<String, DataError> {
+    let seq = seq.trim().to_ascii_uppercase();
+    if seq.len() < 16
+        || seq.len() > ESMFOLD_MAX
+        || !seq.bytes().all(|b| b"ACDEFGHIKLMNPQRSTVWY".contains(&b))
+    {
+        return Err(DataError::Parse(format!(
+            "ESMFold needs 16 to {ESMFOLD_MAX} standard amino acids"
+        )));
+    }
+    let pdb = agent_with(Duration::from_secs(120))
+        .post(ESM_URL)
+        .send_string(&seq)
+        .map_err(|e| DataError::Network(e.to_string()))?
+        .into_string()
+        .map_err(|e| DataError::Network(e.to_string()))?;
+    Ok(scale_confidence(&pdb))
+}
+
+/// ESMFold writes pLDDT as 0 to 1; AlphaFold style is 0 to 100.
+fn scale_confidence(pdb: &str) -> String {
+    let max = pdb
+        .lines()
+        .filter(|l| l.starts_with("ATOM") && l.len() >= 66)
+        .filter_map(|l| l.get(60..66)?.trim().parse::<f32>().ok())
+        .fold(0.0f32, f32::max);
+    if max > 1.5 {
+        return pdb.to_string();
+    }
+    pdb.lines()
+        .map(|l| {
+            if l.starts_with("ATOM") && l.len() >= 66 {
+                if let Some(v) = l.get(60..66).and_then(|x| x.trim().parse::<f32>().ok()) {
+                    return format!("{}{:6.2}{}", &l[..60], v * 100.0, &l[66..]);
+                }
+            }
+            l.to_string()
+        })
+        .collect::<Vec<_>>()
+        .join("\n")
+}
+
+#[cfg(test)]
+mod fold_tests {
+    use super::*;
+    #[test]
+    fn rejects_bad_sequences() {
+        assert!(fold_sequence("MK").is_err());
+        assert!(fold_sequence(&"M".repeat(401)).is_err());
+        assert!(fold_sequence("MVHLTPVEKSAVTALXGKV").is_err());
+    }
+    #[test]
+    fn scales_unit_confidence() {
+        let l = format!(
+            "ATOM  {:>5} {:<4} ALA A{:>4}    {:8.3}{:8.3}{:8.3}{:6.2}{:6.2}",
+            1, " CA ", 1, 0.0, 0.0, 0.0, 1.0, 0.85
+        );
+        let out = scale_confidence(&l);
+        assert_eq!(parse_plddt(&out), vec![(1, 85.0)]);
+    }
 }

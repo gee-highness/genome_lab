@@ -83,11 +83,38 @@ async fn structure(accession: String, protein: String) -> Result<Structure, Stri
     .map_err(|e| e.to_string())?
 }
 
+#[derive(Serialize)]
+struct Folded {
+    mean_plddt: f64,
+    residues: Vec<(u32, f32)>,
+    pdb: String,
+    credit: &'static str,
+}
+
+/// Predict a structure with ESMFold. Sends only the amino-acid sequence, and only when asked.
+#[tauri::command]
+async fn fold(protein: String) -> Result<Folded, String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        let pdb = genome_data::fold_sequence(&protein).map_err(|e| e.to_string())?;
+        let residues = genome_data::parse_plddt(&pdb);
+        let mean = residues.iter().map(|r| r.1 as f64).sum::<f64>() / residues.len().max(1) as f64;
+        Ok(Folded {
+            mean_plddt: mean,
+            residues,
+            pdb,
+            credit: "ESMFold (Meta AI) via the ESM Metagenomic Atlas API; an approximate prediction",
+        })
+    })
+    .await
+    .map_err(|e| e.to_string())?
+}
+
 fn main() {
     tauri::Builder::default()
         .invoke_handler(tauri::generate_handler![
             mutate_one,
             structure,
+            fold,
             list_genes,
             list_factors,
             run_factor,

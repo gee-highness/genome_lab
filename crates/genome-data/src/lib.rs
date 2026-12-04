@@ -5,7 +5,7 @@ mod alphafold;
 mod genes;
 
 pub use alphafold::{
-    confidence_band, fetch_pdb, fetch_prediction, parse_plddt, sequence_matches, Band, DataError,
-    Prediction,
+    confidence_band, fetch_pdb, fetch_prediction, fold_sequence, parse_plddt, sequence_matches,
+    Band, DataError, Prediction, ESMFOLD_MAX,
 };
 pub use genes::{gene, genes, Gene};
