@@ -1,0 +1,23 @@
+# Flatpak manifest (draft). Build with: flatpak-builder --user --install build packaging/flatpak/io.github.gee_highness.GenomeLab.yml
+# Needs a release tarball/deb URL and sha256 filled in once a tagged release exists (see docs/RELEASING.md).
+app-id: io.github.gee_highness.GenomeLab
+runtime: org.gnome.Platform
+runtime-version: '47'
+sdk: org.gnome.Sdk
+command: genome-lab
+finish-args:
+  - --share=network        # AlphaFold DB and optional ESMFold
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+modules:
+  - name: genome-lab
+    buildsystem: simple
+    build-commands:
+      - ar x genome-lab.deb data.tar.gz
+      - tar -xzf data.tar.gz -C /app --strip-components=2 ./usr
+    sources:
+      - type: file
+        url: https://github.com/gee-highness/genome_lab/releases/download/v0.1.0/genome-lab_0.1.0_amd64.deb
+        sha256: REPLACE_WITH_RELEASE_SHA256
+        dest-filename: genome-lab.deb

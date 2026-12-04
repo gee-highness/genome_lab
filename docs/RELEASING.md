@@ -9,3 +9,7 @@ Status: skeleton. Nothing here has been run on a real tag yet.
 
 ## Security note: desktop CSP
 The desktop shell's Content-Security-Policy allows `unsafe-eval` because the bundled Mol* viewer needs it in WebKit. Only bundled local scripts are loaded (no remote scripts, no inline scripts). Tauri adds nonces to the policy, so inline `style=""` attributes are ignored: put styles in the stylesheet. Revisit if Mol* stops needing eval.
+
+## Linux store manifests
+Drafts live in `packaging/flatpak/` and `packaging/snap/`. Both consume the `.deb` from the first tagged release:
+fill in the URL and sha256, then submit to Flathub / the Snap Store. They are untested until a release exists.

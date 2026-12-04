@@ -1,0 +1,20 @@
+# Snap manifest (draft). Build: snapcraft. Uses the Tauri .deb produced by the release workflow.
+name: genome-lab
+base: core22
+version: '0.1.0'
+summary: Open sandbox for exploring and experimenting with genomes
+description: |
+  Genome Lab lets anyone, from a child to a lab scientist, change DNA, apply real-world
+  mutation factors and watch what happens to the protein. Apache-2.0.
+grade: devel
+confinement: strict
+apps:
+  genome-lab:
+    command: usr/bin/genome-lab
+    extensions: [gnome]
+    plugs: [network, home]
+parts:
+  genome-lab:
+    plugin: dump
+    source: https://github.com/gee-highness/genome_lab/releases/download/v0.1.0/genome-lab_0.1.0_amd64.deb
+    source-type: deb

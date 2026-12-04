@@ -20,6 +20,7 @@ small{color:GrayText}
 .legend{display:flex;flex-wrap:wrap;gap:4px 16px;margin:4px 0;font-size:.9rem}
 .sw{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:6px;border:1px solid #0006}
 .top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.p-vh{background:#0053d6}.p-c{background:repeating-linear-gradient(45deg,#65cbf3 0 5px,#000 5px 6px)}.p-l{background:radial-gradient(#000 1px,#ffdb13 1.5px) 0 0/5px 5px}.p-vl{background:repeating-linear-gradient(45deg,#ff7d45 0 4px,#000 4px 5px),repeating-linear-gradient(-45deg,transparent 0 4px,#000 4px 5px)}
 .vh{position:absolute;left:-9999px}
 </style>
 <main>
@@ -135,6 +136,16 @@ if (!T[lang]) lang = 'en';
 const t = (k, ...a) => { const v = T[lang][k]; return typeof v === 'function' ? v(...a) : v; };
 const $ = id => document.getElementById(id);
 const COLORS = {vh:'#0053d6', c:'#65cbf3', l:'#ffdb13', vl:'#ff7d45'};
+const PAT = {};
+function pattern(cx, b) {
+  if (PAT[b]) return PAT[b];
+  const c = document.createElement('canvas'); c.width = c.height = 8; const x = c.getContext('2d');
+  x.fillStyle = COLORS[b]; x.fillRect(0, 0, 8, 8); x.strokeStyle = '#000'; x.fillStyle = '#000'; x.lineWidth = 1.2;
+  if (b === 'c') { x.beginPath(); x.moveTo(0, 8); x.lineTo(8, 0); x.stroke(); }
+  if (b === 'l') { x.fillRect(3, 3, 2, 2); }
+  if (b === 'vl') { x.beginPath(); x.moveTo(0, 0); x.lineTo(8, 8); x.moveTo(0, 8); x.lineTo(8, 0); x.stroke(); }
+  return PAT[b] = cx.createPattern(c, 'repeat');
+}
 const band = v => v > 90 ? 'vh' : v > 70 ? 'c' : v > 50 ? 'l' : 'vl';
 const invoke = (c, a) => {
   if (!window.__TAURI__) return Promise.reject(t('desk'));
@@ -149,7 +160,7 @@ function labels() {
   for (const [id, k] of Object.entries(map)) $(id).textContent = t(k);
   $('evo-intro').firstChild.textContent = t('evoi'); $('evo-chart').setAttribute('aria-label', t('echart'));
   $('strip').setAttribute('aria-label', t('strip')); $('viewer').setAttribute('aria-label', t('viewer'));
-  $('legend').replaceChildren(...['vh','c','l','vl'].map(b => { const s = document.createElement('span'); const sw = document.createElement('span'); sw.className = 'sw'; sw.style.background = COLORS[b]; s.append(sw, t(b)); return s; }));
+  $('legend').replaceChildren(...['vh','c','l','vl'].map(b => { const s = document.createElement('span'); const sw = document.createElement('span'); sw.className = 'sw'; sw.classList.add('p-' + b); s.append(sw, t(b)); return s; }));
   $('facinfo').firstChild.textContent = t('ev');
   showGeneInfo(); showFactorInfo();
 }
@@ -252,7 +263,7 @@ async function showStructure(residue) {
     const g0 = genes[$('gene').selectedIndex], protein = g0 ? g0.protein : '';
     const s = await invoke('structure', { accession: $('acc').value, protein });
     const n = s.residues.length, w = cv.width / n, counts = {vh:0, c:0, l:0, vl:0};
-    s.residues.forEach(([res, v], i) => { const b = band(v); counts[b]++; cx.fillStyle = COLORS[b]; cx.fillRect(i * w, 14, Math.ceil(w), 30); });
+    s.residues.forEach(([res, v], i) => { const b = band(v); counts[b]++; cx.fillStyle = pattern(cx, b); cx.fillRect(i * w, 14, Math.ceil(w), 30); });
     const pct = k => Math.round(100 * counts[k] / n);
     let text = t('sres', s.gene || '', s.description || '', s.organism || '', s.mean_plddt.toFixed(1)) + t('bands', pct('vh'), pct('c'), pct('l'), pct('vl'));
     if (!s.sequence_matches) text += t('warn');
