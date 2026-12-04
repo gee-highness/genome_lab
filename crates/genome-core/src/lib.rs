@@ -3,6 +3,7 @@
 
 mod codon;
 mod edit;
+pub mod evolution;
 pub mod factors;
 mod rng;
 

@@ -99,6 +99,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "genome-cli"
+version = "0.0.1"
+dependencies = [
+ "genome-core",
+]
+
+[[package]]
 name = "genome-core"
 version = "0.0.1"
 

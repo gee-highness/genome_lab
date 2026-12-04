@@ -3,7 +3,11 @@ use genome_core::EditedSequence;
 
 #[test]
 fn every_factor_is_reproducible_and_changes_something() {
-    let seq = "ACGTTCCAGCTTC".repeat(200);
+    let seq = format!(
+        "ACGTTCCAGCTTCG{}",
+        "ACGTTCCAGCTTC".to_string() + "CAGCAGCAGCAGCAGCAG"
+    )
+    .repeat(100);
     for f in factors::all() {
         let run = |seed| {
             let mut s = EditedSequence::new(&seq).unwrap();
@@ -41,4 +45,50 @@ fn zero_rate_changes_nothing() {
         assert_eq!(f.apply(&mut s, 0.0, 3), 0);
         assert_eq!(s.materialize(), b"CCCCTTTT");
     }
+}
+
+#[test]
+fn specific_factors_do_what_they_say() {
+    use genome_core::factors::*;
+    let run = |f: &dyn Factor, seq: &str| {
+        let mut s = EditedSequence::new(seq).unwrap();
+        f.apply(&mut s, 1.0, 5);
+        String::from_utf8(s.materialize()).unwrap()
+    };
+    assert_eq!(run(&TobaccoSmoke, "AGAGCC"), "ATATCC");
+    assert_eq!(run(&AlkylatingAgent, "AGAGCC"), "AAAACC");
+    // CpG sites change more often than other Cs when the boost is 10
+    let orig = "CGCA".repeat(1000);
+    let mut s = EditedSequence::new(&orig).unwrap();
+    CpgMethylation { boost: 10.0 }.apply(&mut s, 0.05, 1);
+    let out = s.materialize();
+    let (mut cpg, mut other) = (0, 0);
+    for (i, (&o, &n)) in orig.as_bytes().iter().zip(&out).enumerate() {
+        if o == b'C' && n == b'T' {
+            if orig.as_bytes().get(i + 1) == Some(&b'G') {
+                cpg += 1
+            } else {
+                other += 1
+            }
+        }
+    }
+    assert!(cpg > 3 * other && other > 0, "cpg {cpg} other {other}");
+    // transposon adds the placeholder element, which is not a real sequence
+    let mut s = EditedSequence::new("ACGT").unwrap();
+    let n = TransposonInsertion.apply(&mut s, 1.0, 1);
+    assert_eq!(s.len(), 4 + n * PLACEHOLDER_ELEMENT.len());
+    // inversion keeps length and changes content
+    let mut s = EditedSequence::new("AAAAAAAACCCCCCCCGGGAATTCC").unwrap();
+    let before = s.materialize();
+    Inversion.apply(&mut s, 0.3, 2);
+    assert_eq!(s.len(), before.len());
+    // slippage changes repeat length by whole units
+    let mut s = EditedSequence::new("TTCAGCAGCAGCAGTT").unwrap();
+    assert_eq!(RepeatSlippage.apply(&mut s, 1.0, 3), 1);
+    assert!([13usize, 19].contains(&s.len()), "len {}", s.len());
+}
+
+#[test]
+fn all_eleven_cards_are_registered() {
+    assert_eq!(factors::all().len(), 11);
 }

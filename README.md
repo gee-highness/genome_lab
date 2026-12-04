@@ -25,7 +25,8 @@ Apache-2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
 
 ## Develop
 ```
-cargo test --all          # core library
+cargo test --all          # core, data and CLI
+cargo run -p genome-cli -- --help
 cd apps/desktop/src-tauri && cargo tauri dev   # desktop demo (needs Tauri prerequisites)
 ```
 The desktop shell type-checks and passes clippy locally and in CI. App icons in `apps/desktop/src-tauri/icons` are placeholders; see `docs/RELEASING.md`.
