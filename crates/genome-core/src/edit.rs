@@ -125,6 +125,28 @@ impl EditedSequence {
         self.edits.pop()
     }
 
+    /// Apply many substitutions at once, validating against the current sequence.
+    /// Returns how many were applied. Nothing is applied if any position or base is invalid.
+    pub fn apply_substitutions(
+        &mut self,
+        subs: impl IntoIterator<Item = (usize, u8)>,
+    ) -> Result<usize, EditError> {
+        let len = self.len();
+        let subs: Vec<_> = subs.into_iter().collect();
+        for &(pos, base) in &subs {
+            check_base(base)?;
+            if pos >= len {
+                return Err(EditError::OutOfRange { pos, len });
+            }
+        }
+        let n = subs.len();
+        self.edits.extend(
+            subs.into_iter()
+                .map(|(pos, base)| Edit::Substitute { pos, base }),
+        );
+        Ok(n)
+    }
+
     /// Apply random point substitutions. Same seed + same input = same result.
     /// `rate` is the chance per base, between 0 and 1.
     pub fn mutate_random(&mut self, rate: f64, seed: u64) -> usize {

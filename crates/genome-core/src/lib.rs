@@ -3,6 +3,7 @@
 
 mod codon;
 mod edit;
+pub mod factors;
 mod rng;
 
 pub use codon::{classify_substitution, translate, Effect};
