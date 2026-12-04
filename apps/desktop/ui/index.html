@@ -49,6 +49,18 @@ small{color:GrayText}
 <p id="facinfo"><small></small></p>
 <div id="fout" class="out" aria-live="polite"></div>
 
+<h2 id="h-evo"></h2>
+<p id="evo-intro"><small></small></p>
+<div class="row">
+<label><span id="l-n"></span><br><input id="evo-n" type="number" min="2" max="100000" value="100"></label>
+<label><span id="l-p0"></span><br><input id="evo-p0" type="number" min="0" max="1" step="0.01" value="0.1"></label>
+<label><span id="l-s"></span><br><input id="evo-s" type="number" min="-1" max="1" step="0.01" value="0.05"></label>
+<label><span id="l-gens"></span><br><input id="evo-gens" type="number" min="1" max="10000" value="200"></label>
+<label><span id="l-eseed"></span><br><input id="evo-seed" type="number" min="0" value="1"></label>
+<button id="evo-run"></button> <button id="evo-many"></button></div>
+<canvas id="evo-chart" width="600" height="160" role="img"></canvas>
+<div id="evo-out" class="out" aria-live="polite"></div>
+
 <h2 id="h-struct"></h2>
 <label><span id="l-acc"></span> <input id="acc" size="10" value="P68871"></label>
 <canvas id="strip" width="600" height="60" role="img"></canvas>
@@ -62,7 +74,12 @@ const T = {
  en: {
   intro:'Change DNA, apply what damages it in real life, and see what happens to the protein. All sequences are real public data; every rate is yours to choose.',
   gene:'Gene', cds:'Coding sequence (A, C, G, T)', pos:'Position (0-based)', base:'New base', go:'Change one letter',
-  hgene:'1. Pick a gene', hone:'2. Change one letter', hfac:'3. Apply a factor', hstruct:'4. Protein structure',
+  hgene:'1. Pick a gene', hone:'2. Change one letter', hfac:'3. Apply a factor',
+  hevo:'4. Evolution', hstruct:'5. Protein structure',
+  evoi:'A variant starts in a small population. Each generation the population is resampled by chance (drift); selection above 0 helps the variant, below 0 hurts it. Simple teaching model (RoughEstimate).',
+  n:'Population size', p0:'Starting frequency (0 to 1)', sel:'Selection (-1 to 1)', gens:'Generations', eseed:'Seed', erun:'Run once', emany:'Run 200 times',
+  echart:'Variant frequency over generations, from 0 to 1',
+  eone:(f,l)=>`After ${l} generations the variant is at ${f}.`, emanyr:(r,fx,ls,m)=>`${r} runs: the variant took over in ${fx}, disappeared in ${ls}; average final frequency ${m}.`,
   fac:'Factor card', rate:'Rate (chance per eligible base)', seed:'Seed (same seed = same result)', runf:'Run factor',
   acc:'UniProt accession', viewer:'3D view of the protein structure',
   strip:'AlphaFold confidence for each amino acid, from first to last',
@@ -83,7 +100,12 @@ const T = {
  es: {
   intro:'Cambia el ADN, aplica lo que lo daña en la vida real y mira qué le pasa a la proteína. Todas las secuencias son datos públicos reales; tú eliges cada tasa.',
   gene:'Gen', cds:'Secuencia codificante (A, C, G, T)', pos:'Posición (desde 0)', base:'Nueva base', go:'Cambiar una letra',
-  hgene:'1. Elige un gen', hone:'2. Cambia una letra', hfac:'3. Aplica un factor', hstruct:'4. Estructura de la proteína',
+  hgene:'1. Elige un gen', hone:'2. Cambia una letra', hfac:'3. Aplica un factor',
+  hevo:'4. Evolución', hstruct:'5. Estructura de la proteína',
+  evoi:'Una variante empieza en una población pequeña. En cada generación la población se remuestrea al azar (deriva); una selección mayor que 0 ayuda a la variante, menor que 0 la perjudica. Modelo didáctico simple (RoughEstimate).',
+  n:'Tamaño de la población', p0:'Frecuencia inicial (0 a 1)', sel:'Selección (-1 a 1)', gens:'Generaciones', eseed:'Semilla', erun:'Ejecutar una vez', emany:'Ejecutar 200 veces',
+  echart:'Frecuencia de la variante por generación, de 0 a 1',
+  eone:(f,l)=>`Tras ${l} generaciones la variante está en ${f}.`, emanyr:(r,fx,ls,m)=>`${r} ejecuciones: la variante se impuso en ${fx}, desapareció en ${ls}; frecuencia final media ${m}.`,
   fac:'Tarjeta de factor', rate:'Tasa (probabilidad por base elegible)', seed:'Semilla (misma semilla = mismo resultado)', runf:'Ejecutar factor',
   acc:'Acceso UniProt', viewer:'Vista 3D de la estructura de la proteína',
   strip:'Confianza de AlphaFold para cada aminoácido, del primero al último',
@@ -117,8 +139,9 @@ let genes = [], factors = [], last = null;
 function labels() {
   document.documentElement.lang = lang; $('lang').value = lang;
   $('intro').textContent = t('intro');
-  const map = {'l-gene':'gene','l-cds':'cds','l-pos':'pos','l-base':'base','go':'go','h-gene':'hgene','h-one':'hone','h-fac':'hfac','h-struct':'hstruct','l-fac':'fac','l-rate':'rate','l-seed':'seed','runf':'runf','l-acc':'acc','foot':'foot'};
+  const map = {'l-gene':'gene','l-cds':'cds','l-pos':'pos','l-base':'base','go':'go','h-gene':'hgene','h-one':'hone','h-fac':'hfac','h-struct':'hstruct','h-evo':'hevo','l-n':'n','l-p0':'p0','l-s':'sel','l-gens':'gens','l-eseed':'eseed','evo-run':'erun','evo-many':'emany','l-fac':'fac','l-rate':'rate','l-seed':'seed','runf':'runf','l-acc':'acc','foot':'foot'};
   for (const [id, k] of Object.entries(map)) $(id).textContent = t(k);
+  $('evo-intro').firstChild.textContent = t('evoi'); $('evo-chart').setAttribute('aria-label', t('echart'));
   $('strip').setAttribute('aria-label', t('strip')); $('viewer').setAttribute('aria-label', t('viewer'));
   $('legend').replaceChildren(...['vh','c','l','vl'].map(b => { const s = document.createElement('span'); const sw = document.createElement('span'); sw.className = 'sw'; sw.style.background = COLORS[b]; s.append(sw, t(b)); return s; }));
   $('facinfo').firstChild.textContent = t('ev');
@@ -141,6 +164,7 @@ async function init() {
   $('gene').onchange();
   $('gene').value = 'HBB'; $('gene').onchange();
   $('go').onclick = mutate; $('runf').onclick = runFactor;
+  $('evo-run').onclick = () => evolve(0); $('evo-many').onclick = () => evolve(200);
 }
 
 async function mutate() {
@@ -152,6 +176,23 @@ async function mutate() {
     line(out, t('before') + ': ' + r.protein_before.slice(0, 60) + (r.protein_before.length > 60 ? '…' : ''));
     line(out, t('after') + ': ' + r.protein_after.slice(0, 60) + (r.protein_after.length > 60 ? '…' : ''));
     await showStructure(r.residue);
+  } catch (e) { out.textContent = String(e); }
+}
+
+
+function evoReq(reps) { return { n: +$('evo-n').value, p0: +$('evo-p0').value, s: +$('evo-s').value, gain: 0, loss: 0, gens: +$('evo-gens').value, seed: +$('evo-seed').value, reps }; }
+async function evolve(reps) {
+  const out = $('evo-out'); out.replaceChildren();
+  try {
+    const r = await invoke('evolve', { req: evoReq(reps) });
+    const c = $('evo-chart'), x = c.getContext('2d'); x.clearRect(0, 0, c.width, c.height);
+    x.strokeStyle = '#888'; x.strokeRect(0.5, 0.5, c.width - 1, c.height - 1);
+    if (reps === 0) {
+      x.strokeStyle = '#0053d6'; x.lineWidth = 2; x.beginPath();
+      r.frequencies.forEach((f, i) => { const px = i / Math.max(1, r.frequencies.length - 1) * (c.width - 4) + 2, py = (1 - f) * (c.height - 4) + 2; i ? x.lineTo(px, py) : x.moveTo(px, py); });
+      x.stroke();
+      line(out, t('eone', r.mean_final_freq.toFixed(2), r.frequencies.length - 1));
+    } else line(out, t('emanyr', r.replicates, r.fixed, r.lost, r.mean_final_freq.toFixed(2)));
   } catch (e) { out.textContent = String(e); }
 }
 

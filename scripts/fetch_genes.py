@@ -7,7 +7,7 @@ Each record stores versions and the fetch date so the data manifest stays honest
 """
 import datetime, json, subprocess, sys
 
-GENES = [("HBB", "P68871"), ("INS", "P01308"), ("TP53", "P04637")]
+GENES = [("HBB", "P68871"), ("INS", "P01308"), ("TP53", "P04637"), ("HBA1", "P69905"), ("KRAS", "P01116"), ("CFTR", "P13569"), ("BRCA1", "P38398"), ("MB", "P02144"), ("GCG", "P01275"), ("PTEN", "P60484")]
 CODON = "FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG"
 IDX = {"T": 0, "C": 1, "A": 2, "G": 3}
 
@@ -31,10 +31,19 @@ for symbol, acc in GENES:
     info = json.loads(get(f"https://rest.ensembl.org/lookup/symbol/homo_sapiens/{symbol}?expand=0;content-type=application/json"))
     enst = info["canonical_transcript"].split(".")[0]
     cds = get(f"https://rest.ensembl.org/sequence/id/{enst}?type=cds;content-type=text/plain").strip().upper()
-    fasta = get(f"https://rest.uniprot.org/uniprotkb/{acc}.fasta")
-    protein = "".join(fasta.splitlines()[1:])
-    if translate(cds) != protein:
-        sys.exit(f"{symbol}: Ensembl CDS does not translate to UniProt {acc}")
+    protein = None
+    # Ensembl's canonical transcript can be a UniProt isoform, so try the isoforms too.
+    for cand in [acc] + [f"{acc}-{i}" for i in range(2, 6)]:
+        try:
+            fasta = get(f"https://rest.uniprot.org/uniprotkb/{cand}.fasta")
+        except subprocess.CalledProcessError:
+            continue
+        pr = "".join(fasta.splitlines()[1:])
+        if translate(cds) == pr:
+            protein = pr
+            break
+    if protein is None:
+        sys.exit(f"{symbol}: Ensembl CDS does not translate to UniProt {acc} or its isoforms")
     genes.append({
         "symbol": symbol,
         "name": info["description"].split(" [")[0],

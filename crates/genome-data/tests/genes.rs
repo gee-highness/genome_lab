@@ -4,7 +4,7 @@ use genome_data::{gene, genes};
 #[test]
 fn every_bundled_cds_translates_to_its_uniprot_protein() {
     let all = genes();
-    assert!(all.len() >= 3);
+    assert!(all.len() >= 10);
     for g in &all {
         assert_eq!(translate(g.cds.as_bytes()), g.protein, "{}", g.symbol);
         assert!(g.cds.bytes().all(|b| b"ACGT".contains(&b)), "{}", g.symbol);
