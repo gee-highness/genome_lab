@@ -4,6 +4,7 @@
 mod alphafold;
 mod genes;
 mod hotspots;
+mod rmsd;
 
 pub use alphafold::{
     confidence_band, fetch_pdb, fetch_prediction, fold_sequence, parse_plddt, sequence_matches,
@@ -11,3 +12,4 @@ pub use alphafold::{
 };
 pub use genes::{gene, genes, Gene};
 pub use hotspots::{dna_change, Hotspot, HOTSPOTS};
+pub use rmsd::ca_rmsd;

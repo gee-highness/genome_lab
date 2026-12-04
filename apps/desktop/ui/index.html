@@ -86,6 +86,7 @@ const T = {
   echart:'Variant frequency over generations, from 0 to 1',
   eone:(f,l)=>`After ${l} generations the variant is at ${f}.`, emanyr:(r,fx,ls,m)=>`${r} runs: the variant took over in ${fx}, disappeared in ${ls}; average final frequency ${m}.`,
   fold:'Predict the changed protein shape', foldnote:'Sends only the amino-acid sequence (400 letters max) to the public ESMFold service. Approximate.', foldnone:'Change the DNA first (steps 2 or 3).', foldbusy:'Folding… this can take a minute.',
+  rmsd:v=>` Shape difference after best overlay: ${v} angstroms (under about 1 is a tiny change; a few or more is a visible change). Predictions are approximate, so small differences can be noise.`, normsd:' The two proteins have different lengths, so they cannot be overlaid.',
   foldres:(a,b,len)=>`Predicted shape of the changed protein (${len} amino acids), mean confidence ${a}; the original folds at ${b} with the same tool. Compare like with like: both come from ESMFold.`, foldbig:'This protein is longer than 400 amino acids, which the public service does not accept.',
   hot:'Try a known cancer hotspot', hotgo:'Apply hotspot', hotsfoot:'Education only, not medical advice.',
   fac:'Factor card', rate:'Rate (chance per eligible base)', seed:'Seed (same seed = same result)', runf:'Run factor',
@@ -115,6 +116,7 @@ const T = {
   echart:'Frecuencia de la variante por generación, de 0 a 1',
   eone:(f,l)=>`Tras ${l} generaciones la variante está en ${f}.`, emanyr:(r,fx,ls,m)=>`${r} ejecuciones: la variante se impuso en ${fx}, desapareció en ${ls}; frecuencia final media ${m}.`,
   fold:'Predecir la forma de la proteína cambiada', foldnote:'Envía solo la secuencia de aminoácidos (máximo 400) al servicio público ESMFold. Aproximado.', foldnone:'Primero cambia el ADN (pasos 2 o 3).', foldbusy:'Plegando… puede tardar un minuto.',
+  rmsd:v=>` Diferencia de forma tras la mejor superposición: ${v} ångström (menos de 1 es un cambio diminuto; unos pocos o más es un cambio visible). Las predicciones son aproximadas, así que las diferencias pequeñas pueden ser ruido.`, normsd:' Las dos proteínas tienen distinta longitud, así que no se pueden superponer.',
   foldres:(a,b,len)=>`Forma predicha de la proteína cambiada (${len} aminoácidos), confianza media ${a}; la original se pliega con ${b} con la misma herramienta. Compara igual con igual: ambas vienen de ESMFold.`, foldbig:'Esta proteína tiene más de 400 aminoácidos, que el servicio público no acepta.',
   hot:'Probar un punto caliente conocido del cáncer', hotgo:'Aplicar', hotsfoot:'Solo educativo, no es consejo médico.',
   fac:'Tarjeta de factor', rate:'Tasa (probabilidad por base elegible)', seed:'Semilla (misma semilla = mismo resultado)', runf:'Ejecutar factor',
@@ -231,7 +233,8 @@ async function foldMutant() {
     const m = await invoke('fold', { protein: last.protein_after });
     const w = await invoke('fold', { protein: last.protein_before });
     await show3d({ pdb: m.pdb, gene: 'mutant' }, null);
-    out.textContent = t('foldres', m.mean_plddt.toFixed(1), w.mean_plddt.toFixed(1), last.protein_after.length) + ' ' + m.credit + '.';
+    const d = await invoke('compare_structures', { a: w.pdb, b: m.pdb });
+    out.textContent = t('foldres', m.mean_plddt.toFixed(1), w.mean_plddt.toFixed(1), last.protein_after.length) + (d == null ? t('normsd') : t('rmsd', d.toFixed(2))) + ' ' + m.credit + '.';
   } catch (e) { out.textContent = String(e); }
 }
 

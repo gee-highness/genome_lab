@@ -136,12 +136,19 @@ fn list_hotspots() -> Vec<HotspotInfo> {
         .collect()
 }
 
+/// Shape difference between two predicted structures (C-alpha RMSD, angstroms), if comparable.
+#[tauri::command]
+fn compare_structures(a: String, b: String) -> Option<f64> {
+    genome_data::ca_rmsd(&a, &b)
+}
+
 fn main() {
     tauri::Builder::default()
         .invoke_handler(tauri::generate_handler![
             mutate_one,
             structure,
             fold,
+            compare_structures,
             list_hotspots,
             list_genes,
             list_factors,
