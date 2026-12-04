@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Genome Lab</title>
+<style>
+:root{color-scheme:light dark;font:16px/1.5 system-ui,sans-serif}
+body{max-width:640px;margin:0 auto;padding:24px 16px}
+input,select,button{font:inherit;padding:8px;margin:4px 0}
+code{word-break:break-all}
+</style>
+<h1>Genome Lab</h1>
+<p>Phase 0 demo: change one DNA letter and see what happens to the protein.</p>
+<label>Coding sequence<br><input id="cds" size="40" value="ATGGTGCATCTGACTCCTGAGGAGAAGTCTGCC"></label><br>
+<label>Position (0-based) <input id="pos" type="number" min="0" value="19"></label>
+<label>New base <select id="base"><option>A</option><option>C</option><option>G</option><option selected>T</option></select></label><br>
+<button id="go">Mutate</button>
+<p id="out" aria-live="polite"></p>
+<script>
+document.getElementById('go').onclick = async () => {
+  const out = document.getElementById('out');
+  try {
+    const r = await window.__TAURI__.core.invoke('mutate_one', {
+      cds: document.getElementById('cds').value,
+      pos: +document.getElementById('pos').value,
+      base: document.getElementById('base').value });
+    out.innerHTML = '';
+    for (const t of [r.effect, 'Before: ' + r.protein_before, 'After: ' + r.protein_after]) {
+      const d = document.createElement('div'); d.textContent = t; out.appendChild(d); }
+  } catch (e) { out.textContent = String(e); }
+};
+</script>

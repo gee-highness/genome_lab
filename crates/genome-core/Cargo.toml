@@ -1,0 +1,9 @@
+[package]
+name = "genome-core"
+description = "Genome Lab simulation core: sequences, edit log, mutation effects"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]

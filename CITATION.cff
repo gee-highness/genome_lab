@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use Genome Lab in research or teaching, please cite it."
+title: "Genome Lab"
+type: software
+license: Apache-2.0
+repository-code: "https://github.com/gee-highness/genome_lab"
+authors:
+  - name: "Genome Lab contributors"

@@ -1,0 +1,10 @@
+//! Genome Lab core: a genome is a reference plus a log of edits ("git for DNA").
+//! Phase 0 scope: store, edit, translate, classify a point mutation, seeded random mutation.
+
+mod codon;
+mod edit;
+mod rng;
+
+pub use codon::{classify_substitution, translate, Effect};
+pub use edit::{Edit, EditError, EditedSequence};
+pub use rng::SplitMix64;
