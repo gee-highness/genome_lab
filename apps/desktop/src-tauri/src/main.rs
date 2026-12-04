@@ -7,7 +7,10 @@ use serde::Serialize;
 struct Result {
     protein_before: String,
     protein_after: String,
-    effect: String,
+    /// Synonymous, Missense, Nonsense, StopLoss or Invalid.
+    kind: &'static str,
+    from: Option<char>,
+    to: Option<char>,
     /// 1-based protein residue affected, if the change alters one.
     residue: Option<usize>,
 }
@@ -39,19 +42,19 @@ fn mutate_one(cds: String, pos: usize, base: String) -> std::result::Result<Resu
         | Effect::StopLoss { codon } => Some(*codon),
         _ => None,
     };
-    let effect = match effect {
-        Effect::Synonymous => "Silent: the protein does not change".to_string(),
-        Effect::Missense { from, to, codon } => {
-            format!("Missense: amino acid {codon} changes from {from} to {to}")
-        }
-        Effect::Nonsense { codon } => format!("Nonsense: protein stops early at {codon}"),
-        Effect::StopLoss { codon } => format!("Stop lost at {codon}: protein gets longer"),
-        Effect::Invalid => "Invalid position or base".to_string(),
+    let (kind, from, to) = match effect {
+        Effect::Synonymous => ("Synonymous", None, None),
+        Effect::Missense { from, to, .. } => ("Missense", Some(from), Some(to)),
+        Effect::Nonsense { .. } => ("Nonsense", None, None),
+        Effect::StopLoss { .. } => ("StopLoss", None, None),
+        Effect::Invalid => ("Invalid", None, None),
     };
     Ok(Result {
         protein_before: translate(&before),
         protein_after: translate(&seq.materialize()),
-        effect,
+        kind,
+        from,
+        to,
         residue,
     })
 }
@@ -78,9 +81,111 @@ async fn structure(accession: String, protein: String) -> std::result::Result<St
     .map_err(|e| e.to_string())?
 }
 
+#[derive(Serialize)]
+struct GeneInfo {
+    symbol: String,
+    name: String,
+    uniprot: String,
+    chromosome: String,
+    cds: String,
+    protein: String,
+}
+
+/// Bundled real genes (Ensembl GRCh38 coding sequences checked against UniProt).
+#[tauri::command]
+fn list_genes() -> Vec<GeneInfo> {
+    genome_data::genes()
+        .into_iter()
+        .map(|g| GeneInfo {
+            symbol: g.symbol,
+            name: g.name,
+            uniprot: g.uniprot,
+            chromosome: g.chromosome,
+            cds: g.cds,
+            protein: g.protein,
+        })
+        .collect()
+}
+
+#[derive(Serialize)]
+struct FactorInfo {
+    id: &'static str,
+    name: &'static str,
+    summary: &'static str,
+    evidence: String,
+}
+
+#[tauri::command]
+fn list_factors() -> Vec<FactorInfo> {
+    genome_core::factors::all()
+        .iter()
+        .map(|f| FactorInfo {
+            id: f.id(),
+            name: f.name(),
+            summary: f.summary(),
+            evidence: format!("{:?}", f.evidence()),
+        })
+        .collect()
+}
+
+#[derive(Serialize)]
+struct FactorRun {
+    changes: usize,
+    length_before: usize,
+    length_after: usize,
+    protein_before: String,
+    protein_after: String,
+    /// First amino acid (1-based) that differs, if any.
+    first_protein_difference: Option<usize>,
+    evidence: String,
+}
+
+/// Apply one factor card to a coding sequence and compare the proteins.
+#[tauri::command]
+fn run_factor(
+    cds: String,
+    factor: String,
+    rate: f64,
+    seed: u64,
+) -> std::result::Result<FactorRun, String> {
+    if !(0.0..=1.0).contains(&rate) {
+        return Err("rate must be between 0 and 1".into());
+    }
+    let card = genome_core::factors::all()
+        .into_iter()
+        .find(|f| f.id() == factor)
+        .ok_or("unknown factor")?;
+    let mut seq = EditedSequence::new(&cds.to_uppercase()).map_err(|e| e.to_string())?;
+    let before = seq.materialize();
+    let changes = card.apply(&mut seq, rate, seed);
+    let after = seq.materialize();
+    let (pb, pa) = (translate(&before), translate(&after));
+    let first = pb
+        .chars()
+        .zip(pa.chars())
+        .position(|(a, b)| a != b)
+        .or_else(|| (pb.len() != pa.len()).then(|| pb.len().min(pa.len())))
+        .map(|i| i + 1);
+    Ok(FactorRun {
+        changes,
+        length_before: before.len(),
+        length_after: after.len(),
+        protein_before: pb,
+        protein_after: pa,
+        first_protein_difference: first,
+        evidence: format!("{:?}", card.evidence()),
+    })
+}
+
 fn main() {
     tauri::Builder::default()
-        .invoke_handler(tauri::generate_handler![mutate_one, structure])
+        .invoke_handler(tauri::generate_handler![
+            mutate_one,
+            structure,
+            list_genes,
+            list_factors,
+            run_factor
+        ])
         .run(tauri::generate_context!())
         .expect("error while running Genome Lab");
 }

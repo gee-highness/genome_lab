@@ -113,6 +113,7 @@ version = "0.0.1"
 name = "genome-data"
 version = "0.0.1"
 dependencies = [
+ "genome-core",
  "serde",
  "serde_json",
  "ureq",

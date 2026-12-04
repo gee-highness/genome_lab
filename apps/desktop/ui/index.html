@@ -4,41 +4,168 @@
 <link rel="stylesheet" href="vendor/molstar/molstar.css">
 <script src="vendor/molstar/molstar.js"></script>
 <style>
-:root{color-scheme:light dark;font:16px/1.5 system-ui,sans-serif}
-body{max-width:760px;margin:0 auto;padding:24px 16px}
-input,select,button{font:inherit;padding:8px;margin:4px 0}
-code{word-break:break-all}
+:root{color-scheme:light dark;font:16px/1.55 system-ui,sans-serif;--line:#8886;--accent:#1f6fdb}
+body{max-width:780px;margin:0 auto;padding:16px 16px 48px}
+h1{margin:.2em 0}h2{margin:1.4em 0 .4em;font-size:1.2rem}
+label{display:inline-block;margin:6px 12px 6px 0}
+input,select,button{font:inherit;padding:8px 10px;min-height:40px;border:1px solid var(--line);border-radius:6px;background:Canvas;color:CanvasText}
+button{cursor:pointer;background:var(--accent);color:#fff;border-color:var(--accent)}
+:focus-visible{outline:3px solid #ffb000;outline-offset:2px}
+#cds{width:100%}
+.row{display:flex;flex-wrap:wrap;align-items:end;gap:4px 8px}
+.out div{margin:2px 0}.mono{font-family:ui-monospace,Menlo,monospace;word-break:break-all}
+small{color:GrayText}
 #strip{width:100%;max-width:600px;display:block}
 #viewer{position:relative;width:100%;height:340px;margin:8px 0;border:1px solid #888}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;margin:4px 0;font-size:.9rem}
+.sw{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:6px;border:1px solid #0006}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.vh{position:absolute;left:-9999px}
 </style>
-<h1>Genome Lab</h1>
-<p>Phase 0 demo: change one DNA letter and see what happens to the protein.</p>
-<label>Coding sequence<br><input id="cds" size="40" value="ATGGTGCATCTGACTCCTGAGGAGAAGTCTGCC"></label><br>
-<label>Position (0-based) <input id="pos" type="number" min="0" value="19"></label>
-<label>New base <select id="base"><option>A</option><option>C</option><option>G</option><option selected>T</option></select></label><br>
-<button id="go">Mutate</button>
-<p id="out" aria-live="polite"></p>
-<h2>Protein structure confidence</h2>
-<label>UniProt accession <input id="acc" size="10" value="P68871"></label> <small>(P68871 = human HBB)</small>
-<canvas id="strip" width="600" height="60" role="img" aria-label="AlphaFold confidence for each amino acid"></canvas>
-<div id="viewer"></div>
+<main>
+<div class="top"><h1 id="title">Genome Lab</h1>
+<label>Language / Idioma <select id="lang"><option value="en">English</option><option value="es">Español</option></select></label></div>
+<p id="intro"></p>
+
+<h2 id="h-gene"></h2>
+<div class="row"><label><span id="l-gene"></span><br><select id="gene"></select></label>
+<span id="geneinfo"></span></div>
+<label for="cds" id="l-cds"></label>
+<textarea id="cds" rows="3" class="mono" style="width:100%"></textarea>
+
+<h2 id="h-one"></h2>
+<div class="row">
+<label><span id="l-pos"></span><br><input id="pos" type="number" min="0" value="19"></label>
+<label><span id="l-base"></span><br><select id="base"><option>A</option><option>C</option><option>G</option><option selected>T</option></select></label>
+<button id="go"></button></div>
+<div id="out" class="out" aria-live="polite"></div>
+
+<h2 id="h-fac"></h2>
+<div class="row">
+<label><span id="l-fac"></span><br><select id="factor"></select></label>
+<label><span id="l-rate"></span><br><input id="rate" type="number" min="0" max="1" step="0.001" value="0.01"></label>
+<label><span id="l-seed"></span><br><input id="seed" type="number" min="0" value="1"></label>
+<button id="runf"></button></div>
+<p id="facinfo"><small></small></p>
+<div id="fout" class="out" aria-live="polite"></div>
+
+<h2 id="h-struct"></h2>
+<label><span id="l-acc"></span> <input id="acc" size="10" value="P68871"></label>
+<canvas id="strip" width="600" height="60" role="img"></canvas>
+<div class="legend" id="legend"></div>
+<div id="viewer" role="region"></div>
 <p id="sinfo" aria-live="polite"></p>
-<p><small>Colours: dark blue very high, light blue confident, yellow low, orange very low (AlphaFold pLDDT bands).</small></p>
+<p><small id="foot"></small></p>
+</main>
 <script>
-document.getElementById('go').onclick = async () => {
-  const out = document.getElementById('out');
-  try {
-    const r = await window.__TAURI__.core.invoke('mutate_one', {
-      cds: document.getElementById('cds').value,
-      pos: +document.getElementById('pos').value,
-      base: document.getElementById('base').value });
-    out.innerHTML = '';
-    for (const t of [r.effect, 'Before: ' + r.protein_before, 'After: ' + r.protein_after]) {
-      const d = document.createElement('div'); d.textContent = t; out.appendChild(d); }
-    await showStructure(r);
-  } catch (e) { out.textContent = String(e); }
+const T = {
+ en: {
+  intro:'Change DNA, apply what damages it in real life, and see what happens to the protein. All sequences are real public data; every rate is yours to choose.',
+  gene:'Gene', cds:'Coding sequence (A, C, G, T)', pos:'Position (0-based)', base:'New base', go:'Change one letter',
+  hgene:'1. Pick a gene', hone:'2. Change one letter', hfac:'3. Apply a factor', hstruct:'4. Protein structure',
+  fac:'Factor card', rate:'Rate (chance per eligible base)', seed:'Seed (same seed = same result)', runf:'Run factor',
+  acc:'UniProt accession', viewer:'3D view of the protein structure',
+  strip:'AlphaFold confidence for each amino acid, from first to last',
+  vh:'Very high (over 90)', c:'Confident (70 to 90)', l:'Low (50 to 70)', vl:'Very low (under 50)',
+  silent:'Silent: the protein does not change', miss:(c,a,b)=>`Missense: amino acid ${c} changes from ${a} to ${b}`,
+  nons:c=>`Nonsense: the protein stops early at amino acid ${c}`, loss:c=>`Stop lost at ${c}: the protein gets longer`, invalid:'Invalid position or base',
+  before:'Before', after:'After',
+  fres:(n,lb,la,ev)=>`${n} change(s). DNA length ${lb} to ${la}. Evidence: ${ev}.`,
+  fdiff:i=>`Protein first differs at amino acid ${i}.`, fsame:'The protein is unchanged.',
+  ev:'Evidence "RoughEstimate" means a simple teaching model; the rate is your choice, not a measurement.',
+  sres:(g,d,o,m)=>`${g} ${d} (${o}), mean confidence ${m}.`, hit:(r,v)=>` Residue ${r} has confidence ${v}.`,
+  warn:' Warning: this DNA does not translate to the same protein as this AlphaFold entry.',
+  note:' The 3D shows the unmodified protein with the changed residue highlighted in green; Genome Lab does not predict the mutant shape yet. A confidence score is a prediction, not a measurement.',
+  no3d:e=>` (3D view unavailable: ${e})`, bands:(a,b,c,d)=>` Of the amino acids: ${a}% very high, ${b}% confident, ${c}% low, ${d}% very low confidence.`,
+  geneinfo:(g)=>`Chromosome ${g.chromosome} · UniProt ${g.uniprot}`,
+  foot:'Data: Ensembl (GRCh38) and UniProt sequences; AlphaFold Protein Structure Database (EMBL-EBI and Google DeepMind), CC BY 4.0; Mol* viewer (MIT).',
+  desk:'This demo needs the Genome Lab desktop app.'},
+ es: {
+  intro:'Cambia el ADN, aplica lo que lo daña en la vida real y mira qué le pasa a la proteína. Todas las secuencias son datos públicos reales; tú eliges cada tasa.',
+  gene:'Gen', cds:'Secuencia codificante (A, C, G, T)', pos:'Posición (desde 0)', base:'Nueva base', go:'Cambiar una letra',
+  hgene:'1. Elige un gen', hone:'2. Cambia una letra', hfac:'3. Aplica un factor', hstruct:'4. Estructura de la proteína',
+  fac:'Tarjeta de factor', rate:'Tasa (probabilidad por base elegible)', seed:'Semilla (misma semilla = mismo resultado)', runf:'Ejecutar factor',
+  acc:'Acceso UniProt', viewer:'Vista 3D de la estructura de la proteína',
+  strip:'Confianza de AlphaFold para cada aminoácido, del primero al último',
+  vh:'Muy alta (más de 90)', c:'Confiable (70 a 90)', l:'Baja (50 a 70)', vl:'Muy baja (menos de 50)',
+  silent:'Silencioso: la proteína no cambia', miss:(c,a,b)=>`Cambio de sentido: el aminoácido ${c} pasa de ${a} a ${b}`,
+  nons:c=>`Sin sentido: la proteína se corta en el aminoácido ${c}`, loss:c=>`Se pierde el codón de parada en ${c}: la proteína se alarga`, invalid:'Posición o base no válida',
+  before:'Antes', after:'Después',
+  fres:(n,lb,la,ev)=>`${n} cambio(s). Longitud del ADN de ${lb} a ${la}. Evidencia: ${ev}.`,
+  fdiff:i=>`La proteína difiere por primera vez en el aminoácido ${i}.`, fsame:'La proteína no cambia.',
+  ev:'Evidencia "RoughEstimate" significa un modelo didáctico simple; la tasa la eliges tú, no es una medición.',
+  sres:(g,d,o,m)=>`${g} ${d} (${o}), confianza media ${m}.`, hit:(r,v)=>` El residuo ${r} tiene confianza ${v}.`,
+  warn:' Aviso: este ADN no se traduce en la misma proteína que esta entrada de AlphaFold.',
+  note:' La vista 3D muestra la proteína sin modificar con el residuo cambiado resaltado en verde; Genome Lab aún no predice la forma mutante. Una puntuación de confianza es una predicción, no una medición.',
+  no3d:e=>` (vista 3D no disponible: ${e})`, bands:(a,b,c,d)=>` De los aminoácidos: ${a}% confianza muy alta, ${b}% confiable, ${c}% baja, ${d}% muy baja.`,
+  geneinfo:(g)=>`Cromosoma ${g.chromosome} · UniProt ${g.uniprot}`,
+  foot:'Datos: secuencias de Ensembl (GRCh38) y UniProt; AlphaFold Protein Structure Database (EMBL-EBI y Google DeepMind), CC BY 4.0; visor Mol* (MIT).',
+  desk:'Esta demostración necesita la aplicación de escritorio de Genome Lab.'}
 };
-const COL = v => v > 90 ? '#0053d6' : v > 70 ? '#65cbf3' : v > 50 ? '#ffdb13' : '#ff7d45';
+let lang = 'en'; try { lang = localStorage.getItem('gl-lang') || (navigator.language || 'en').slice(0,2); } catch (e) {}
+if (!T[lang]) lang = 'en';
+const t = (k, ...a) => { const v = T[lang][k]; return typeof v === 'function' ? v(...a) : v; };
+const $ = id => document.getElementById(id);
+const COLORS = {vh:'#0053d6', c:'#65cbf3', l:'#ffdb13', vl:'#ff7d45'};
+const band = v => v > 90 ? 'vh' : v > 70 ? 'c' : v > 50 ? 'l' : 'vl';
+const invoke = (c, a) => {
+  if (!window.__TAURI__) return Promise.reject(t('desk'));
+  return window.__TAURI__.core.invoke(c, a);
+};
+let genes = [], factors = [], last = null;
+
+function labels() {
+  document.documentElement.lang = lang; $('lang').value = lang;
+  $('intro').textContent = t('intro');
+  const map = {'l-gene':'gene','l-cds':'cds','l-pos':'pos','l-base':'base','go':'go','h-gene':'hgene','h-one':'hone','h-fac':'hfac','h-struct':'hstruct','l-fac':'fac','l-rate':'rate','l-seed':'seed','runf':'runf','l-acc':'acc','foot':'foot'};
+  for (const [id, k] of Object.entries(map)) $(id).textContent = t(k);
+  $('strip').setAttribute('aria-label', t('strip')); $('viewer').setAttribute('aria-label', t('viewer'));
+  $('legend').replaceChildren(...['vh','c','l','vl'].map(b => { const s = document.createElement('span'); const sw = document.createElement('span'); sw.className = 'sw'; sw.style.background = COLORS[b]; s.append(sw, t(b)); return s; }));
+  $('facinfo').firstChild.textContent = t('ev');
+  showGeneInfo(); showFactorInfo();
+}
+function showGeneInfo() { const g = genes[$('gene').selectedIndex]; $('geneinfo').textContent = g ? t('geneinfo', g) : ''; }
+function showFactorInfo() { const f = factors[$('factor').selectedIndex]; if (f) $('facinfo').firstChild.textContent = f.summary + ' ' + t('ev'); }
+function line(parent, text) { const d = document.createElement('div'); d.textContent = text; parent.appendChild(d); }
+
+async function init() {
+  labels();
+  $('lang').onchange = e => { lang = e.target.value; try { localStorage.setItem('gl-lang', lang); } catch (x) {} labels(); };
+  try {
+    genes = await invoke('list_genes'); factors = await invoke('list_factors');
+  } catch (e) { $('out').textContent = String(e); return; }
+  $('gene').replaceChildren(...genes.map(g => new Option(`${g.symbol} · ${g.name}`, g.symbol)));
+  $('factor').replaceChildren(...factors.map(f => new Option(f.name, f.id)));
+  $('gene').onchange = () => { const g = genes[$('gene').selectedIndex]; $('cds').value = g.cds; $('acc').value = g.uniprot; last = null; showGeneInfo(); };
+  $('factor').onchange = showFactorInfo;
+  $('gene').onchange();
+  $('gene').value = 'HBB'; $('gene').onchange();
+  $('go').onclick = mutate; $('runf').onclick = runFactor;
+}
+
+async function mutate() {
+  const out = $('out'); out.replaceChildren();
+  try {
+    const r = await invoke('mutate_one', { cds: $('cds').value, pos: +$('pos').value, base: $('base').value });
+    last = r;
+    line(out, r.kind === 'Synonymous' ? t('silent') : r.kind === 'Missense' ? t('miss', r.residue, r.from, r.to) : r.kind === 'Nonsense' ? t('nons', r.residue) : r.kind === 'StopLoss' ? t('loss', r.residue) : t('invalid'));
+    line(out, t('before') + ': ' + r.protein_before.slice(0, 60) + (r.protein_before.length > 60 ? '…' : ''));
+    line(out, t('after') + ': ' + r.protein_after.slice(0, 60) + (r.protein_after.length > 60 ? '…' : ''));
+    await showStructure(r.residue);
+  } catch (e) { out.textContent = String(e); }
+}
+
+async function runFactor() {
+  const out = $('fout'); out.replaceChildren();
+  try {
+    const r = await invoke('run_factor', { cds: $('cds').value, factor: $('factor').value, rate: +$('rate').value, seed: +$('seed').value });
+    line(out, t('fres', r.changes, r.length_before, r.length_after, r.evidence));
+    line(out, r.first_protein_difference ? t('fdiff', r.first_protein_difference) : t('fsame'));
+    last = { protein_before: r.protein_before };
+    await showStructure(r.first_protein_difference);
+  } catch (e) { out.textContent = String(e); }
+}
+
 let viewerPromise = null;
 function getViewer() {
   viewerPromise ||= molstar.Viewer.create('viewer', {
@@ -57,23 +184,25 @@ async function show3d(s, residue) {
   if (residue) v.structureInteractivity({ elements: { auth_seq_id: residue }, action: 'select' });
   v.plugin.managers.camera.reset();
 }
-async function showStructure(r) {
-  const info = document.getElementById('sinfo'), cv = document.getElementById('strip'), cx = cv.getContext('2d');
+async function showStructure(residue) {
+  const info = $('sinfo'), cv = $('strip'), cx = cv.getContext('2d');
   cx.clearRect(0, 0, cv.width, cv.height);
   try {
-    const s = await window.__TAURI__.core.invoke('structure', { accession: document.getElementById('acc').value, protein: r.protein_before });
-    const n = s.residues.length, w = cv.width / n;
-    s.residues.forEach(([res, v], i) => { cx.fillStyle = COL(v); cx.fillRect(i * w, 14, Math.ceil(w), 30); });
-    let text = (s.gene || '') + ' ' + (s.description || '') + ' (' + (s.organism || '') + '), mean confidence ' + s.mean_plddt.toFixed(1) + '.';
-    if (!s.sequence_matches) text += ' Warning: this DNA does not translate to the same protein as this AlphaFold entry.';
-    if (r.residue) {
-      const hit = s.residues.find(x => x[0] === r.residue);
-      const x = (r.residue - 0.5) * w;
-      cx.fillStyle = '#d4493f'; cx.fillRect(x - 1.5, 4, 3, 52);
-      if (hit) text += ' Changed residue ' + r.residue + ' has confidence ' + hit[1].toFixed(1) + '.';
+    const g0 = genes[$('gene').selectedIndex], protein = g0 ? g0.protein : '';
+    const s = await invoke('structure', { accession: $('acc').value, protein });
+    const n = s.residues.length, w = cv.width / n, counts = {vh:0, c:0, l:0, vl:0};
+    s.residues.forEach(([res, v], i) => { const b = band(v); counts[b]++; cx.fillStyle = COLORS[b]; cx.fillRect(i * w, 14, Math.ceil(w), 30); });
+    const pct = k => Math.round(100 * counts[k] / n);
+    let text = t('sres', s.gene || '', s.description || '', s.organism || '', s.mean_plddt.toFixed(1)) + t('bands', pct('vh'), pct('c'), pct('l'), pct('vl'));
+    if (!s.sequence_matches) text += t('warn');
+    if (residue) {
+      const hit = s.residues.find(x => x[0] === residue);
+      cx.fillStyle = '#d4493f'; cx.fillRect((residue - 0.5) * w - 1.5, 4, 3, 52);
+      if (hit) text += t('hit', residue, hit[1].toFixed(1));
     }
-    try { await show3d(s, r.residue); } catch (e) { text += ' (3D view unavailable: ' + e + ')'; }
-    info.textContent = text + ' ' + s.credit + '. The 3D shows the unmodified protein with the changed residue highlighted in green; Genome Lab does not predict the mutant shape yet. A confidence score is a prediction, not a measurement.';
+    try { await show3d(s, residue); } catch (e) { text += t('no3d', e); }
+    info.textContent = text + ' ' + s.credit + '.' + t('note');
   } catch (e) { info.textContent = String(e); }
 }
+init();
 </script>
