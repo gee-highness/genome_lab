@@ -411,7 +411,7 @@ if(row){row.classList.add('you');var s=row.querySelector('.os');s.insertAdjacent
   mo.observe(document.body, { childList: true, subtree: true, characterData: true });
   btn.onclick = function(){ setLang(lang === 'es' ? 'en' : 'es'); };
   var saved = null; try { saved = localStorage.getItem('gl-lang'); } catch (e) {}
-  if (saved === 'es' || (!saved && /^es/i.test(navigator.language || ''))) setLang('es');
+  if (saved === 'es') setLang('es');
 })();
 </script>
 </body>
