@@ -28,7 +28,7 @@ Apache-2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
 cargo test --all          # core library
 cd apps/desktop/src-tauri && cargo tauri dev   # desktop demo (needs Tauri prerequisites)
 ```
-The desktop shell has not been compiled in CI yet; see `docs/RELEASING.md`.
+The desktop shell type-checks and passes clippy locally and in CI. App icons in `apps/desktop/src-tauri/icons` are placeholders; see `docs/RELEASING.md`.
 
 ## Data credits
 Protein structures: AlphaFold Protein Structure Database (EMBL-EBI and Google DeepMind), CC BY 4.0.
