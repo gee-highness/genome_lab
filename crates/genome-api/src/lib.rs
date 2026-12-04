@@ -1,0 +1,222 @@
+//! One place for the operations every front end needs, so desktop, web and tests agree.
+//! No network access here: it is safe to compile to WebAssembly.
+
+use genome_core::evolution::{replicate, simulate, EvolutionParams};
+use genome_core::{classify_substitution, factors, translate, Edit, EditedSequence, Effect};
+use serde::{Deserialize, Serialize};
+
+#[derive(Serialize)]
+pub struct FactorInfo {
+    pub id: &'static str,
+    pub name: &'static str,
+    pub summary: &'static str,
+    pub evidence: String,
+}
+
+pub fn list_factors() -> Vec<FactorInfo> {
+    factors::all()
+        .iter()
+        .map(|f| FactorInfo {
+            id: f.id(),
+            name: f.name(),
+            summary: f.summary(),
+            evidence: format!("{:?}", f.evidence()),
+        })
+        .collect()
+}
+
+#[derive(Serialize)]
+pub struct MutationResult {
+    pub protein_before: String,
+    pub protein_after: String,
+    /// Synonymous, Missense, Nonsense, StopLoss or Invalid.
+    pub kind: &'static str,
+    pub from: Option<char>,
+    pub to: Option<char>,
+    /// 1-based protein residue affected, if the change alters one.
+    pub residue: Option<usize>,
+}
+
+/// Change one letter of a coding sequence and describe the effect on the protein.
+pub fn mutate_one(cds: &str, pos: usize, base: &str) -> Result<MutationResult, String> {
+    let b = base.bytes().next().ok_or("choose a base")?;
+    let mut seq = EditedSequence::new(&cds.to_uppercase()).map_err(|e| e.to_string())?;
+    let before = seq.materialize();
+    let effect = classify_substitution(&before, pos, b);
+    seq.apply(Edit::Substitute { pos, base: b })
+        .map_err(|e| e.to_string())?;
+    let residue = match &effect {
+        Effect::Missense { codon, .. }
+        | Effect::Nonsense { codon }
+        | Effect::StopLoss { codon } => Some(*codon),
+        _ => None,
+    };
+    let (kind, from, to) = match effect {
+        Effect::Synonymous => ("Synonymous", None, None),
+        Effect::Missense { from, to, .. } => ("Missense", Some(from), Some(to)),
+        Effect::Nonsense { .. } => ("Nonsense", None, None),
+        Effect::StopLoss { .. } => ("StopLoss", None, None),
+        Effect::Invalid => ("Invalid", None, None),
+    };
+    Ok(MutationResult {
+        protein_before: translate(&before),
+        protein_after: translate(&seq.materialize()),
+        kind,
+        from,
+        to,
+        residue,
+    })
+}
+
+#[derive(Serialize)]
+pub struct FactorRun {
+    pub changes: usize,
+    pub length_before: usize,
+    pub length_after: usize,
+    pub protein_before: String,
+    pub protein_after: String,
+    /// First amino acid (1-based) that differs, if any.
+    pub first_protein_difference: Option<usize>,
+    pub evidence: String,
+}
+
+/// Apply one factor card to a coding sequence and compare the proteins.
+pub fn run_factor(cds: &str, factor: &str, rate: f64, seed: u64) -> Result<FactorRun, String> {
+    if !(0.0..=1.0).contains(&rate) {
+        return Err("rate must be between 0 and 1".into());
+    }
+    let card = factors::all()
+        .into_iter()
+        .find(|f| f.id() == factor)
+        .ok_or("unknown factor")?;
+    let mut seq = EditedSequence::new(&cds.to_uppercase()).map_err(|e| e.to_string())?;
+    let before = seq.materialize();
+    let changes = card.apply(&mut seq, rate, seed);
+    let after = seq.materialize();
+    let (pb, pa) = (translate(&before), translate(&after));
+    let first = pb
+        .chars()
+        .zip(pa.chars())
+        .position(|(a, b)| a != b)
+        .or_else(|| (pb.len() != pa.len()).then(|| pb.len().min(pa.len())))
+        .map(|i| i + 1);
+    Ok(FactorRun {
+        changes,
+        length_before: before.len(),
+        length_after: after.len(),
+        protein_before: pb,
+        protein_after: pa,
+        first_protein_difference: first,
+        evidence: format!("{:?}", card.evidence()),
+    })
+}
+
+#[derive(Deserialize)]
+#[serde(default)]
+pub struct EvolveRequest {
+    pub n: u32,
+    pub p0: f64,
+    pub s: f64,
+    pub gain: f64,
+    pub loss: f64,
+    pub gens: u32,
+    pub seed: u64,
+    /// 0 = one run with its history; more = summary over that many runs.
+    pub reps: u32,
+}
+
+impl Default for EvolveRequest {
+    fn default() -> Self {
+        Self {
+            n: 100,
+            p0: 0.1,
+            s: 0.0,
+            gain: 0.0,
+            loss: 0.0,
+            gens: 200,
+            seed: 1,
+            reps: 0,
+        }
+    }
+}
+
+#[derive(Serialize)]
+pub struct EvolveResult {
+    /// Variant frequency per generation (one-run mode only).
+    pub frequencies: Vec<f64>,
+    pub replicates: u32,
+    pub fixed: u32,
+    pub lost: u32,
+    pub mean_final_freq: f64,
+}
+
+pub fn evolve(r: &EvolveRequest) -> Result<EvolveResult, String> {
+    let p = EvolutionParams {
+        pop_size: r.n,
+        initial_freq: r.p0,
+        selection: r.s,
+        mutation_gain: r.gain,
+        mutation_loss: r.loss,
+    };
+    if r.reps > 0 {
+        let s = replicate(&p, r.gens, r.reps, r.seed)?;
+        Ok(EvolveResult {
+            frequencies: vec![],
+            replicates: s.replicates,
+            fixed: s.fixed,
+            lost: s.lost,
+            mean_final_freq: s.mean_final_freq,
+        })
+    } else {
+        let f = simulate(&p, r.gens, r.seed)?;
+        let last = *f.last().expect("generation 0 exists");
+        Ok(EvolveResult {
+            replicates: 1,
+            fixed: (last >= 1.0) as u32,
+            lost: (last <= 0.0) as u32,
+            mean_final_freq: last,
+            frequencies: f,
+        })
+    }
+}
+
+#[derive(Deserialize)]
+#[serde(tag = "op", rename_all = "snake_case")]
+enum Request {
+    Factors,
+    MutateOne {
+        cds: String,
+        pos: usize,
+        base: String,
+    },
+    RunFactor {
+        cds: String,
+        factor: String,
+        rate: f64,
+        seed: u64,
+    },
+    Evolve(EvolveRequest),
+}
+
+fn to_json<T: Serialize>(r: Result<T, String>) -> String {
+    match r {
+        Ok(v) => serde_json::json!({ "ok": v }).to_string(),
+        Err(e) => serde_json::json!({ "error": e }).to_string(),
+    }
+}
+
+/// JSON in, JSON out: `{"op":"run_factor",...}` gives `{"ok":...}` or `{"error":"..."}`.
+pub fn handle(request_json: &str) -> String {
+    match serde_json::from_str::<Request>(request_json) {
+        Err(e) => to_json::<()>(Err(format!("bad request: {e}"))),
+        Ok(Request::Factors) => to_json(Ok(list_factors())),
+        Ok(Request::MutateOne { cds, pos, base }) => to_json(mutate_one(&cds, pos, &base)),
+        Ok(Request::RunFactor {
+            cds,
+            factor,
+            rate,
+            seed,
+        }) => to_json(run_factor(&cds, &factor, rate, seed)),
+        Ok(Request::Evolve(r)) => to_json(evolve(&r)),
+    }
+}

@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/genome-core", "crates/genome-data", "crates/genome-cli"]
+members = ["crates/genome-core", "crates/genome-data", "crates/genome-cli", "crates/genome-api", "crates/genome-wasm"]
 # apps/desktop/src-tauri is built separately (needs platform GUI libraries).
 
 [workspace.package]
@@ -8,3 +8,7 @@ version = "0.0.1"
 edition = "2021"
 license = "Apache-2.0"
 repository = "https://github.com/gee-highness/genome_lab"
+
+[profile.release]
+opt-level = "s"
+lto = true

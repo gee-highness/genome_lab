@@ -2,7 +2,7 @@
 
 An open-source sandbox for genomes. Load real genomes, change a letter, a gene or the environment, and follow the effect from DNA to protein to cell to body to population. Built to be playable by a child and useful to a lab.
 
-**Status:** early skeleton. A tested Rust core (`crates/genome-core`) and a Tauri desktop shell with a one-gene demo (`apps/desktop`). No installers are released yet.
+**Status:** early development. Tested Rust core (11 factor cards, evolution model), real gene data, AlphaFold lookup, command-line tool, WebAssembly build, a Tauri desktop demo with a 3D protein viewer, and a website. No installers are released yet.
 
 ## Planned platforms
 Windows, macOS, Linux, Android, iOS and web (one shared Rust core, Tauri shell).
@@ -12,7 +12,8 @@ Windows, macOS, Linux, Android, iOS and web (one shared Rust core, Tauri shell).
 - [Cancer Lab plan](docs/CANCER_PLAN.md)
 - [Human build plan](docs/HUMAN_PLAN.md)
 - [Original idea](docs/VISION.md)
-- Website concept: [`site/index.html`](site/index.html)
+- [Data manifest](docs/DATA_MANIFEST.md) and [accessibility audit](docs/ACCESSIBILITY.md)
+- Website: [`site/`](site/index.html), with an in-browser demo (WebAssembly) built by the Pages workflow
 
 ## Contributing
 Pull requests are welcome. Start with the plans in `docs/`, pick a small task and open an issue first for anything large. See `CONTRIBUTING.md`.

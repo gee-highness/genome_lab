@@ -1,5 +1,11 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Genome Lab is an open-source sandbox for genomes: change DNA, apply real-world mutation processes and watch the effect on proteins and populations.">
 <title>Genome Lab</title>
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 /* Concept: a lab bench at night. The four DNA bases (A C G T) are the only accent colours, used as data marks. */
@@ -88,12 +94,25 @@ footer{padding:36px 0 56px;border-top:1px solid var(--line);color:var(--muted);f
   .road>div{border-left:0;border-top:1px solid var(--line)}.road>div:first-child{border-top:0}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:8px;background:var(--panel);padding:8px 12px;z-index:9;border:1px solid var(--line)}
+.demo{margin-top:26px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;min-width:0}
+.demo .ctl{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+.demo label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;color:var(--muted)}
+.demo input,.demo select{font:400 .95rem var(--f-body);padding:9px 10px;min-height:40px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);max-width:100%}
+.demo input[type=number]{width:7.5em}
+.demo .res{margin-top:14px;font:400 .88rem var(--f-mono);color:var(--fg);overflow-wrap:anywhere}
+.demo .res div{margin:3px 0}
+.demo svg{width:100%;height:120px;display:block;margin-top:12px;background:var(--soft);border-radius:8px}
+.demo h3{margin-bottom:12px}.demo hr{border:0;border-top:1px solid var(--line);margin:22px 0}
+.langsw{font:500 .85rem var(--f-body);background:none;border:1px solid var(--line);border-radius:8px;padding:6px 10px;color:var(--fg);cursor:pointer}
 </style>
-
+</head>
+<body>
+<a class="skip" href="#zoom">Skip to content</a>
 <div class="wrap">
 <nav>
   <a class="brand" href="#top"><span class="bases" aria-hidden="true"><i style="background:var(--a)"></i><i style="background:var(--c)"></i><i style="background:var(--g)"></i><i style="background:var(--t)"></i></span>Genome Lab</a>
-  <div class="links"><a href="#zoom">Zoom</a><a href="#modes">Modes</a><a href="#modules">Modules</a><a href="#download">Download</a><a href="#contribute">Contribute</a></div>
+  <div class="links"><a href="#zoom">Zoom</a><a href="#try">Try it</a><a href="#modes">Modes</a><a href="#modules">Modules</a><a href="#download">Download</a><a href="#contribute">Contribute</a><button class="langsw" id="langsw" type="button" aria-label="Language">ES</button></div>
 </nav>
 
 <header class="hero" id="top">
@@ -105,7 +124,7 @@ footer{padding:36px 0 56px;border-top:1px solid var(--line);color:var(--muted);f
       <a class="btn primary" href="#download" id="heroDl">Download Genome Lab</a>
       <a class="btn" href="https://github.com/gee-highness/genome_lab">View the code on GitHub</a>
     </div>
-    <p class="note">Free and open source under Apache-2.0. Windows, macOS, Linux, Android, iOS and the web. Concept page: installers are not released yet.</p>
+    <p class="note">Free and open source under Apache-2.0. Windows, macOS, Linux, Android, iOS and the web. Early development: installers are not released yet.</p>
   </div>
   <div class="helixbox">
     <canvas id="helix" aria-label="Animated DNA double helix with the four bases A, C, G and T in four colours" role="img"></canvas>
@@ -128,10 +147,40 @@ footer{padding:36px 0 56px;border-top:1px solid var(--line);color:var(--muted);f
   </div>
 </section>
 
+<section id="try">
+  <p class="eyebrow">Try it now</p>
+  <h2>Run a real gene through the real engine</h2>
+  <p class="sub">This is Genome Lab's core running in your browser as WebAssembly (about 250 KB). Nothing is uploaded. The sequence is the real human HBB coding sequence from Ensembl, checked against UniProt.</p>
+  <div class="demo">
+    <h3>Apply a factor to HBB</h3>
+    <div class="ctl">
+      <label for="d-factor">Factor card<select id="d-factor"></select></label>
+      <label for="d-rate">Rate per eligible base<input id="d-rate" type="number" min="0" max="1" step="0.001" value="0.01"></label>
+      <label for="d-seed">Seed<input id="d-seed" type="number" min="0" value="1"></label>
+      <button class="btn primary" id="d-run" type="button">Apply factor</button>
+    </div>
+    <p class="note" id="d-fsum"></p>
+    <div class="res" id="d-out" aria-live="polite"></div>
+    <hr>
+    <h3>Evolve a population</h3>
+    <div class="ctl">
+      <label for="e-n">Individuals<input id="e-n" type="number" min="1" value="200"></label>
+      <label for="e-p0">Starting share<input id="e-p0" type="number" min="0" max="1" step="0.05" value="0.1"></label>
+      <label for="e-s">Advantage<input id="e-s" type="number" min="-0.9" max="5" step="0.05" value="0.1"></label>
+      <label for="e-g">Generations<input id="e-g" type="number" min="1" max="5000" value="150"></label>
+      <label for="e-seed">Seed<input id="e-seed" type="number" min="0" value="3"></label>
+      <button class="btn primary" id="e-run" type="button">Run population</button>
+    </div>
+    <svg id="e-chart" viewBox="0 0 600 120" preserveAspectRatio="none" role="img" aria-label="Share of the population carrying the variant, per generation"></svg>
+    <div class="res" id="e-out" aria-live="polite"></div>
+    <p class="note">These are teaching models. Rates are yours to choose, so results are rough estimates, not predictions about any real organism.</p>
+  </div>
+</section>
+
 <section id="modes">
   <p class="eyebrow">Same app, three depths</p>
   <h2>Play, explore, or run an experiment</h2>
-  <p class="sub">Pick once, switch any time. The science never changes. Only the words, density and tools do.</p>
+  <p class="sub">Pick once, switch any time. The science never changes. Only the words, density and tools do. This is the design plan; early builds cover parts of it.</p>
   <div class="tabs" role="tablist" aria-label="Interface mode">
     <button role="tab" id="t0" aria-selected="true" data-m="0">Discover</button>
     <button role="tab" id="t1" aria-selected="false" data-m="1">Explore</button>
@@ -180,7 +229,7 @@ footer{padding:36px 0 56px;border-top:1px solid var(--line);color:var(--muted);f
     <div class="card"><h3>Translate and test</h3><p>Help make it work in more languages, on more devices, for more people.</p></div>
   </div>
   <div class="code">git clone https://github.com/gee-highness/genome_lab
-cd genome-lab</div>
+cd genome_lab</div>
   <div class="cta"><a class="btn primary" href="https://github.com/gee-highness/genome_lab">Open the repository</a><a class="btn" href="https://github.com/gee-highness/genome_lab/blob/main/LICENSE">Apache-2.0 licence</a></div>
 </section>
 
@@ -188,7 +237,7 @@ cd genome-lab</div>
   <p class="eyebrow">Roadmap</p>
   <h2>Where it is going</h2>
   <div class="road">
-    <div><span class="when">Now</span><h3>Phase 0</h3><p>One gene: mutate it, score it, show its AlphaFold structure. First signed desktop build.</p></div>
+    <div><span class="when">Now</span><h3>Early build</h3><p>Core engine, 11 factor cards, an evolution model, real genes, AlphaFold 3D viewer, command line and this in-browser demo. Not yet signed or packaged.</p></div>
     <div><span class="when">Next</span><h3>Genome Lite</h3><p>Explore mode and a one-gene playground on desktop and web.</p></div>
     <div><span class="when">Then</span><h3>Evolution and labs</h3><p>Populations, variant prediction, drug and cancer labs, after expert review.</p></div>
     <div><span class="when">Later</span><h3>Every platform</h3><p>Android, iOS and store releases, with lessons and challenges.</p></div>
@@ -207,6 +256,48 @@ cd genome-lab</div>
 </footer>
 </div>
 
+<script type="module">
+import { loadGenome } from './genome-wasm.js';
+const HBB = "ATGGTGCATCTGACTCCTGAGGAGAAGTCTGCCGTTACTGCCCTGTGGGGCAAGGTGAACGTGGATGAAGTTGGTGGTGAGGCCCTGGGCAGGCTGCTGGTGGTCTACCCTTGGACCCAGAGGTTCTTTGAGTCCTTTGGGGATCTGTCCACTCCTGATGCTGTTATGGGCAACCCTAAGGTGAAGGCTCATGGCAAGAAAGTGCTCGGTGCCTTTAGTGATGGCCTGGCTCACCTGGACAACCTCAAGGGCACCTTTGCCACACTGAGTGAGCTGCACTGTGACAAGCTGCACGTGGATCCTGAGAACTTCAGGCTCCTGGGCAACGTGCTGGTCTGTGTGCTGGCCCATCACTTTGGCAAAGAATTCACCCCACCAGTGCAGGCTGCCTATCAGAAAGTGGTGGCTGGTGTGGCTAATGCCCTGGCCCACAAGTATCACTAA";
+const $ = id => document.getElementById(id);
+let genome = null, factors = [];
+const msg = (id, t) => { $(id).replaceChildren(); const d = document.createElement('div'); d.textContent = t; $(id).appendChild(d); };
+try {
+  genome = await loadGenome('genome.wasm');
+  factors = genome.call({ op: 'factors' }).ok;
+  $('d-factor').replaceChildren(...factors.map(f => new Option(f.name, f.id)));
+  const sum = () => { const f = factors[$('d-factor').selectedIndex]; $('d-fsum').textContent = f ? f.summary + ' Evidence: ' + f.evidence + '.' : ''; };
+  $('d-factor').onchange = sum; sum();
+} catch (e) {
+  msg('d-out', 'The in-browser demo needs genome.wasm, which is built when the site is published. (' + e + ')');
+  $('d-run').disabled = $('e-run').disabled = true;
+}
+$('d-run').onclick = () => {
+  const r = genome.call({ op: 'run_factor', cds: HBB, factor: $('d-factor').value, rate: +$('d-rate').value, seed: +$('d-seed').value });
+  if (r.error) return msg('d-out', r.error);
+  const o = r.ok; $('d-out').replaceChildren();
+  const add = t => { const d = document.createElement('div'); d.textContent = t; $('d-out').appendChild(d); };
+  add(o.changes + ' change(s). DNA length ' + o.length_before + ' to ' + o.length_after + '.');
+  add(o.first_protein_difference ? 'Protein first differs at amino acid ' + o.first_protein_difference + '.' : 'The protein is unchanged.');
+  add('Before: ' + o.protein_before.slice(0, 50) + '...');
+  add('After:  ' + o.protein_after.slice(0, 50) + '...');
+};
+$('e-run').onclick = () => {
+  const r = genome.call({ op: 'evolve', n: +$('e-n').value, p0: +$('e-p0').value, s: +$('e-s').value, gens: +$('e-g').value, seed: +$('e-seed').value });
+  if (r.error) return msg('e-out', r.error);
+  const f = r.ok.frequencies, svg = $('e-chart'), n = Math.max(f.length - 1, 1);
+  const pts = f.map((v, i) => (i / n * 600).toFixed(1) + ',' + (116 - v * 112).toFixed(1)).join(' ');
+  const ns = 'http://www.w3.org/2000/svg';
+  svg.replaceChildren();
+  const line = document.createElementNS(ns, 'polyline');
+  line.setAttribute('points', pts); line.setAttribute('fill', 'none'); line.setAttribute('stroke', 'currentColor'); line.setAttribute('stroke-width', '2'); line.setAttribute('vector-effect', 'non-scaling-stroke');
+  svg.style.color = getComputedStyle(document.documentElement).getPropertyValue('--accent');
+  svg.appendChild(line);
+  const last = f[f.length - 1];
+  msg('e-out', 'Start ' + f[0].toFixed(2) + ', end ' + last.toFixed(2) + ' after ' + (f.length - 1) + ' generations' + (last >= 1 ? ' (variant fixed: everyone carries it)' : last <= 0 ? ' (variant lost)' : '') + '.');
+};
+</script>
+<script src="i18n-es.js"></script>
 <script>
 (function(){
 var css=function(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()};
@@ -292,3 +383,36 @@ var row=document.querySelector('.dl .row[data-os="'+os+'"]');
 if(row){row.classList.add('you');var s=row.querySelector('.os');s.insertAdjacentHTML('beforeend',' <span class="badge" style="margin-left:6px">Your system</span>')}
 })();
 </script>
+<script>
+(function(){
+  var ES = window.GL_ES || {}, lang = 'en', orig = new Map(), busy = false, btn = document.getElementById('langsw');
+  function tx(n){
+    var v = n.nodeValue, t = v.replace(/\s+/g,' ').trim();
+    if (lang === 'es') {
+      var es = ES[t];
+      if (es && t && es !== t) { if (!orig.has(n)) orig.set(n, v); n.nodeValue = v.match(/^\s*/)[0] + es + v.match(/\s*$/)[0]; }
+    } else if (orig.has(n)) { n.nodeValue = orig.get(n); orig.delete(n); }
+  }
+  function walk(root){
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: function(n){
+      var pn = n.parentNode && n.parentNode.nodeName; return (pn === 'SCRIPT' || pn === 'STYLE') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; } });
+    var list = []; while (w.nextNode()) list.push(w.currentNode); list.forEach(tx);
+  }
+  function setLang(l){
+    lang = l; document.documentElement.lang = l; busy = true; walk(document.body); mo.takeRecords(); busy = false;
+    btn.textContent = l === 'es' ? 'EN' : 'ES'; btn.setAttribute('aria-label', l === 'es' ? 'Switch to English' : 'Cambiar a español');
+    try { localStorage.setItem('gl-lang', l); } catch (e) {}
+  }
+  var mo = new MutationObserver(function(ms){
+    if (busy || lang !== 'es') return; busy = true;
+    ms.forEach(function(m){ if (m.type === 'characterData') tx(m.target); else m.addedNodes.forEach(function(n){ if (n.nodeType === 3) tx(n); else if (n.nodeType === 1) walk(n); }); });
+    mo.takeRecords(); busy = false;
+  });
+  mo.observe(document.body, { childList: true, subtree: true, characterData: true });
+  btn.onclick = function(){ setLang(lang === 'es' ? 'en' : 'es'); };
+  var saved = null; try { saved = localStorage.getItem('gl-lang'); } catch (e) {}
+  if (saved === 'es' || (!saved && /^es/i.test(navigator.language || ''))) setLang('es');
+})();
+</script>
+</body>
+</html>

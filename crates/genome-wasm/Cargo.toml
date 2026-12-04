@@ -1,0 +1,13 @@
+[package]
+name = "genome-wasm"
+description = "WebAssembly build of the Genome Lab core (plain C ABI, no wasm-bindgen needed)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+genome-api = { path = "../genome-api" }
