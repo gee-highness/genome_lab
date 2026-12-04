@@ -22,7 +22,8 @@ fn amino(codon: &[u8]) -> Option<u8> {
 /// Translate a coding sequence in frame 0. Stops at the first stop codon (not included).
 pub fn translate(cds: &[u8]) -> String {
     let mut out = String::new();
-    for c in cds.chunks_exact(3) {
+    let (codons, _) = cds.as_chunks::<3>();
+    for c in codons {
         match amino(c) {
             Some(b'*') | None => break,
             Some(a) => out.push(a as char),
