@@ -1,9 +1,11 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Genome Lab</title>
+<link rel="stylesheet" href="vendor/molstar/molstar.css">
+<script src="vendor/molstar/molstar.js"></script>
 <style>
 :root{color-scheme:light dark;font:16px/1.5 system-ui,sans-serif}
-body{max-width:640px;margin:0 auto;padding:24px 16px}
+body{max-width:760px;margin:0 auto;padding:24px 16px}
 input,select,button{font:inherit;padding:8px;margin:4px 0}
 code{word-break:break-all}
 </style>
@@ -17,6 +19,7 @@ code{word-break:break-all}
 <h2>Protein structure confidence</h2>
 <label>UniProt accession <input id="acc" size="10" value="P68871"></label> <small>(P68871 = human HBB)</small>
 <canvas id="strip" width="600" height="60" style="width:100%;max-width:600px;display:block" role="img" aria-label="AlphaFold confidence for each amino acid"></canvas>
+<div id="viewer" style="position:relative;width:100%;height:340px;margin:8px 0;border:1px solid #8884"></div>
 <p id="sinfo" aria-live="polite"></p>
 <p><small>Colours: dark blue very high, light blue confident, yellow low, orange very low (AlphaFold pLDDT bands).</small></p>
 <script>
@@ -34,6 +37,24 @@ document.getElementById('go').onclick = async () => {
   } catch (e) { out.textContent = String(e); }
 };
 const COL = v => v > 90 ? '#0053d6' : v > 70 ? '#65cbf3' : v > 50 ? '#ffdb13' : '#ff7d45';
+let viewerPromise = null;
+function getViewer() {
+  viewerPromise ||= molstar.Viewer.create('viewer', {
+    layoutIsExpanded: false, layoutShowControls: false, layoutShowRemoteState: false,
+    layoutShowSequence: false, layoutShowLog: false, layoutShowLeftPanel: false,
+    viewportShowExpand: false, viewportShowSelectionMode: false, viewportShowAnimation: false,
+    pdbProvider: 'rcsb', emdbProvider: 'rcsb' });
+  return viewerPromise;
+}
+async function show3d(s, residue) {
+  const v = await getViewer();
+  await v.plugin.clear();
+  await v.loadStructureFromData(s.pdb, 'pdb', { dataLabel: s.gene || 'protein' });
+  const st = v.plugin.managers.structure.hierarchy.current.structures[0];
+  if (st) await v.plugin.managers.structure.component.updateRepresentationsTheme(st.components, { color: 'plddt-confidence' });
+  if (residue) v.structureInteractivity({ elements: { auth_seq_id: residue }, action: 'select' });
+  v.plugin.managers.camera.reset();
+}
 async function showStructure(r) {
   const info = document.getElementById('sinfo'), cv = document.getElementById('strip'), cx = cv.getContext('2d');
   cx.clearRect(0, 0, cv.width, cv.height);
@@ -49,7 +70,8 @@ async function showStructure(r) {
       cx.fillStyle = '#d4493f'; cx.fillRect(x - 1.5, 4, 3, 52);
       if (hit) text += ' Changed residue ' + r.residue + ' has confidence ' + hit[1].toFixed(1) + '.';
     }
-    info.textContent = text + ' ' + s.credit + '. A confidence score is a prediction, not a measurement.';
+    try { await show3d(s, r.residue); } catch (e) { text += ' (3D view unavailable: ' + e + ')'; }
+    info.textContent = text + ' ' + s.credit + '. The 3D shows the unmodified protein with the changed residue highlighted in green; Genome Lab does not predict the mutant shape yet. A confidence score is a prediction, not a measurement.';
   } catch (e) { info.textContent = String(e); }
 }
 </script>

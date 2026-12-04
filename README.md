@@ -32,3 +32,4 @@ The desktop shell has not been compiled in CI yet; see `docs/RELEASING.md`.
 
 ## Data credits
 Protein structures: AlphaFold Protein Structure Database (EMBL-EBI and Google DeepMind), CC BY 4.0.
+3D viewer: Mol* (MIT), vendored in `apps/desktop/ui/vendor/molstar`.

@@ -20,6 +20,7 @@ struct Structure {
     mean_plddt: f64,
     sequence_matches: bool,
     residues: Vec<(u32, f32)>,
+    pdb: String,
     credit: &'static str,
 }
 
@@ -68,6 +69,7 @@ async fn structure(accession: String, protein: String) -> std::result::Result<St
             organism: p.organism,
             mean_plddt: p.mean_plddt,
             residues: genome_data::parse_plddt(&pdb),
+            pdb,
             credit:
                 "AlphaFold Protein Structure Database (EMBL-EBI and Google DeepMind), CC BY 4.0",
         })
