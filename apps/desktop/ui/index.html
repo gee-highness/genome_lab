@@ -39,6 +39,8 @@ small{color:GrayText}
 <label><span id="l-pos"></span><br><input id="pos" type="number" min="0" value="19"></label>
 <label><span id="l-base"></span><br><select id="base"><option>A</option><option>C</option><option>G</option><option selected>T</option></select></label>
 <button id="go"></button></div>
+<div class="row"><label><span id="l-hot"></span><br><select id="hot"></select></label><button id="hotgo"></button></div>
+<p id="hotnote"><small></small></p>
 <div id="out" class="out" aria-live="polite"></div>
 
 <h2 id="h-fac"></h2>
@@ -85,6 +87,7 @@ const T = {
   eone:(f,l)=>`After ${l} generations the variant is at ${f}.`, emanyr:(r,fx,ls,m)=>`${r} runs: the variant took over in ${fx}, disappeared in ${ls}; average final frequency ${m}.`,
   fold:'Predict the changed protein shape', foldnote:'Sends only the amino-acid sequence (400 letters max) to the public ESMFold service. Approximate.', foldnone:'Change the DNA first (steps 2 or 3).', foldbusy:'Folding… this can take a minute.',
   foldres:(a,b,len)=>`Predicted shape of the changed protein (${len} amino acids), mean confidence ${a}; the original folds at ${b} with the same tool. Compare like with like: both come from ESMFold.`, foldbig:'This protein is longer than 400 amino acids, which the public service does not accept.',
+  hot:'Try a known cancer hotspot', hotgo:'Apply hotspot', hotsfoot:'Education only, not medical advice.',
   fac:'Factor card', rate:'Rate (chance per eligible base)', seed:'Seed (same seed = same result)', runf:'Run factor',
   acc:'UniProt accession', viewer:'3D view of the protein structure',
   strip:'AlphaFold confidence for each amino acid, from first to last',
@@ -113,6 +116,7 @@ const T = {
   eone:(f,l)=>`Tras ${l} generaciones la variante está en ${f}.`, emanyr:(r,fx,ls,m)=>`${r} ejecuciones: la variante se impuso en ${fx}, desapareció en ${ls}; frecuencia final media ${m}.`,
   fold:'Predecir la forma de la proteína cambiada', foldnote:'Envía solo la secuencia de aminoácidos (máximo 400) al servicio público ESMFold. Aproximado.', foldnone:'Primero cambia el ADN (pasos 2 o 3).', foldbusy:'Plegando… puede tardar un minuto.',
   foldres:(a,b,len)=>`Forma predicha de la proteína cambiada (${len} aminoácidos), confianza media ${a}; la original se pliega con ${b} con la misma herramienta. Compara igual con igual: ambas vienen de ESMFold.`, foldbig:'Esta proteína tiene más de 400 aminoácidos, que el servicio público no acepta.',
+  hot:'Probar un punto caliente conocido del cáncer', hotgo:'Aplicar', hotsfoot:'Solo educativo, no es consejo médico.',
   fac:'Tarjeta de factor', rate:'Tasa (probabilidad por base elegible)', seed:'Semilla (misma semilla = mismo resultado)', runf:'Ejecutar factor',
   acc:'Acceso UniProt', viewer:'Vista 3D de la estructura de la proteína',
   strip:'Confianza de AlphaFold para cada aminoácido, del primero al último',
@@ -151,12 +155,12 @@ const invoke = (c, a) => {
   if (!window.__TAURI__) return Promise.reject(t('desk'));
   return window.__TAURI__.core.invoke(c, a);
 };
-let genes = [], factors = [], last = null;
+let genes = [], factors = [], hotspots = [], last = null;
 
 function labels() {
   document.documentElement.lang = lang; $('lang').value = lang;
   $('intro').textContent = t('intro');
-  const map = {'l-gene':'gene','l-cds':'cds','l-pos':'pos','l-base':'base','go':'go','h-gene':'hgene','h-one':'hone','h-fac':'hfac','h-struct':'hstruct','foldbtn':'fold','foldnote':'foldnote','h-evo':'hevo','l-n':'n','l-p0':'p0','l-s':'sel','l-gens':'gens','l-eseed':'eseed','evo-run':'erun','evo-many':'emany','l-fac':'fac','l-rate':'rate','l-seed':'seed','runf':'runf','l-acc':'acc','foot':'foot'};
+  const map = {'l-gene':'gene','l-cds':'cds','l-pos':'pos','l-base':'base','go':'go','h-gene':'hgene','h-one':'hone','h-fac':'hfac','h-struct':'hstruct','l-hot':'hot','hotgo':'hotgo','foldbtn':'fold','foldnote':'foldnote','h-evo':'hevo','l-n':'n','l-p0':'p0','l-s':'sel','l-gens':'gens','l-eseed':'eseed','evo-run':'erun','evo-many':'emany','l-fac':'fac','l-rate':'rate','l-seed':'seed','runf':'runf','l-acc':'acc','foot':'foot'};
   for (const [id, k] of Object.entries(map)) $(id).textContent = t(k);
   $('evo-intro').firstChild.textContent = t('evoi'); $('evo-chart').setAttribute('aria-label', t('echart'));
   $('strip').setAttribute('aria-label', t('strip')); $('viewer').setAttribute('aria-label', t('viewer'));
@@ -172,7 +176,7 @@ async function init() {
   labels();
   $('lang').onchange = e => { lang = e.target.value; try { localStorage.setItem('gl-lang', lang); } catch (x) {} labels(); };
   try {
-    genes = await invoke('list_genes'); factors = await invoke('list_factors');
+    genes = await invoke('list_genes'); factors = await invoke('list_factors'); hotspots = await invoke('list_hotspots');
   } catch (e) { $('out').textContent = String(e); return; }
   $('gene').replaceChildren(...genes.map(g => new Option(`${g.symbol} · ${g.name}`, g.symbol)));
   $('factor').replaceChildren(...factors.map(f => new Option(f.name, f.id)));
@@ -180,6 +184,10 @@ async function init() {
   $('factor').onchange = showFactorInfo;
   $('gene').onchange();
   $('gene').value = 'HBB'; $('gene').onchange();
+  $('hot').replaceChildren(...hotspots.map((h, i) => new Option(h.label, i)));
+  const hn = () => { const h = hotspots[$('hot').value]; if (h) $('hotnote').firstChild.textContent = h.note + ' ' + t('hotsfoot'); };
+  $('hot').onchange = hn; hn();
+  $('hotgo').onclick = () => { const h = hotspots[$('hot').value]; $('gene').value = h.gene; $('gene').onchange(); $('pos').value = h.pos; $('base').value = h.base; mutate(); };
   $('foldbtn').onclick = foldMutant;
   $('go').onclick = mutate; $('runf').onclick = runFactor;
   $('evo-run').onclick = () => evolve(0); $('evo-many').onclick = () => evolve(200);

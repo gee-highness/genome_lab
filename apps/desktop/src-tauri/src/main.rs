@@ -109,12 +109,40 @@ async fn fold(protein: String) -> Result<Folded, String> {
     .map_err(|e| e.to_string())?
 }
 
+#[derive(Serialize)]
+struct HotspotInfo {
+    gene: &'static str,
+    label: String,
+    pos: usize,
+    base: String,
+    note: &'static str,
+}
+
+/// Widely reported cancer hotspot variants, each resolved to a one-letter DNA change.
+#[tauri::command]
+fn list_hotspots() -> Vec<HotspotInfo> {
+    genome_data::HOTSPOTS
+        .iter()
+        .filter_map(|h| {
+            let (pos, b) = genome_data::dna_change(h)?;
+            Some(HotspotInfo {
+                gene: h.gene,
+                label: format!("{} {}{}{}", h.gene, h.from, h.position, h.to),
+                pos,
+                base: b.to_string(),
+                note: h.note,
+            })
+        })
+        .collect()
+}
+
 fn main() {
     tauri::Builder::default()
         .invoke_handler(tauri::generate_handler![
             mutate_one,
             structure,
             fold,
+            list_hotspots,
             list_genes,
             list_factors,
             run_factor,
