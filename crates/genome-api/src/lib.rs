@@ -227,7 +227,8 @@ pub fn handle(request_json: &str) -> String {
 
 // ---- Populations and the experiment designer ----
 
-use genome_core::population::{run as run_population, PopulationParams, PopulationRun};
+use genome_core::population::run as run_population;
+pub use genome_core::population::{PopulationParams, PopulationRun};
 use genome_core::stats;
 
 pub fn population(p: &PopulationParams) -> Result<PopulationRun, String> {

@@ -1,6 +1,9 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
-use genome_api::{EvolveRequest, EvolveResult, FactorInfo, FactorRun, MutationResult};
+use genome_api::{
+    EvolveRequest, EvolveResult, ExperimentRequest, ExperimentResult, FactorInfo, FactorRun,
+    MutationResult, PopulationParams, PopulationRun,
+};
 use serde::Serialize;
 
 #[tauri::command]
@@ -167,12 +170,134 @@ async fn fetch_gene(species: String, symbol: String) -> Result<GeneInfo, String>
     .map_err(|e| e.to_string())?
 }
 
+/// Debug helper: appends a line to the file named by GL_AUTOTEST_LOG (does nothing otherwise).
+#[tauri::command]
+fn gl_log(line: String) {
+    if let Ok(path) = std::env::var("GL_AUTOTEST_LOG") {
+        use std::io::Write;
+        if let Ok(mut f) = std::fs::OpenOptions::new()
+            .create(true)
+            .append(true)
+            .open(path)
+        {
+            let _ = writeln!(f, "{}", line.replace('\n', " ⏎ "));
+        }
+    }
+}
+
+#[tauri::command]
+fn population(p: PopulationParams) -> Result<PopulationRun, String> {
+    genome_api::population(&p)
+}
+
+#[tauri::command]
+fn experiment(req: ExperimentRequest) -> Result<ExperimentResult, String> {
+    genome_api::experiment(&req)
+}
+
+/// The 32 TCGA PanCancer Atlas cancer types (live from cBioPortal).
+#[tauri::command]
+async fn cancer_studies() -> Result<Vec<genome_data::CancerStudy>, String> {
+    tauri::async_runtime::spawn_blocking(|| {
+        genome_data::cancer_studies().map_err(|e| e.to_string())
+    })
+    .await
+    .map_err(|e| e.to_string())?
+}
+
+/// How often each position of a gene is mutated in one cancer type.
+#[tauri::command]
+async fn gene_mutations(gene: String, study: String) -> Result<genome_data::GeneSummary, String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        genome_data::gene_mutations(gene.trim(), study.trim()).map_err(|e| e.to_string())
+    })
+    .await
+    .map_err(|e| e.to_string())?
+}
+
+#[derive(Serialize)]
+struct Drugs {
+    target: String,
+    drugs: Vec<genome_data::KnownDrug>,
+    credit: &'static str,
+}
+
+/// Known drugs acting on a protein (ChEMBL): names, mechanism, phase. Education only.
+#[tauri::command]
+async fn known_drugs(accession: String) -> Result<Drugs, String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        let (target, drugs) =
+            genome_data::known_drugs(accession.trim()).map_err(|e| e.to_string())?;
+        Ok(Drugs {
+            target,
+            drugs,
+            credit: genome_data::CHEMBL_CREDIT,
+        })
+    })
+    .await
+    .map_err(|e| e.to_string())?
+}
+
+#[derive(Serialize)]
+struct ClinVar {
+    hgvs: String,
+    records: Vec<genome_data::ClinVarRecord>,
+    credit: &'static str,
+}
+
+/// What ClinVar records for an amino-acid change. Education only, not medical advice.
+#[tauri::command]
+async fn clinvar(gene: String, from: String, pos: u32, to: String) -> Result<ClinVar, String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        let (f, t) = (
+            from.chars().next().ok_or("missing amino acid")?,
+            to.chars().next().ok_or("missing amino acid")?,
+        );
+        let hgvs = genome_data::hgvs_protein(f, pos, t).ok_or("unknown amino acid letter")?;
+        let records =
+            genome_data::clinvar_lookup(gene.trim(), f, pos, t).map_err(|e| e.to_string())?;
+        Ok(ClinVar {
+            hgvs,
+            records,
+            credit: genome_data::CLINVAR_CREDIT,
+        })
+    })
+    .await
+    .map_err(|e| e.to_string())?
+}
+
 fn main() {
     tauri::Builder::default()
+        .setup(|app| {
+            // Debug builds only: GL_AUTOTEST=<script.js> runs a UI script a few seconds after start.
+            // Used to drive the real app for screenshots and end-to-end checks.
+            #[cfg(debug_assertions)]
+            if let Ok(path) = std::env::var("GL_AUTOTEST") {
+                use tauri::Manager;
+                if let (Some(w), Ok(js)) = (
+                    app.get_webview_window("main"),
+                    std::fs::read_to_string(path),
+                ) {
+                    std::thread::spawn(move || {
+                        std::thread::sleep(std::time::Duration::from_secs(5));
+                        let _ = w.eval(&js);
+                    });
+                }
+            }
+            let _ = app;
+            Ok(())
+        })
         .invoke_handler(tauri::generate_handler![
             mutate_one,
             structure,
             fold,
+            gl_log,
+            population,
+            experiment,
+            cancer_studies,
+            gene_mutations,
+            known_drugs,
+            clinvar,
             list_species,
             fetch_gene,
             compare_structures,

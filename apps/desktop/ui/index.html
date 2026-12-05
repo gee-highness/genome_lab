@@ -22,11 +22,25 @@ small{color:GrayText}
 .top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 .p-vh{background:#0053d6}.p-c{background:repeating-linear-gradient(45deg,#65cbf3 0 5px,#000 5px 6px)}.p-l{background:radial-gradient(#000 1px,#ffdb13 1.5px) 0 0/5px 5px}.p-vl{background:repeating-linear-gradient(45deg,#ff7d45 0 4px,#000 4px 5px),repeating-linear-gradient(-45deg,transparent 0 4px,#000 4px 5px)}
 .vh{position:absolute;left:-9999px}
+[hidden]{display:none!important}
+#tabs{display:flex;flex-wrap:wrap;gap:4px;margin:12px 0;border-bottom:2px solid var(--line)}
+#tabs button{background:transparent;color:CanvasText;border:1px solid transparent;border-bottom:none;border-radius:8px 8px 0 0}
+#tabs button[aria-selected=true]{background:var(--accent);color:#fff}
+body.m-discover .explore-up,body.m-discover .lab-only,body.m-explore .lab-only{display:none!important}
+body.m-discover{font-size:20px}body.m-discover button{min-height:52px;font-size:1.1rem}
+canvas{max-width:100%;height:auto}
+table.t{border-collapse:collapse;margin:6px 0;font-size:.95rem}table.t td,table.t th{border:1px solid var(--line);padding:3px 8px;text-align:left}
 </style>
 <main>
 <div class="top"><h1 id="title">Genome Lab</h1>
-<label>Language / Idioma <select id="lang"><option value="en">English</option><option value="es">Español</option></select></label></div>
+<label>Language / Idioma <select id="lang"><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option></select></label></div>
 <p id="intro"></p>
+<div class="row"><label><span data-t="mode"></span><br><select id="mode"><option value="discover" data-t="m-discover"></option><option value="explore" data-t="m-explore"></option><option value="lab" data-t="m-lab"></option></select></label>
+<span id="modeinfo"><small></small></span></div>
+<div role="tablist" id="tabs">
+<button role="tab" data-tab="lab" data-t="tab-lab"></button><button role="tab" data-tab="evo" class="explore-up" data-t="tab-evo"></button><button role="tab" data-tab="cancer" class="explore-up" data-t="tab-cancer"></button><button role="tab" data-tab="med" class="explore-up" data-t="tab-med"></button><button role="tab" data-tab="data" class="lab-only" data-t="tab-data"></button>
+</div>
+<section id="pane-lab" role="tabpanel" data-pane="lab">
 
 <h2 id="h-gene"></h2>
 <div class="row"><label><span id="l-gene"></span><br><select id="gene"></select></label>
@@ -35,8 +49,8 @@ small{color:GrayText}
 <label><span id="l-sym"></span><br><input id="symbol" size="12" placeholder="TP53"></label>
 <button id="fetchg"></button></div>
 <div id="gout" class="out" aria-live="polite"></div>
-<label for="cds" id="l-cds"></label>
-<textarea id="cds" rows="3" class="mono" style="width:100%"></textarea>
+<div class="lab-only"><label for="cds" id="l-cds"></label>
+<textarea id="cds" rows="3" class="mono"></textarea></div>
 
 <h2 id="h-one"></h2>
 <div class="row">
@@ -47,6 +61,7 @@ small{color:GrayText}
 <p id="hotnote"><small></small></p>
 <div id="out" class="out" aria-live="polite"></div>
 
+<div class="explore-up">
 <h2 id="h-fac"></h2>
 <div class="row">
 <label><span id="l-fac"></span><br><select id="factor"></select></label>
@@ -55,7 +70,19 @@ small{color:GrayText}
 <button id="runf"></button></div>
 <p id="facinfo"><small></small></p>
 <div id="fout" class="out" aria-live="polite"></div>
+</div>
 
+<h2 id="h-struct"></h2>
+<label><span id="l-acc"></span> <input id="acc" size="10" value="P68871"></label>
+<canvas id="strip" width="600" height="60" role="img"></canvas>
+<div class="legend" id="legend"></div>
+<div id="viewer" role="region"></div>
+<p><button id="foldbtn"></button> <small id="foldnote"></small></p>
+<div id="fold-out" class="out" aria-live="polite"></div>
+<p id="sinfo" aria-live="polite"></p>
+</section>
+
+<section id="pane-evo" role="tabpanel" data-pane="evo" hidden>
 <h2 id="h-evo"></h2>
 <p id="evo-intro"><small></small></p>
 <div class="row">
@@ -68,16 +95,86 @@ small{color:GrayText}
 <canvas id="evo-chart" width="600" height="160" role="img"></canvas>
 <div id="evo-out" class="out" aria-live="polite"></div>
 
-<h2 id="h-struct"></h2>
-<label><span id="l-acc"></span> <input id="acc" size="10" value="P68871"></label>
-<canvas id="strip" width="600" height="60" role="img"></canvas>
-<div class="legend" id="legend"></div>
-<div id="viewer" role="region"></div>
-<p><button id="foldbtn"></button> <small id="foldnote"></small></p>
-<div id="fold-out" class="out" aria-live="polite"></div>
-<p id="sinfo" aria-live="polite"></p>
+
+<h2 data-t="h-pop"></h2>
+<p><small data-t="pop-intro"></small></p>
+<div class="row">
+<label><span data-t="p-size"></span><br><input id="p-size" type="number" min="2" max="20000" value="200"></label>
+<label><span data-t="p-areas"></span><br><select id="p-areas"><option>1</option><option selected>2</option></select></label>
+<label><span data-t="p-loci"></span><br><input id="p-loci" type="number" min="1" max="20" value="3"></label>
+<label><span data-t="p-p0"></span><br><input id="p-p0" type="number" min="0" max="1" step="0.05" value="0.1"></label>
+<label><span data-t="p-gens"></span><br><input id="p-gens" type="number" min="1" max="5000" value="150"></label>
+</div>
+<div class="row">
+<label><span data-t="p-sel1"></span><br><input id="p-sel1" class="mono" size="20" value="0.05, 0, -0.02"></label>
+<label id="p-sel2-wrap"><span data-t="p-sel2"></span><br><input id="p-sel2" class="mono" size="20" value="-0.05, 0, -0.02"></label>
+</div>
+<div class="row">
+<label><span data-t="p-rec"></span><br><input id="p-rec" type="number" min="0" max="0.5" step="0.05" value="0.5"></label>
+<label><span data-t="p-mut"></span><br><input id="p-mut" type="number" min="0" max="1" step="0.0005" value="0"></label>
+<label><span data-t="p-mig"></span><br><input id="p-mig" type="number" min="0" max="1" step="0.01" value="0.01"></label>
+<label><span data-t="p-seed"></span><br><input id="p-seed" type="number" min="0" value="1"></label>
+<button id="p-run" data-t="p-run"></button></div>
+<canvas id="p-chart" width="700" height="220" role="img"></canvas>
+<div class="legend" id="p-legend"></div>
+<div id="p-out" class="out" aria-live="polite"></div>
+
+<div class="lab-only">
+<h2 data-t="h-exp"></h2>
+<p><small data-t="exp-intro"></small></p>
+<div class="row">
+<label><span data-t="x-vary"></span><br><select id="x-vary"><option value="sel1" data-t="x-sel1"></option><option value="mig" data-t="x-mig"></option><option value="size" data-t="x-size"></option><option value="rec" data-t="x-rec"></option><option value="mut" data-t="x-mut"></option></select></label>
+<label><span data-t="x-val"></span><br><input id="x-val" type="number" step="any" value="0.15"></label>
+<label><span data-t="x-measure"></span><br><select id="x-measure"><option value="freq" data-t="x-freq"></option><option value="fitness" data-t="x-fit"></option><option value="diversity" data-t="x-div"></option></select></label>
+<label><span data-t="x-reps"></span><br><input id="x-reps" type="number" min="2" max="200" value="20"></label>
+<button id="x-run" data-t="x-run"></button></div>
+<canvas id="x-chart" width="700" height="180" role="img"></canvas>
+<div id="x-out" class="out" aria-live="polite"></div>
+</div>
+</section>
+
+<section id="pane-cancer" role="tabpanel" data-pane="cancer" hidden>
+<h2 data-t="h-cancer"></h2>
+<p><small data-t="cancer-intro"></small></p>
+<div class="row">
+<label><span data-t="c-type"></span><br><select id="c-study"></select></label>
+<label><span data-t="c-gene"></span><br><input id="c-gene" size="10" value="TP53"></label>
+<button id="c-go" data-t="c-go"></button></div>
+<canvas id="c-chart" width="700" height="240" role="img"></canvas>
+<div id="c-out" class="out" aria-live="polite"></div>
+</section>
+
+<section id="pane-med" role="tabpanel" data-pane="med" hidden>
+<h2 data-t="h-var"></h2>
+<p><small data-t="var-intro"></small></p>
+<div class="row">
+<label><span data-t="v-gene"></span><br><input id="v-gene" size="10" value="HBB"></label>
+<label><span data-t="v-from"></span><br><input id="v-from" size="2" maxlength="1" value="E"></label>
+<label><span data-t="v-pos"></span><br><input id="v-pos" type="number" min="1" value="7"></label>
+<label><span data-t="v-to"></span><br><input id="v-to" size="2" maxlength="1" value="V"></label>
+<button id="v-go" data-t="v-go"></button> <button id="v-last" data-t="v-last"></button></div>
+<div id="v-out" class="out" aria-live="polite"></div>
+<h2 data-t="h-drug"></h2>
+<p><small data-t="drug-intro"></small></p>
+<div class="row"><label><span data-t="d-acc"></span><br><input id="d-acc" size="10" value="P00533"></label>
+<button id="d-go" data-t="d-go"></button></div>
+<div id="d-out" class="out" aria-live="polite"></div>
+</section>
+
+<section id="pane-data" role="tabpanel" data-pane="data" hidden>
+<h2 data-t="h-export"></h2>
+<p><small data-t="export-intro"></small></p>
+<div class="row"><button id="e-prot" data-t="e-prot"></button><button id="e-cds" data-t="e-cds"></button><button id="e-pdb" data-t="e-pdb"></button><button id="e-pop" data-t="e-pop"></button><button id="e-exp" data-t="e-exp"></button></div>
+<h2 data-t="h-settings"></h2>
+<p><small data-t="settings-intro"></small></p>
+<div class="row"><button id="s-save" data-t="s-save"></button><button id="s-load" data-t="s-load"></button></div>
+<textarea id="s-text" rows="6" class="mono" aria-label="settings"></textarea>
+<div id="s-out" class="out" aria-live="polite"></div>
+</section>
 <p><small id="foot"></small></p>
 </main>
+<script src="i18n-extra.js"></script>
+<script src="extra.js"></script>
 <script>
 const T = {
  en: {
@@ -158,11 +255,13 @@ const FAC_ES = {
   'block-dup-del': ['Duplicaciones y deleciones', 'Un tramo de ADN se copia dos veces o se pierde, cambiando cuánto lleva el genoma.'],
   'inversion': ['Inversión', 'Un tramo de ADN se corta, se da la vuelta y se vuelve a poner.'],
 };
-const facName = f => lang === 'es' && FAC_ES[f.id] ? FAC_ES[f.id][0] : f.name;
-const facSummary = f => lang === 'es' && FAC_ES[f.id] ? FAC_ES[f.id][1] : f.summary;
+const facTr = f => lang === 'es' ? FAC_ES[f.id] : lang === 'en' ? null : (T[lang].facs || {})[f.id];
+const facName = f => (facTr(f) || [f.name])[0];
+const facSummary = f => (facTr(f) || [0, f.summary])[1];
+if (window.GL_X) for (const l in GL_X) T[l] = Object.assign(T[l] || {}, GL_X[l]);
 let lang = 'en'; try { lang = localStorage.getItem('gl-lang') || 'en'; } catch (e) {}
 if (!T[lang]) lang = 'en';
-const t = (k, ...a) => { const v = T[lang][k]; return typeof v === 'function' ? v(...a) : v; };
+const t = (k, ...a) => { const v = T[lang][k] ?? T.en[k]; return typeof v === 'function' ? v(...a) : v; };
 const $ = id => document.getElementById(id);
 const COLORS = {vh:'#0053d6', c:'#65cbf3', l:'#ffdb13', vl:'#ff7d45'};
 const PAT = {};
@@ -192,6 +291,7 @@ function labels() {
   $('legend').replaceChildren(...['vh','c','l','vl'].map(b => { const s = document.createElement('span'); const sw = document.createElement('span'); sw.className = 'sw'; sw.classList.add('p-' + b); s.append(sw, t(b)); return s; }));
   $('facinfo').firstChild.textContent = t('ev');
   fillFactors(); showGeneInfo(); showFactorInfo();
+  if (window.extraLabels) extraLabels();
 }
 function fillFactors() { const v = $('factor').value; $('factor').replaceChildren(...factors.map(f => new Option(facName(f), f.id))); if (v) $('factor').value = v; }
 function showGeneInfo() { const g = genes[$('gene').selectedIndex]; $('geneinfo').textContent = g ? t('geneinfo', g) : ''; }
@@ -217,6 +317,7 @@ async function init() {
   try { $('species').replaceChildren(...(await invoke('list_species')).map(([id, n]) => new Option(n, id))); } catch (e) {}
   $('fetchg').onclick = fetchGene;
   $('foldbtn').onclick = foldMutant;
+  setupExtra();
   $('go').onclick = mutate; $('runf').onclick = runFactor;
   $('evo-run').onclick = () => evolve(0); $('evo-many').onclick = () => evolve(200);
 }
@@ -295,6 +396,7 @@ function getViewer() {
   return viewerPromise;
 }
 async function show3d(s, residue) {
+  window.lastPdb = s.pdb;
   const v = await getViewer();
   await v.plugin.clear();
   await v.loadStructureFromData(s.pdb, 'pdb', { dataLabel: s.gene || 'protein' });

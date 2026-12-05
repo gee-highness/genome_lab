@@ -4,7 +4,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import vm from 'node:vm';
 
 const pages = ['apps/desktop/ui/index.html', 'site/index.html'];
-const files = readdirSync('site').filter(f => f.endsWith('.js')).map(f => 'site/' + f);
+const files = ['site', 'apps/desktop/ui'].flatMap(d => readdirSync(d).filter(f => f.endsWith('.js')).map(f => `${d}/${f}`));
 let bad = 0;
 function check(code, where, module) {
   try { module ? new vm.SourceTextModule(code, { identifier: where }) : new vm.Script(code, { filename: where }); }
