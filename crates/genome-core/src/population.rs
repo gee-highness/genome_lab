@@ -190,11 +190,10 @@ pub fn run(p: &PopulationParams) -> Result<PopulationRun, String> {
             next.push(kids);
         }
         if a == 2 && p.migration > 0.0 {
-            for i in 0..n {
+            let (left, right) = next.split_at_mut(1);
+            for (x, y) in left[0].iter_mut().zip(right[0].iter_mut()) {
                 if rng.next_f64() < p.migration {
-                    let tmp = next[0][i].clone();
-                    next[0][i] = next[1][i].clone();
-                    next[1][i] = tmp;
+                    std::mem::swap(x, y);
                 }
             }
         }
