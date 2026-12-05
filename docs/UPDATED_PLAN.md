@@ -1,6 +1,6 @@
 # Genome Lab: updated plan (December 2026)
 
-This plan sets the target market first (Eswatini schools, then the region, then the world) and lists every feature needed to serve it. Each item has a status:
+This plan covers genetics and evolution teaching in **every major syllabus worldwide** and every kind of school and institution. Eswatini goes first as the pilot market (sections 2 to 3), then the region, then the world (sections 9 to 11). Each item has a status:
 **[done]** built and verified on `build/full` · **[partial]** works, with gaps · **[new]** to build · **[owner]** needs the owner's accounts, devices or contacts.
 Nothing merges to `main` until every non-owner item is done and checked in the real app. `docs/BUILD_STATUS.md` is the short checklist; this file is the full plan.
 
@@ -145,7 +145,7 @@ Sources: [EGCSE Biology 6884 syllabus](https://www.examscouncil.org.sz/upload-ce
 - The data and licence manifest is complete, and the safety rules in section 5 have been checked for every module.
 - The website, README and marketing documents are updated to match what is shipped.
 
-## 8. Build order
+## 8. Build order (Eswatini pilot; the worldwide order is section 11)
 1. Cross lab → DNA builder and cell division → variation lab (the core inheritance topics, weakest in exams).
 2. Population scenarios (sickle cell and malaria, MDR-TB, HIV adherence, artificial selection).
 3. Investigation planner, then lessons and exam-style questions, then the teacher pack.
@@ -154,3 +154,125 @@ Sources: [EGCSE Biology 6884 syllabus](https://www.examscouncil.org.sz/upload-ce
 6. Genome browser, zoom journey, Variant-to-Fix "corrected" view.
 7. Accessibility, the UI polish pass, translations (es/fr/pt), siSwati glossary.
 8. Video export, Learning Passport package, release gate, merge.
+
+
+---
+
+## 9. Worldwide syllabus coverage
+
+### 9.1 Syllabi checked
+**Verified** means I read the official document or official listings, December 2026. **From secondary sources** means the topic list comes from publishers or teacher sites; check it against the official document before quoting it to a ministry.
+
+| Syllabus | Level | Genetics and evolution content | Check |
+|---|---|---|---|
+| EGCSE Biology 6884 (Eswatini) | Upper secondary | See section 3 | Verified |
+| Cambridge IGCSE Biology 0610 (2026–2028), also O Level 5090 | Upper secondary, 150+ countries | 17 Inheritance, 18 Variation and selection, 21 Biotechnology and genetic modification (sections 17 to 21) | Topic list verified; detail from secondary sources |
+| Cambridge International AS & A Level Biology 9700 | Pre-university | Inheritance (dihybrid, linkage, epistasis, chi-square), gene control, selection and evolution (Hardy–Weinberg), genetic technology | From secondary sources |
+| IB Diploma Biology (first assessment 2025) | Pre-university, 160 countries | A1.2 Nucleic acids, D1.1 DNA replication, D1.2 Protein synthesis, D1.3 Mutation and gene editing, D3.2 Inheritance, D4.1 Natural selection, A4.1 Evolution and speciation, D4.2 Stability and change | Structure verified; statements from secondary sources |
+| AP Biology (CED effective Fall 2025, USA) | Advanced high school | Unit 5 Heredity (chi-square), Unit 6 Gene expression and regulation, Unit 7 Natural selection (Hardy–Weinberg, phylogeny) | Units and weights verified |
+| NGSS (USA, 40+ states) | High school | HS-LS1-1 (DNA → proteins), HS-LS3-1 to 3 (heredity, variation, statistics and probability), HS-LS4-1 to 6 (evolution, natural selection, simulation) | Verified (state listings) |
+| England: GCSE and A level Biology (AQA, OCR, Edexcel) | Secondary, pre-university | DNA, protein synthesis, meiosis, inheritance, variation, evolution, genetic engineering; A level adds Hardy–Weinberg, chi-square, gene expression, epigenetics, PCR, gel electrophoresis, genome sequencing | From secondary sources |
+| India: CBSE Class 10 Science, Class 12 Biology (2025–26) | Secondary, senior secondary | Class 10 Ch. 8 Heredity (Mendel, sex determination); Class 12 Unit VII Genetics and Evolution (Mendel, molecular basis of inheritance: DNA, replication, transcription, translation, lac operon, Human Genome Project, DNA fingerprinting; evolution) and Biotechnology | Units verified; details from secondary sources |
+| South Africa: CAPS Life Sciences Grades 10 to 12 | Secondary | DNA, RNA and protein synthesis, meiosis, genetics (monohybrid, dihybrid, blood groups, sex linkage, pedigrees, mutations, genetic engineering, DNA profiling), evolution, human evolution | From general knowledge; to verify |
+| WAEC / NECO (West Africa) | Senior secondary | Variation, heredity (Mendel), chromosomes, probability, evolution theories | From secondary sources |
+| Kenya (KCSE, moving to CBC), Uganda, Tanzania, Zambia, Zimbabwe, Botswana (BGCSE), Namibia (NSSCO), Malawi | Secondary | Cambridge-style genetics and evolution | To verify one by one |
+| Australia (Australian Curriculum, Years 10 to 12), New Zealand (NCEA) | Secondary | DNA, inheritance, natural selection, evolution, gene technology | To verify |
+| Others (Canada provinces, EU national curricula, Latin America, Asia) | Secondary | Same core | To verify by country, starting with languages the app has (Spanish, French, Portuguese) |
+
+Sources: [IGCSE 0610 2026–2028 syllabus](https://www.cambridgeinternational.org/Images/697203-2026-2028-syllabus.pdf) · [IB Biology subject brief](https://www.ibo.org/globalassets/new-structure/recognition/pdfs/dp_sciences_biology_subject-brief_jan_2022_e.pdf) · [IB Biology 2025 topic list](https://www.savemyexams.com/learning-hub/subject-guides/ib-biology-topics/) · [AP Biology CED](https://apcentral.collegeboard.org/media/pdf/ap-biology-course-and-exam-description.pdf) · [AP Biology course overview](https://apcentral.collegeboard.org/courses/ap-biology) · [NGSS high school (Iowa listing)](https://educate.iowa.gov/pk-12/standards/academics/science/high-school) · [NGSS, National Academies](https://www.nationalacademies.org/read/18290/chapter/2) · [CBSE Class 10 Science 2025–26](https://www.cbseacademic.nic.in/web_material/CurriculumMain26/Sec/Science_Sec_2025-26.pdf) · [CBSE Class 12 Biology 2025–26](https://www.cbseacademic.nic.in/web_material/CurriculumMain26/SrSec/Biology_SrSec_2025-26.pdf) · [WAEC biology e-learning](https://waeconline.org.ng/e-Learning/Biology/Biomain.html)
+
+### 9.2 Topic map across syllabi
+Topics marked for each syllabus family: **S** = secondary (IGCSE, GCSE, EGCSE, CBSE 10, CAPS, WAEC, NGSS); **A** = pre-university (A level, IB, AP, CBSE 12); **U** = university.
+
+| Topic | Who needs it | Feature | Status |
+|---|---|---|---|
+| DNA structure, base pairing | S A | DNA builder (helix, nucleotides, pairing game) | [new] |
+| DNA replication (semi-conservative, Meselson–Stahl) | A | Replication animation and the Meselson–Stahl virtual experiment | [new] |
+| Transcription and translation, genetic code | S A | Codon-by-codon protein view | [done] · [new] step-by-step animation (mRNA, tRNA, ribosome) |
+| Gene regulation (lac operon, transcription factors), epigenetics | A U | Gene switch lab: operon on/off with lactose and glucose; methylation teaching model | [new] |
+| Mutation types (substitution, insertion, deletion, frameshift) and their causes | S A | Gene lab and 32 factor cards | [done] |
+| Chromosome mutations (non-disjunction, Down's syndrome, Turner, Klinefelter) | S A | Karyotype view and a meiosis error simulator | [new] |
+| Mitosis, meiosis, crossing over, independent assortment | S A | Cell division animation; crossing-over explorer | [new] |
+| Monohybrid crosses, codominance, ABO, sex linkage | S A | Cross lab | [done] |
+| Dihybrid crosses (9:3:3:1), linkage and recombination frequency, epistasis | A | Cross lab: two genes, linkage distance, epistasis presets | [new] |
+| Pedigrees (dominant, recessive, X-linked) | S A | Pedigree builder: draw families, infer the pattern, carrier probability | [new] |
+| Chi-square test | A (AP, A level, IB) | Cross lab | [done] |
+| Probability and statistics of traits (NGSS LS3-3, LS4-3) | S A | Cross lab, variation lab, experiment designer | [partial] |
+| Continuous and discontinuous variation, polygenic traits, genes plus environment | S A | Variation lab | [new] |
+| Natural selection, adaptation, drift, gene flow, bottleneck, founder effect | S A U | Population engine | [done] · [new] presets for bottleneck and founder effect |
+| Hardy–Weinberg equilibrium | A U | Hardy–Weinberg calculator plus a test of real against expected genotype counts | [new] |
+| Speciation, phylogeny, common ancestry (AP Unit 7, NGSS LS4-1) | A U | Tree lab: compare real protein sequences across 13 species (Ensembl), build a tree, read relatedness | [new] |
+| Human evolution and fossils (CAPS, CBSE) | S A | Timeline with labelled reconstructions and evidence notes | [new] |
+| Antibiotic resistance, MDR-TB, finishing a course | S A | Resistance lab | [new] |
+| Sickle cell and malaria | S A | Cross lab plus a population scenario | [partial] |
+| Biotechnology: GMOs, insulin, enzymes and fermenters | S A | Insulin story, GMO card, enzyme lock and key | [new] |
+| PCR, gel electrophoresis, DNA profiling and fingerprinting | A (CAPS, CBSE 12, A level) | Virtual gel lab: cut, run and compare bands with made-up teaching profiles (never real people) | [new] |
+| Genome projects, sequencing, bioinformatics, BLAST-style search | A U | Genome browser plus a sequence comparison tool (alignment of two sequences) | [new] |
+| Gene editing (CRISPR) concepts and ethics | A U | Variant-to-Fix "what if corrected", ethics card; no protocols | [partial] |
+| Protein structure and function, enzymes | S A U | AlphaFold, ESMFold, RMSD, lock and key | [partial] |
+| Cancer as a genetic disease | S A U | Cancer Lab | [done] |
+| Pharmacogenomics, drug targets | U (medicine, pharmacy) | Medicine tab (ChEMBL) | [partial] |
+| Biodiversity and human impact simulation (NGSS LS4-6) | S | Population engine, two areas with habitat change | [new] preset |
+| Investigation skills: hypothesis, variables, controls, repeats, data, conclusions | All | Experiment designer, investigation planner | [partial] |
+
+## 10. Features for every kind of school and institution
+
+### 10.1 All schools (primary, secondary, public, private, rural, urban, special)
+- **Syllabus picker:** choose your syllabus (EGCSE, IGCSE, GCSE, IB, AP, NGSS, CBSE, CAPS, WAEC and more) and see only its lessons, its vocabulary and its exam-style questions. Each lesson is tagged with syllabus codes. [new]
+- **Lessons, challenges and exam-style questions** for every topic in 9.2, written fresh (never copied from exam boards), with worked answers and mark-scheme-style feedback. [new]
+- **Teacher tools without accounts:** class assignments shared as a file or QR code; students' answers saved locally and exported as a file the teacher imports; a gradebook CSV. No personal data leaves the device. [new]
+- **LMS integration:** packages for Moodle, Google Classroom, Microsoft Teams and Canvas (LTI 1.3, SCORM 1.2/2004, xAPI), plus the Eswatini Learning Passport and other national platforms. [new]
+- **Offline-first and low-cost devices:** offline mode [done]; Android, a low-end mode, a USB or school-server install, and a Progressive Web App. [new]
+- **Classroom and projector mode** (large text, step-by-step), **printable worksheets and teacher guides** (PDF). [new]
+- **Accessibility (WCAG 2.2 AA):** keyboard control everywhere, screen-reader descriptions of every chart and 3D structure, a dyslexia-friendly font option, high contrast, captions on every video, reduced motion, simple-language mode. [partial]
+- **Languages:** English, Spanish, French and Portuguese [done]; siSwati, isiZulu, Afrikaans, Swahili, Hindi, Arabic, Chinese and others by community translation, with a translation guide and glossary file. [new]
+- **Special-needs and early years:** Discover mode with big pictures, read-aloud (text to speech), and fewer choices. [partial]
+- **Primary schools:** Discover mode lessons on "living things", heredity ("why do I look like my family?") and variation, with no jargon. [new]
+
+### 10.2 Universities, colleges and teacher training
+- **Lab mode for coursework:** real data, statistics, exports [done]; assignment templates per topic [new].
+- **Python package and Jupyter notebooks** (the same Rust core via the CLI or JSON API, or Python bindings) for bioinformatics and population-genetics courses. [new]
+- **Datasets:** downloadable, cited snapshots (cancer counts, structures, simulation outputs) with licences. [new]
+- **Teacher-training packs:** how to teach each topic with the app, common misconceptions (from examiner reports), and assessment ideas. [new]
+- **Citable releases:** Zenodo DOI and a CITATION.cff file. [owner: Zenodo account] · CITATION.cff [new]
+
+### 10.3 Medical, nursing, pharmacy and allied-health schools
+- **Clinical genetics teaching:** pedigrees with risk calculation, carrier screening concepts, ClinVar classifications explained, ACMG terms in plain language (education only). [new]
+- **Genetic counselling role-play:** made-up families and cases, never real patients. [new]
+- **Pharmacogenomics concepts** (e.g. why some people process a medicine differently), from public data, with clear "not for prescribing" labels. [new]
+- **Cancer genetics:** Cancer Lab [done], plus hereditary cancer (BRCA1) pedigree cases [new].
+
+### 10.4 Agricultural colleges, ministries of agriculture, research parks (e.g. RSTP)
+- **Breeding lab:** artificial selection, heritability, selection response, inbreeding, with livestock and crop teaching examples. [new]
+- **Plant and animal genes from Ensembl** (cow, chicken and others already supported; add Ensembl Plants for maize, rice, sorghum and cassava). [new]
+- No real breeding advice; labelled teaching models.
+
+### 10.5 Public health, ministries of health, NGOs
+- **Resistance and adherence lessons** (antibiotics, TB, HIV, malaria drug resistance) as conceptual models. [new]
+- **Health-literacy modules:** sickle cell carrier screening, why vaccines and screening matter (HPV and cervical cancer), smoking and DNA damage. Written with health professionals; education only. [new]
+
+### 10.6 Museums, science centres, libraries, outreach
+- **Kiosk mode:** full screen, resets itself, touch-friendly, attract loop. [new]
+- **Video and image export** for social media and talks [new]; a "story" mode that steps through a guided narrative (e.g. "One letter: sickle cell"). [new]
+
+### 10.7 Homeschool, adult learners, MOOCs
+- Self-paced courses with progress saved on the device; a certificate of completion (stored locally, not a credential). [new]
+
+### 10.8 Governments and ministries of education
+- **Syllabus coverage reports** per country (like section 3) [partial: Eswatini done]; a deployment guide; the privacy statement; an offline mass-install image; and pilot evaluation tools (a pre and post quiz, an anonymous usage summary the school chooses to share). [new]
+
+### 10.9 Privacy and trust (all institutions)
+- No accounts, no tracking, no ads; nothing leaves the device unless the user fetches public data. Designed to fit GDPR, POPIA (South Africa), the Eswatini Data Protection Act, COPPA and FERPA (USA). A plain-language privacy statement and data-flow diagram. [new]
+- An open licence (Apache-2.0); public data credits on every screen [done].
+
+## 11. Updated build order (replaces section 8)
+1. **Core topics shared by most syllabi:** DNA builder, transcription and translation animation, cell division with crossing over, karyotype and non-disjunction, variation lab, pedigree builder, dihybrid crosses with linkage and epistasis, Hardy–Weinberg.
+2. **Evolution and populations:** population presets (sickle cell and malaria, resistance, HIV adherence, bottleneck, founder effect, habitat change, breeding), tree lab (phylogeny from real sequences), human evolution timeline.
+3. **Biotechnology:** insulin story, GMO card, enzymes lock and key, virtual gel and PCR lab, gene switch (lac operon), CRISPR concept and ethics card.
+4. **Learning layer:** syllabus picker and tags, lessons and challenges, exam-style questions, investigation planner, teacher tools (assignments, file-based submissions, gradebook CSV), printable worksheets and teacher guides.
+5. **Reach:** Android and the low-end mode, the offline installer and USB image, the PWA, classroom, kiosk and projector modes, LMS packages (SCORM, LTI, xAPI), the Learning Passport package.
+6. **Higher education and professions:** Python package and notebooks, datasets, clinical-genetics and counselling cases, pharmacogenomics concepts, breeding lab, Ensembl Plants.
+7. **Quality:** genome browser, zoom journey, accessibility to WCAG 2.2 AA, the UI polish pass, translations (community process plus siSwati and other priority languages), the privacy statement, CITATION.cff, video export.
+8. **Release gate** (section 7), then merge to `main`.
+
+Every new module follows the safety rules in section 5. Every lesson is checked against at least one official syllabus document before it is tagged with that syllabus.
