@@ -2,7 +2,11 @@
 
 An open-source sandbox for genomes. Load real genomes, change a letter, a gene or the environment, and follow the effect from DNA to protein to cell to body to population. Built to be playable by a child and useful to a lab.
 
-**Status:** early development. Tested Rust core (11 factor cards, evolution model), real gene data, AlphaFold lookup, command-line tool, WebAssembly build, a Tauri desktop demo with a 3D protein viewer, and a website. No installers are released yet.
+**Status:** early development. No installers are released yet. Working today:
+- Rust core: one-letter edits, 11 mutation factor cards, a drift-and-selection evolution model
+- 10 bundled human genes checked against UniProt, plus any gene from any Ensembl species fetched live
+- Desktop app (Tauri): gene picker, cancer hotspot presets, factor lab, evolution chart, AlphaFold confidence and 3D viewer, predicted shape of the changed protein (ESMFold) with a shape-difference score
+- English and Spanish, command-line tool, WebAssembly build and a website with an in-browser demo
 
 ## Planned platforms
 Windows, macOS, Linux, Android, iOS and web (one shared Rust core, Tauri shell).

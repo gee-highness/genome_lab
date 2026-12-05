@@ -25,3 +25,10 @@ Every dataset used or planned, with version, licence and the credit to show. Upd
 2. No data from a real, named person.
 3. Show the credit text wherever the data appears in the app.
 4. Teaching-model rates (factor cards) are labelled `RoughEstimate`: they are chosen by the user and are not measurements.
+
+## Live sources (fetched only when the user asks)
+| Source | What | Licence / terms | Code |
+|---|---|---|---|
+| Ensembl REST (live) | Any protein-coding gene in any Ensembl species: canonical CDS, protein translated locally, Swiss-Prot accession from Ensembl cross-references | Ensembl data is freely available | `crates/genome-data/src/ensembl.rs` |
+| ESMFold (Meta AI, ESM Metagenomic Atlas API) | Predicted shape of a changed protein (up to 400 amino acids); only the amino-acid sequence is sent | Public API; predictions are approximate | `crates/genome-data/src/alphafold.rs` (`fold_sequence`) |
+

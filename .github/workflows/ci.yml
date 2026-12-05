@@ -32,3 +32,10 @@ jobs:
       - uses: dtolnay/rust-toolchain@1.97.0
         with: { targets: wasm32-unknown-unknown }
       - run: cargo build -p genome-wasm --target wasm32-unknown-unknown --release
+  js:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node --experimental-vm-modules scripts/check_js.mjs

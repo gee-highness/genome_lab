@@ -53,7 +53,7 @@ pub struct Prediction {
 
 /// Uses the system certificate store (and SSL_CERT_FILE) and honours HTTPS_PROXY,
 /// so it works behind school and corporate proxies.
-fn agent() -> ureq::Agent {
+pub(crate) fn agent() -> ureq::Agent {
     agent_with(Duration::from_secs(30))
 }
 

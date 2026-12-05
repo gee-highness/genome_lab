@@ -102,7 +102,8 @@ async fn fold(protein: String) -> Result<Folded, String> {
             mean_plddt: mean,
             residues,
             pdb,
-            credit: "ESMFold (Meta AI) via the ESM Metagenomic Atlas API; an approximate prediction",
+            credit:
+                "ESMFold (Meta AI) via the ESM Metagenomic Atlas API; an approximate prediction",
         })
     })
     .await
@@ -142,12 +143,38 @@ fn compare_structures(a: String, b: String) -> Option<f64> {
     genome_data::ca_rmsd(&a, &b)
 }
 
+/// Species offered in the picker (any Ensembl species name also works).
+#[tauri::command]
+fn list_species() -> Vec<(&'static str, &'static str)> {
+    genome_data::SPECIES.to_vec()
+}
+
+/// Fetch any protein-coding gene live from Ensembl.
+#[tauri::command]
+async fn fetch_gene(species: String, symbol: String) -> Result<GeneInfo, String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        let g = genome_data::fetch_gene(&species, &symbol).map_err(|e| e.to_string())?;
+        Ok(GeneInfo {
+            symbol: g.symbol,
+            name: g.name,
+            uniprot: g.uniprot,
+            chromosome: g.chromosome,
+            cds: g.cds,
+            protein: g.protein,
+        })
+    })
+    .await
+    .map_err(|e| e.to_string())?
+}
+
 fn main() {
     tauri::Builder::default()
         .invoke_handler(tauri::generate_handler![
             mutate_one,
             structure,
             fold,
+            list_species,
+            fetch_gene,
             compare_structures,
             list_hotspots,
             list_genes,

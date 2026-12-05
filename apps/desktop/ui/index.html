@@ -31,6 +31,10 @@ small{color:GrayText}
 <h2 id="h-gene"></h2>
 <div class="row"><label><span id="l-gene"></span><br><select id="gene"></select></label>
 <span id="geneinfo"></span></div>
+<div class="row"><label><span id="l-sp"></span><br><select id="species"></select></label>
+<label><span id="l-sym"></span><br><input id="symbol" size="12" placeholder="TP53"></label>
+<button id="fetchg"></button></div>
+<div id="gout" class="out" aria-live="polite"></div>
 <label for="cds" id="l-cds"></label>
 <textarea id="cds" rows="3" class="mono" style="width:100%"></textarea>
 
@@ -89,6 +93,8 @@ const T = {
   rmsd:v=>` Shape difference after best overlay: ${v} angstroms (under about 1 is a tiny change; a few or more is a visible change). Predictions are approximate, so small differences can be noise.`, normsd:' The two proteins have different lengths, so they cannot be overlaid.',
   foldres:(a,b,len)=>`Predicted shape of the changed protein (${len} amino acids), mean confidence ${a}; the original folds at ${b} with the same tool. Compare like with like: both come from ESMFold.`, foldbig:'This protein is longer than 400 amino acids, which the public service does not accept.',
   hot:'Try a known cancer hotspot', hotgo:'Apply hotspot', hotsfoot:'Education only, not medical advice.',
+  sp:'Or any species', sym:'Gene symbol', fetchg:'Fetch from Ensembl', gbusy:'Fetching…',
+  gok:(g,n)=>`Loaded ${g} (${n} amino acids) live from Ensembl.`, gnouni:' No reviewed UniProt entry, so no AlphaFold structure.',
   fac:'Factor card', rate:'Rate (chance per eligible base)', seed:'Seed (same seed = same result)', runf:'Run factor',
   acc:'UniProt accession', viewer:'3D view of the protein structure',
   strip:'AlphaFold confidence for each amino acid, from first to last',
@@ -119,6 +125,8 @@ const T = {
   rmsd:v=>` Diferencia de forma tras la mejor superposición: ${v} ångström (menos de 1 es un cambio diminuto; unos pocos o más es un cambio visible). Las predicciones son aproximadas, así que las diferencias pequeñas pueden ser ruido.`, normsd:' Las dos proteínas tienen distinta longitud, así que no se pueden superponer.',
   foldres:(a,b,len)=>`Forma predicha de la proteína cambiada (${len} aminoácidos), confianza media ${a}; la original se pliega con ${b} con la misma herramienta. Compara igual con igual: ambas vienen de ESMFold.`, foldbig:'Esta proteína tiene más de 400 aminoácidos, que el servicio público no acepta.',
   hot:'Probar un punto caliente conocido del cáncer', hotgo:'Aplicar', hotsfoot:'Solo educativo, no es consejo médico.',
+  sp:'O cualquier especie', sym:'Símbolo del gen', fetchg:'Traer de Ensembl', gbusy:'Buscando…',
+  gok:(g,n)=>`${g} (${n} aminoácidos) cargado en vivo desde Ensembl.`, gnouni:' Sin entrada revisada de UniProt, así que no hay estructura de AlphaFold.',
   fac:'Tarjeta de factor', rate:'Tasa (probabilidad por base elegible)', seed:'Semilla (misma semilla = mismo resultado)', runf:'Ejecutar factor',
   acc:'Acceso UniProt', viewer:'Vista 3D de la estructura de la proteína',
   strip:'Confianza de AlphaFold para cada aminoácido, del primero al último',
@@ -137,6 +145,21 @@ const T = {
   foot:'Datos: secuencias de Ensembl (GRCh38) y UniProt; AlphaFold Protein Structure Database (EMBL-EBI y Google DeepMind), CC BY 4.0; visor Mol* (MIT).',
   desk:'Esta demostración necesita la aplicación de escritorio de Genome Lab.'}
 };
+const FAC_ES = {
+  'replication-error': ['Errores de copia', 'Al copiar el ADN, la copiadora a veces pone la letra equivocada.'],
+  'spontaneous-deamination': ['C a T espontáneo', 'La letra C puede perder un pequeño grupo químico por sí sola y entonces se lee como T.'],
+  'uv-light': ['Luz ultravioleta', 'La luz UV daña letras C o T que están junto a otra C o T, lo que deja cambios de C a T.'],
+  'tobacco-smoke': ['Humo de tabaco', 'Las sustancias del humo se pegan a la letra G y al copiar a menudo se escribe T.'],
+  'alkylating-agent': ['Sustancias alquilantes', 'Algunas sustancias añaden un pequeño grupo a la G, que luego se copia como A.'],
+  'cpg-methylation': ['C metilada a T en CpG', 'Una C marcada que va antes de una G cambia a T más a menudo que otras C.'],
+  'ionising-radiation': ['Radiación ionizante', 'Los rayos X y gamma rompen el ADN; una reparación descuidada pierde algunas letras o cambia una.'],
+  'repeat-slippage': ['Deslizamiento en repeticiones', 'Cuando un patrón corto se repite, la copiadora puede perderse y añadir o quitar una copia.'],
+  'transposon-insertion': ['Gen saltarín', 'Un trozo móvil de ADN se copia en un sitio nuevo (aquí se usa un trozo de ejemplo).'],
+  'block-dup-del': ['Duplicaciones y deleciones', 'Un tramo de ADN se copia dos veces o se pierde, cambiando cuánto lleva el genoma.'],
+  'inversion': ['Inversión', 'Un tramo de ADN se corta, se da la vuelta y se vuelve a poner.'],
+};
+const facName = f => lang === 'es' && FAC_ES[f.id] ? FAC_ES[f.id][0] : f.name;
+const facSummary = f => lang === 'es' && FAC_ES[f.id] ? FAC_ES[f.id][1] : f.summary;
 let lang = 'en'; try { lang = localStorage.getItem('gl-lang') || 'en'; } catch (e) {}
 if (!T[lang]) lang = 'en';
 const t = (k, ...a) => { const v = T[lang][k]; return typeof v === 'function' ? v(...a) : v; };
@@ -162,16 +185,17 @@ let genes = [], factors = [], hotspots = [], last = null;
 function labels() {
   document.documentElement.lang = lang; $('lang').value = lang;
   $('intro').textContent = t('intro');
-  const map = {'l-gene':'gene','l-cds':'cds','l-pos':'pos','l-base':'base','go':'go','h-gene':'hgene','h-one':'hone','h-fac':'hfac','h-struct':'hstruct','l-hot':'hot','hotgo':'hotgo','foldbtn':'fold','foldnote':'foldnote','h-evo':'hevo','l-n':'n','l-p0':'p0','l-s':'sel','l-gens':'gens','l-eseed':'eseed','evo-run':'erun','evo-many':'emany','l-fac':'fac','l-rate':'rate','l-seed':'seed','runf':'runf','l-acc':'acc','foot':'foot'};
+  const map = {'l-gene':'gene','l-cds':'cds','l-pos':'pos','l-base':'base','go':'go','h-gene':'hgene','h-one':'hone','h-fac':'hfac','h-struct':'hstruct','l-sp':'sp','l-sym':'sym','fetchg':'fetchg','l-hot':'hot','hotgo':'hotgo','foldbtn':'fold','foldnote':'foldnote','h-evo':'hevo','l-n':'n','l-p0':'p0','l-s':'sel','l-gens':'gens','l-eseed':'eseed','evo-run':'erun','evo-many':'emany','l-fac':'fac','l-rate':'rate','l-seed':'seed','runf':'runf','l-acc':'acc','foot':'foot'};
   for (const [id, k] of Object.entries(map)) $(id).textContent = t(k);
   $('evo-intro').firstChild.textContent = t('evoi'); $('evo-chart').setAttribute('aria-label', t('echart'));
   $('strip').setAttribute('aria-label', t('strip')); $('viewer').setAttribute('aria-label', t('viewer'));
   $('legend').replaceChildren(...['vh','c','l','vl'].map(b => { const s = document.createElement('span'); const sw = document.createElement('span'); sw.className = 'sw'; sw.classList.add('p-' + b); s.append(sw, t(b)); return s; }));
   $('facinfo').firstChild.textContent = t('ev');
-  showGeneInfo(); showFactorInfo();
+  fillFactors(); showGeneInfo(); showFactorInfo();
 }
+function fillFactors() { const v = $('factor').value; $('factor').replaceChildren(...factors.map(f => new Option(facName(f), f.id))); if (v) $('factor').value = v; }
 function showGeneInfo() { const g = genes[$('gene').selectedIndex]; $('geneinfo').textContent = g ? t('geneinfo', g) : ''; }
-function showFactorInfo() { const f = factors[$('factor').selectedIndex]; if (f) $('facinfo').firstChild.textContent = f.summary + ' ' + t('ev'); }
+function showFactorInfo() { const f = factors[$('factor').selectedIndex]; if (f) $('facinfo').firstChild.textContent = facSummary(f) + ' ' + t('ev'); }
 function line(parent, text) { const d = document.createElement('div'); d.textContent = text; parent.appendChild(d); }
 
 async function init() {
@@ -181,7 +205,7 @@ async function init() {
     genes = await invoke('list_genes'); factors = await invoke('list_factors'); hotspots = await invoke('list_hotspots');
   } catch (e) { $('out').textContent = String(e); return; }
   $('gene').replaceChildren(...genes.map(g => new Option(`${g.symbol} · ${g.name}`, g.symbol)));
-  $('factor').replaceChildren(...factors.map(f => new Option(f.name, f.id)));
+  fillFactors();
   $('gene').onchange = () => { const g = genes[$('gene').selectedIndex]; $('cds').value = g.cds; $('acc').value = g.uniprot; last = null; showGeneInfo(); };
   $('factor').onchange = showFactorInfo;
   $('gene').onchange();
@@ -190,6 +214,8 @@ async function init() {
   const hn = () => { const h = hotspots[$('hot').value]; if (h) $('hotnote').firstChild.textContent = h.note + ' ' + t('hotsfoot'); };
   $('hot').onchange = hn; hn();
   $('hotgo').onclick = () => { const h = hotspots[$('hot').value]; $('gene').value = h.gene; $('gene').onchange(); $('pos').value = h.pos; $('base').value = h.base; mutate(); };
+  try { $('species').replaceChildren(...(await invoke('list_species')).map(([id, n]) => new Option(n, id))); } catch (e) {}
+  $('fetchg').onclick = fetchGene;
   $('foldbtn').onclick = foldMutant;
   $('go').onclick = mutate; $('runf').onclick = runFactor;
   $('evo-run').onclick = () => evolve(0); $('evo-many').onclick = () => evolve(200);
@@ -221,6 +247,16 @@ async function evolve(reps) {
       x.stroke();
       line(out, t('eone', r.mean_final_freq.toFixed(2), r.frequencies.length - 1));
     } else line(out, t('emanyr', r.replicates, r.fixed, r.lost, r.mean_final_freq.toFixed(2)));
+  } catch (e) { out.textContent = String(e); }
+}
+
+async function fetchGene() {
+  const out = $('gout'); out.textContent = t('gbusy');
+  try {
+    const g = await invoke('fetch_gene', { species: $('species').value, symbol: $('symbol').value });
+    const label = `${g.symbol} · ${g.name} (${$('species').selectedOptions[0].text})`;
+    genes.push(g); $('gene').append(new Option(label, g.symbol)); $('gene').selectedIndex = genes.length - 1; $('gene').onchange();
+    out.textContent = t('gok', g.symbol, g.protein.length) + (g.uniprot ? '' : t('gnouni'));
   } catch (e) { out.textContent = String(e); }
 }
 
