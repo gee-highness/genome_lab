@@ -196,6 +196,8 @@ enum Request {
         seed: u64,
     },
     Evolve(EvolveRequest),
+    Population(PopulationParams),
+    Experiment(ExperimentRequest),
 }
 
 fn to_json<T: Serialize>(r: Result<T, String>) -> String {
@@ -218,5 +220,119 @@ pub fn handle(request_json: &str) -> String {
             seed,
         }) => to_json(run_factor(&cds, &factor, rate, seed)),
         Ok(Request::Evolve(r)) => to_json(evolve(&r)),
+        Ok(Request::Population(p)) => to_json(population(&p)),
+        Ok(Request::Experiment(r)) => to_json(experiment(&r)),
     }
+}
+
+// ---- Populations and the experiment designer ----
+
+use genome_core::population::{run as run_population, PopulationParams, PopulationRun};
+use genome_core::stats;
+
+pub fn population(p: &PopulationParams) -> Result<PopulationRun, String> {
+    run_population(p)
+}
+
+#[derive(Deserialize)]
+pub struct ExperimentRequest {
+    /// Settings for the control group.
+    pub control: PopulationParams,
+    /// Settings for the treatment group.
+    pub treatment: PopulationParams,
+    /// How many independent runs per group (2 to 200).
+    pub replicates: u32,
+    /// What to measure: "freq" (final frequency of `locus` in `area`), "fitness" (final mean fitness
+    /// in `area`) or "diversity" (final gene diversity).
+    pub measure: String,
+    pub locus: u32,
+    pub area: u32,
+}
+
+#[derive(Serialize)]
+pub struct GroupStats {
+    pub values: Vec<f64>,
+    pub n: usize,
+    pub mean: f64,
+    pub sd: f64,
+    pub ci_low: f64,
+    pub ci_high: f64,
+}
+
+#[derive(Serialize)]
+pub struct ExperimentResult {
+    pub measure: String,
+    pub control: GroupStats,
+    pub treatment: GroupStats,
+    /// treatment mean minus control mean.
+    pub difference: f64,
+    pub t: f64,
+    pub df: f64,
+    /// Two-sided p-value of Welch's t-test.
+    pub p: f64,
+    pub verdict: String,
+    pub note: &'static str,
+}
+
+fn group(p: &PopulationParams, reps: u32, req: &ExperimentRequest) -> Result<GroupStats, String> {
+    let mut values = Vec::with_capacity(reps as usize);
+    for k in 0..reps {
+        let mut q = p.clone();
+        q.seed = p
+            .seed
+            .wrapping_add((k as u64).wrapping_mul(0x9E37_79B9_7F4A_7C15));
+        let r = run_population(&q)?;
+        let (a, l) = (req.area as usize, req.locus as usize);
+        let v = match req.measure.as_str() {
+            "freq" => r
+                .freq
+                .last()
+                .and_then(|g| g.get(a))
+                .and_then(|f| f.get(l))
+                .copied(),
+            "fitness" => r.mean_fitness.last().and_then(|f| f.get(a)).copied(),
+            "diversity" => r.diversity.last().copied(),
+            _ => return Err("measure must be freq, fitness or diversity".into()),
+        }
+        .ok_or("area or gene number is out of range")?;
+        values.push(v);
+    }
+    let s = stats::summarise(&values);
+    Ok(GroupStats {
+        n: s.n,
+        mean: s.mean,
+        sd: s.sd,
+        ci_low: s.ci_low,
+        ci_high: s.ci_high,
+        values,
+    })
+}
+
+pub fn experiment(req: &ExperimentRequest) -> Result<ExperimentResult, String> {
+    if !(2..=200).contains(&req.replicates) {
+        return Err("replicates must be 2 to 200".into());
+    }
+    let control = group(&req.control, req.replicates, req)?;
+    let treatment = group(&req.treatment, req.replicates, req)?;
+    let w =
+        stats::welch(&control.values, &treatment.values).ok_or("need at least 2 runs per group")?;
+    let verdict = if w.p < 0.05 {
+        format!("The groups differ (p = {:.3}). With this many runs the difference is unlikely to be chance alone.", w.p)
+    } else {
+        format!(
+            "No clear difference (p = {:.3}). It could be chance; try more runs.",
+            w.p
+        )
+    };
+    Ok(ExperimentResult {
+        measure: req.measure.clone(),
+        difference: w.diff,
+        t: w.t,
+        df: w.df,
+        p: w.p,
+        verdict,
+        note: "Teaching model (RoughEstimate). A small p-value shows the settings matter in this simulation, not that they matter in nature.",
+        control,
+        treatment,
+    })
 }

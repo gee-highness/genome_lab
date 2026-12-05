@@ -8,6 +8,7 @@ pub mod factors;
 pub mod factors_more;
 pub mod population;
 mod rng;
+pub mod stats;
 
 pub use codon::{classify_substitution, translate, Effect};
 pub use edit::{Edit, EditError, EditedSequence};

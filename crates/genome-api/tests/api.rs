@@ -51,3 +51,30 @@ fn bad_requests_give_errors_not_panics() {
     assert!(call(r#"{"op":"evolve","n":0}"#)["error"].is_string());
     assert!(call(r#"{"op":"mutate_one","cds":"ATGX","pos":0,"base":"A"}"#)["error"].is_string());
 }
+
+#[test]
+fn population_and_experiment_ops_work() {
+    let v = call(
+        r#"{"op":"population","size_per_area":100,"areas":1,"loci":2,"initial_freq":0.2,"selection":[[0.1,0.0]],"recombination":0.5,"mutation":0.0,"migration":0.0,"generations":20,"seed":5}"#,
+    );
+    assert_eq!(v["ok"]["freq"].as_array().unwrap().len(), 21);
+
+    let side = |s: f64| {
+        format!(
+            r#"{{"size_per_area":150,"areas":1,"loci":1,"initial_freq":0.3,"selection":[[{s}]],"recombination":0.5,"mutation":0.0,"migration":0.0,"generations":60,"seed":9}}"#
+        )
+    };
+    let req = format!(
+        r#"{{"op":"experiment","control":{},"treatment":{},"replicates":12,"measure":"freq","locus":0,"area":0}}"#,
+        side(0.0),
+        side(0.15)
+    );
+    let v = call(&req);
+    let r = &v["ok"];
+    assert!(r["difference"].as_f64().unwrap() > 0.2, "{r}");
+    assert!(r["p"].as_f64().unwrap() < 0.01, "{r}");
+    assert_eq!(r["control"]["values"].as_array().unwrap().len(), 12);
+
+    let bad = call(&req.replace("\"replicates\":12", "\"replicates\":1"));
+    assert!(bad["error"].as_str().unwrap().contains("replicates"));
+}
