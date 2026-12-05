@@ -5,6 +5,7 @@ mod codon;
 mod edit;
 pub mod evolution;
 pub mod factors;
+pub mod factors_more;
 mod rng;
 
 pub use codon::{classify_substitution, translate, Effect};

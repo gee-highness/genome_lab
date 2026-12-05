@@ -115,7 +115,7 @@ impl Factor for UvLight {
     }
 }
 
-fn revcomp(b: &[u8]) -> Vec<u8> {
+pub(crate) fn revcomp(b: &[u8]) -> Vec<u8> {
     b.iter()
         .rev()
         .map(|&c| match c {
@@ -128,13 +128,13 @@ fn revcomp(b: &[u8]) -> Vec<u8> {
 }
 
 /// Positions hit by a per-base chance, highest first (so edits do not shift later ones).
-fn hits(len: usize, rate: f64, rng: &mut SplitMix64) -> Vec<usize> {
+pub(crate) fn hits(len: usize, rate: f64, rng: &mut SplitMix64) -> Vec<usize> {
     let mut v: Vec<usize> = (0..len).filter(|_| rng.next_f64() < rate).collect();
     v.reverse();
     v
 }
 
-fn substitute_where(
+pub(crate) fn substitute_where(
     seq: &mut EditedSequence,
     rate: f64,
     seed: u64,
@@ -461,7 +461,7 @@ impl Factor for Inversion {
 
 /// Every available factor card.
 pub fn all() -> Vec<Box<dyn Factor>> {
-    vec![
+    let mut v: Vec<Box<dyn Factor>> = vec![
         Box::new(ReplicationError),
         Box::new(SpontaneousDeamination),
         Box::new(UvLight),
@@ -473,5 +473,20 @@ pub fn all() -> Vec<Box<dyn Factor>> {
         Box::new(TransposonInsertion),
         Box::new(BlockDuplicationDeletion),
         Box::new(Inversion),
-    ]
+    ];
+    use crate::factors_more::*;
+    for c in context_cards() {
+        v.push(Box::new(c));
+    }
+    v.push(Box::new(UvDouble));
+    v.push(Box::new(Intercalator));
+    v.push(Box::new(MismatchRepairLoss));
+    v.push(Box::new(MicrohomologyDeletion));
+    v.push(Box::new(SmallTandemDuplication));
+    v.push(Box::new(Chromothripsis));
+    v.push(Box::new(ViralIntegration));
+    v.push(Box::new(GeneConversion));
+    v.push(Box::new(CutAndRepair));
+    v.push(Box::new(AgeingClock));
+    v
 }

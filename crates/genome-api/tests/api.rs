@@ -8,7 +8,7 @@ fn call(req: &str) -> Value {
 #[test]
 fn lists_all_factors() {
     let v = call(r#"{"op":"factors"}"#);
-    assert_eq!(v["ok"].as_array().unwrap().len(), 11);
+    assert_eq!(v["ok"].as_array().unwrap().len(), 32);
 }
 
 #[test]
