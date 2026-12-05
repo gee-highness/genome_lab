@@ -6,10 +6,10 @@ Legend: [x] done and verified · [ ] to do · [owner] needs the owner's accounts
 
 ## Platform and plumbing
 - [x] HTTP client that works through proxies (ureq 3, system certificates, HTTPS_PROXY); live tests pass
-- [ ] Three modes: Discover (children), Explore, Lab (scientists), switchable at any time
-- [ ] Export (Lab): results as CSV and JSON, protein as FASTA, structures as PDB; no synthesis or ordering exports
-- [ ] Reproducible runs: save and load a settings file (seed + every parameter)
-- [ ] More languages: French and Portuguese, alongside English and Spanish
+- [x] Three modes: Discover (children), Explore, Lab (scientists), switchable at any time
+- [x] Export (Lab): results as CSV and JSON, protein as FASTA, structures as PDB; no synthesis or ordering exports
+- [x] Reproducible runs: save and load a settings file (seed + every parameter)
+- [x] More languages: French and Portuguese, alongside English and Spanish
 - [ ] Accessibility: keyboard controls for the 3D view, text description of each structure, screen-reader labels
 - [ ] Android build in CI (Tauri mobile); [owner] iOS build needs a Mac and an Apple developer account
 - [owner] Code signing (Windows, macOS), store listings, first tagged release
@@ -17,12 +17,12 @@ Legend: [x] done and verified · [ ] to do · [owner] needs the owner's accounts
 ## Science
 - [ ] Genome browser: chromosome map (real GRCh38 lengths) and the genes in any region, live from Ensembl
 - [ ] Zoom journey: DNA → gene → protein → cell → tissue → organ → body, real scale at every step
-- [ ] Factor cards: 30 or more, each with its mechanism and an evidence label
-- [ ] Populations with many genes: several loci, recombination, selection, drift, migration between two areas
-- [ ] Experiment designer: control vs treatment, replicates, parameter sweep, mean and 95% interval
-- [ ] Variant-to-Fix: ClinVar significance for a variant, effect, shape change, and "what if this letter were corrected"
-- [ ] Drug Discovery (education): known drugs for a target from ChEMBL, mechanism, phase; key-and-lock view; no design-for-harm
-- [ ] Cancer Lab: real tumour mutation counts per position from cBioPortal (TCGA PanCancer), lollipop chart per gene and cancer type
+- [x] Factor cards: 30 or more, each with its mechanism and an evidence label
+- [x] Populations with many genes: several loci, recombination, selection, drift, migration between two areas
+- [x] Experiment designer: control vs treatment, replicates, parameter sweep, mean and 95% interval
+- [ ] (ClinVar part done) Variant-to-Fix: ClinVar significance for a variant, effect, shape change, and "what if this letter were corrected"
+- [ ] (known drugs done) Drug Discovery (education): known drugs for a target from ChEMBL, mechanism, phase; key-and-lock view; no design-for-harm
+- [x] Cancer Lab: real tumour mutation counts per position from cBioPortal (TCGA PanCancer), lollipop chart per gene and cancer type
 - [ ] Lessons and challenges: short guided tasks for each mode
 
 ## Release gate
@@ -36,3 +36,15 @@ Legend: [x] done and verified · [ ] to do · [owner] needs the owner's accounts
 - [x] Bundled snapshot (1.1 MB gz): AlphaFold structures for 10 genes, 32 cancer studies x TP53/KRAS/PTEN/BRCA1, ChEMBL and ClinVar lookups (regenerate: `cargo run -p genome-data --example bundle --release`)
 - [x] Test: all bundled genes load structures, cancer and drug data with the network off
 - Not offline by design: new species genes (Ensembl) and ESMFold shape prediction of a changed protein, until fetched once
+
+## Curriculum and schools (from docs/UPDATED_PLAN.md, sections 4.2 and 4.3)
+- [ ] Cross lab: Punnett squares, sex inheritance, ABO codominance, sex linkage, pedigrees
+- [ ] DNA builder and cell division (mitosis vs meiosis)
+- [ ] Variation lab (continuous vs discontinuous)
+- [ ] Population scenarios: sickle cell and malaria, MDR-TB and antibiotic courses, HIV adherence, artificial selection
+- [ ] Insulin / genetic engineering story and GMO card; lock-and-key and enzyme temperature/pH view
+- [ ] Investigation planner (Paper 3/4 skills); lessons and exam-style questions per syllabus point; teacher pack
+- [ ] Syllabus genes bundled: TYR, F8, OPN1LW, ABO (plus existing HBB, INS, CFTR)
+- [ ] siSwati glossary and interface ([owner] native-speaker review)
+- [ ] Android build and APK; low-end mode; offline installers and USB bundle; PWA; classroom mode
+- [ ] Learning Passport package ([owner] MoET contact); expanded offline snapshot
