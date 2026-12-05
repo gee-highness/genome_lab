@@ -8,7 +8,8 @@ mod clinvar;
 mod ensembl;
 mod genes;
 mod hotspots;
-mod http;
+pub mod http;
+mod offline;
 mod rmsd;
 
 pub use alphafold::{
@@ -23,4 +24,5 @@ pub use clinvar::{hgvs_protein, lookup as clinvar_lookup, ClinVarRecord, CLINVAR
 pub use ensembl::{fetch_gene, SPECIES};
 pub use genes::{gene, genes, Gene};
 pub use hotspots::{dna_change, Hotspot, HOTSPOTS};
+pub use offline::bundled_count;
 pub use rmsd::ca_rmsd;

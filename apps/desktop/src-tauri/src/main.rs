@@ -170,6 +170,42 @@ async fn fetch_gene(species: String, symbol: String) -> Result<GeneInfo, String>
     .map_err(|e| e.to_string())?
 }
 
+#[derive(Serialize)]
+struct OfflineInfo {
+    offline: bool,
+    files: usize,
+    bytes: u64,
+    bundled: usize,
+}
+
+fn offline_info() -> OfflineInfo {
+    let (files, bytes) = genome_data::http::cache_size();
+    OfflineInfo {
+        offline: genome_data::http::is_offline(),
+        files,
+        bytes,
+        bundled: genome_data::bundled_count(),
+    }
+}
+
+/// Offline mode on or off; the answer says how much is saved on this device.
+#[tauri::command]
+fn set_offline(offline: bool) -> OfflineInfo {
+    genome_data::http::set_offline(offline);
+    offline_info()
+}
+
+#[tauri::command]
+fn offline_status() -> OfflineInfo {
+    offline_info()
+}
+
+#[tauri::command]
+fn clear_cache() -> OfflineInfo {
+    genome_data::http::clear_cache();
+    offline_info()
+}
+
 /// Debug helper: appends a line to the file named by GL_AUTOTEST_LOG (does nothing otherwise).
 #[tauri::command]
 fn gl_log(line: String) {
@@ -284,7 +320,12 @@ fn main() {
                     });
                 }
             }
-            let _ = app;
+            {
+                use tauri::Manager;
+                if let Ok(d) = app.path().app_cache_dir() {
+                    genome_data::http::set_cache_dir(Some(d.join("data")));
+                }
+            }
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
@@ -292,6 +333,9 @@ fn main() {
             structure,
             fold,
             gl_log,
+            set_offline,
+            offline_status,
+            clear_cache,
             population,
             experiment,
             cancer_studies,

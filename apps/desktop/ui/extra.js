@@ -186,6 +186,12 @@ function setupExtra() {
   $('e-pdb').onclick = () => { if (!window.lastPdb) { $('s-out').textContent = t('e-nopdb'); return; } download('structure.pdb', window.lastPdb, 'chemical/x-pdb'); };
   $('e-pop').onclick = () => { if (!lastPop) { $('s-out').textContent = t('e-nopop'); return; } const r = lastPop.result, rows = [['generation', 'area', 'gene', 'frequency']]; r.freq.forEach((g, i) => g.forEach((a, k) => a.forEach((v, j) => rows.push([i, 'AB'[k], j + 1, v])))); download('population.csv', csv(rows), 'text/csv'); };
   $('e-exp').onclick = () => { if (!lastExp) { $('s-out').textContent = t('e-noexp'); return; } download('experiment.json', JSON.stringify(lastExp, null, 2), 'application/json'); };
+  const offShow = i => { $('o-on').checked = i.offline; $('o-out').textContent = t('o-status', i); };
+  const offSet = on => invoke('set_offline', { offline: on }).then(offShow).catch(() => {});
+  $('o-on').onchange = e => { try { localStorage.setItem('gl-offline', e.target.checked ? '1' : '0'); } catch (x) {} offSet(e.target.checked); };
+  $('o-clear').onclick = () => invoke('clear_cache').then(offShow).catch(() => {});
+  let wasOff = false; try { wasOff = localStorage.getItem('gl-offline') === '1'; } catch (e) {}
+  (wasOff ? offSet(true) : invoke('offline_status').then(offShow)).catch(() => {});
   $('s-save').onclick = () => download('genome-lab-settings.json', JSON.stringify(settingsObject(), null, 2), 'application/json');
   $('s-load').onclick = () => { try { loadSettings(JSON.parse($('s-text').value)); $('s-out').textContent = t('s-loaded'); } catch (e) { $('s-out').textContent = String(e.message || e); } };
 }

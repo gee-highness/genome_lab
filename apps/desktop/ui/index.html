@@ -170,10 +170,16 @@ table.t{border-collapse:collapse;margin:6px 0;font-size:.95rem}table.t td,table.
 <div class="row"><button id="s-save" data-t="s-save"></button><button id="s-load" data-t="s-load"></button></div>
 <textarea id="s-text" rows="6" class="mono" aria-label="settings"></textarea>
 <div id="s-out" class="out" aria-live="polite"></div>
+<h2 data-t="h-offline"></h2>
+<p><small data-t="offline-intro"></small></p>
+<label class="chk"><input type="checkbox" id="o-on"> <span data-t="o-on"></span></label>
+<div class="row"><button id="o-clear" data-t="o-clear"></button></div>
+<div id="o-out" class="out" aria-live="polite"></div>
 </section>
 <p><small id="foot"></small></p>
 </main>
 <script src="i18n-extra.js"></script>
+<script src="i18n-offline.js"></script>
 <script src="extra.js"></script>
 <script>
 const T = {

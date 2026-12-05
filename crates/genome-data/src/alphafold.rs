@@ -10,6 +10,7 @@ pub enum DataError {
     BadAccession(String),
     BadUrl(String),
     Network(String),
+    Offline(String),
     NotFound(String),
     Parse(String),
 }
@@ -22,6 +23,10 @@ impl fmt::Display for DataError {
             }
             DataError::BadUrl(u) => write!(f, "refusing to download from {u}"),
             DataError::Network(e) => write!(f, "network problem: {e}"),
+            DataError::Offline(u) => write!(
+                f,
+                "offline: this was not saved on this device yet ({u}). Connect once to fetch it and it will work offline afterwards"
+            ),
             DataError::NotFound(a) => write!(f, "no AlphaFold prediction for {a}"),
             DataError::Parse(e) => write!(f, "unexpected data: {e}"),
         }
@@ -59,8 +64,10 @@ pub fn fetch_prediction(accession: &str) -> Result<Prediction, DataError> {
     if !valid_accession(accession) {
         return Err(DataError::BadAccession(accession.to_string()));
     }
-    let body = crate::http::get(&format!("{API}{accession}"))
-        .map_err(|_| DataError::NotFound(accession.to_string()))?;
+    let body = crate::http::get(&format!("{API}{accession}")).map_err(|e| match e {
+        DataError::Offline(_) | DataError::Network(_) => e,
+        _ => DataError::NotFound(accession.to_string()),
+    })?;
     let mut list: Vec<Prediction> =
         serde_json::from_str(&body).map_err(|e| DataError::Parse(e.to_string()))?;
     if list.is_empty() {
@@ -74,7 +81,7 @@ pub fn fetch_pdb(url: &str) -> Result<String, DataError> {
     if !url.starts_with(FILES_HOST) || url.contains("..") {
         return Err(DataError::BadUrl(url.to_string()));
     }
-    crate::http::get(url)
+    crate::http::get_file(url)
 }
 
 /// Per-residue pLDDT from a PDB file. AlphaFold stores it in the B-factor column of each CA atom.

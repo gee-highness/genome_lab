@@ -29,3 +29,10 @@ Legend: [x] done and verified · [ ] to do · [owner] needs the owner's accounts
 - [ ] All tests green on Windows, macOS and Linux; JS check; WASM; desktop check
 - [ ] Every screen exercised in the real desktop app with screenshots reviewed
 - [ ] Data and licence manifest complete; safety rules checked for every new module
+
+## Offline (done on build/full)
+- [x] Disk cache for every online source; stale-cache fallback when the network fails
+- [x] Offline mode switch (desktop Data tab); clear message when something was never saved
+- [x] Bundled snapshot (1.1 MB gz): AlphaFold structures for 10 genes, 32 cancer studies x TP53/KRAS/PTEN/BRCA1, ChEMBL and ClinVar lookups (regenerate: `cargo run -p genome-data --example bundle --release`)
+- [x] Test: all bundled genes load structures, cancer and drug data with the network off
+- Not offline by design: new species genes (Ensembl) and ESMFold shape prediction of a changed protein, until fetched once
