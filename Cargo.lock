@@ -113,6 +113,9 @@ dependencies = [
 [[package]]
 name = "genome-core"
 version = "0.0.1"
+dependencies = [
+ "serde",
+]
 
 [[package]]
 name = "genome-data"
