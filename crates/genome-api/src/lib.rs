@@ -199,6 +199,45 @@ enum Request {
     Population(PopulationParams),
     Experiment(ExperimentRequest),
     Traits,
+    HwExpected {
+        p: f64,
+    },
+    HwTest {
+        observed: [u32; 3],
+    },
+    Dihybrid(genome_core::dihybrid::DihybridParams),
+    Meiosis(genome_core::meiosis::MeiosisParams),
+    Aneuploidy,
+    Polygenic(genome_core::polygenic::PolygenicParams),
+    Pedigree {
+        people: Vec<genome_core::pedigree::Person>,
+        q: f64,
+    },
+    Selection(genome_core::scenarios::SelectionParams),
+    Drift(genome_core::scenarios::DriftParams),
+    Course(genome_core::scenarios::CourseParams),
+    Breeding(genome_core::scenarios::BreedingParams),
+    Align {
+        a: String,
+        b: String,
+    },
+    Tree {
+        names: Vec<String>,
+        seqs: Vec<String>,
+    },
+    Enzymes,
+    GelDigest {
+        seq: String,
+        enzymes: Vec<String>,
+    },
+    GelPcr {
+        template: String,
+        forward: String,
+        reverse: String,
+    },
+    GelCase {
+        seed: u64,
+    },
     Cross {
         trait_id: String,
         mother: String,
@@ -230,6 +269,27 @@ pub fn handle(request_json: &str) -> String {
         Ok(Request::Evolve(r)) => to_json(evolve(&r)),
         Ok(Request::Population(p)) => to_json(population(&p)),
         Ok(Request::Experiment(r)) => to_json(experiment(&r)),
+        Ok(Request::HwExpected { p }) => to_json(genome_core::hw::expected(p)),
+        Ok(Request::HwTest { observed }) => to_json(genome_core::hw::test(observed)),
+        Ok(Request::Dihybrid(p)) => to_json(genome_core::dihybrid::cross(&p)),
+        Ok(Request::Meiosis(p)) => to_json(genome_core::meiosis::run(&p)),
+        Ok(Request::Aneuploidy) => to_json(Ok(genome_core::meiosis::aneuploidy_table())),
+        Ok(Request::Polygenic(p)) => to_json(genome_core::polygenic::run(&p)),
+        Ok(Request::Pedigree { people, q }) => to_json(genome_core::pedigree::analyse(&people, q)),
+        Ok(Request::Selection(p)) => to_json(genome_core::scenarios::selection(&p)),
+        Ok(Request::Drift(p)) => to_json(genome_core::scenarios::drift(&p)),
+        Ok(Request::Course(p)) => to_json(genome_core::scenarios::course(&p)),
+        Ok(Request::Breeding(p)) => to_json(genome_core::scenarios::breeding(&p)),
+        Ok(Request::Align { a, b }) => to_json(genome_core::align::align(&a, &b)),
+        Ok(Request::Tree { names, seqs }) => to_json(tree(&names, &seqs)),
+        Ok(Request::Enzymes) => to_json(Ok(genome_core::gel::ENZYMES.to_vec())),
+        Ok(Request::GelDigest { seq, enzymes }) => to_json(gel_digest(&seq, &enzymes)),
+        Ok(Request::GelPcr {
+            template,
+            forward,
+            reverse,
+        }) => to_json(genome_core::gel::pcr(&template, &forward, &reverse)),
+        Ok(Request::GelCase { seed }) => to_json(Ok(gel_case(seed))),
         Ok(Request::Traits) => to_json(Ok(genome_core::cross::TRAITS.to_vec())),
         Ok(Request::Cross {
             trait_id,
@@ -355,4 +415,82 @@ pub fn experiment(req: &ExperimentRequest) -> Result<ExperimentResult, String> {
         control,
         treatment,
     })
+}
+
+#[derive(Serialize)]
+pub struct TreeResult {
+    pub names: Vec<String>,
+    pub distances: Vec<Vec<f64>>,
+    pub newick: String,
+    pub tree: genome_core::align::TreeNode,
+}
+
+/// Distance matrix (1 - identity of a global alignment) and a UPGMA tree for 2 to 20 sequences.
+pub fn tree(names: &[String], seqs: &[String]) -> Result<TreeResult, String> {
+    if names.len() != seqs.len() || !(2..=20).contains(&names.len()) {
+        return Err("give 2 to 20 names with one sequence each".into());
+    }
+    let distances = genome_core::align::distance_matrix(seqs)?;
+    let t = genome_core::align::upgma(names, &distances)?;
+    Ok(TreeResult {
+        names: names.to_vec(),
+        distances,
+        newick: genome_core::align::newick(&t),
+        tree: t,
+    })
+}
+
+#[derive(Serialize)]
+pub struct GelResult {
+    pub total: usize,
+    pub cuts: Vec<usize>,
+    pub fragments: Vec<usize>,
+    pub ladder: genome_core::gel::Lane,
+    pub lane: genome_core::gel::Lane,
+}
+
+pub fn gel_digest(seq: &str, enzymes: &[String]) -> Result<GelResult, String> {
+    let fragments = genome_core::gel::digest(seq, enzymes)?;
+    Ok(GelResult {
+        total: seq.bytes().filter(|b| !b.is_ascii_whitespace()).count(),
+        cuts: genome_core::gel::cuts(seq, enzymes)?,
+        lane: genome_core::gel::lane("Digest", &fragments),
+        ladder: genome_core::gel::ladder(),
+        fragments,
+    })
+}
+
+#[derive(Serialize)]
+pub struct GelCaseResult {
+    pub case: genome_core::gel::Case,
+    pub ladder: genome_core::gel::Lane,
+    /// Lane for the first locus: the scene sample and each suspect.
+    pub lanes: Vec<genome_core::gel::Lane>,
+}
+
+pub fn gel_case(seed: u64) -> GelCaseResult {
+    let case = genome_core::gel::case(seed);
+    let mut lanes = vec![];
+    let mut add = |p: &genome_core::gel::Profile| {
+        let l: Vec<usize> = p
+            .loci
+            .iter()
+            .flat_map(|(_, a, b)| {
+                [
+                    genome_core::gel::str_length(*a),
+                    genome_core::gel::str_length(*b),
+                ]
+            })
+            .collect();
+        lanes.push(genome_core::gel::lane_linear(&p.name, &l, 90.0, 210.0));
+    };
+    add(&case.scene);
+    for s in &case.suspects {
+        add(s);
+    }
+    GelCaseResult {
+        ladder: genome_core::gel::ladder(),
+        lanes,
+        case,
+    }
 }

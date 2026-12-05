@@ -90,3 +90,40 @@ fn cross_op_works() {
     );
     assert!(genome_api::handle(r#"{"op":"traits"}"#).contains("haemophilia"));
 }
+
+#[test]
+fn teaching_ops_work() {
+    let ok = |r: &str| {
+        let o = genome_api::handle(r);
+        assert!(o.contains("\"ok\""), "{r} -> {o}");
+        o
+    };
+    ok(r#"{"op":"hw_test","observed":[90,420,490]}"#);
+    ok(
+        r#"{"op":"dihybrid","mother":"AaBb","father":"AaBb","recombination":0.5,"epistasis":"none","offspring":100,"seed":1}"#,
+    );
+    ok(
+        r#"{"op":"meiosis","pairs":23,"crossovers_per_pair":1.0,"nondisjunction":0.05,"cells":10,"seed":1}"#,
+    );
+    ok(
+        r#"{"op":"polygenic","loci":10,"allele_freq":0.5,"effect":1,"env_sd":2,"n":500,"bins":15,"seed":1}"#,
+    );
+    ok(
+        r#"{"op":"pedigree","q":0.01,"people":[{"id":"f","sex":"M","affected":false},{"id":"m","sex":"F","affected":false},{"id":"c","sex":"F","affected":true,"father":"f","mother":"m"}]}"#,
+    );
+    ok(
+        r#"{"op":"selection","n":1000,"p0":0.05,"w":[0.85,1,0.2],"generations":50,"replicates":3,"seed":1}"#,
+    );
+    ok(
+        r#"{"op":"drift","sizes":[[0,1000],[10,10]],"p0":0.5,"generations":40,"replicates":5,"seed":1}"#,
+    );
+    ok(
+        r#"{"op":"breeding","n":500,"mean0":100,"sd":10,"heritability":0.4,"selected":0.2,"generations":5,"seed":1}"#,
+    );
+    ok(r#"{"op":"align","a":"MKTAYIAKQR","b":"MKTAYLAKQR"}"#);
+    ok(r#"{"op":"tree","names":["a","b","c"],"seqs":["MKTAYIAKQR","MKTAYIAKQR","MKTWWWWKQR"]}"#);
+    ok(r#"{"op":"gel_digest","seq":"AAAAGAATTCCCCCCGAATTCAAAA","enzymes":["EcoRI"]}"#);
+    ok(r#"{"op":"gel_case","seed":3}"#);
+    ok(r#"{"op":"aneuploidy"}"#);
+    assert!(genome_api::handle(r#"{"op":"hw_test","observed":[5,0,0]}"#).contains("error"));
+}
