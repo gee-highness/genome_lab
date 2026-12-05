@@ -59,6 +59,8 @@ struct Structure {
     organism: Option<String>,
     mean_plddt: f64,
     sequence_matches: bool,
+    match_len: usize,
+    entry_len: usize,
     residues: Vec<(u32, f32)>,
     pdb: String,
     credit: &'static str,
@@ -72,6 +74,8 @@ async fn structure(accession: String, protein: String) -> Result<Structure, Stri
         let pdb = genome_data::fetch_pdb(&p.pdb_url).map_err(|e| e.to_string())?;
         Ok(Structure {
             sequence_matches: genome_data::sequence_matches(&protein, &p),
+            match_len: genome_data::matching_prefix(&protein, &p),
+            entry_len: p.sequence.len(),
             gene: p.gene,
             description: p.description,
             organism: p.organism,

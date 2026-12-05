@@ -102,15 +102,15 @@ table.t{border-collapse:collapse;margin:6px 0;font-size:.95rem}table.t td,table.
 <label><span data-t="p-size"></span><br><input id="p-size" type="number" min="2" max="20000" value="200"></label>
 <label><span data-t="p-areas"></span><br><select id="p-areas"><option>1</option><option selected>2</option></select></label>
 <label><span data-t="p-loci"></span><br><input id="p-loci" type="number" min="1" max="20" value="3"></label>
-<label><span data-t="p-p0"></span><br><input id="p-p0" type="number" min="0" max="1" step="0.05" value="0.1"></label>
+<label><span data-t="p-p0"></span><br><input id="p-p0" type="number" min="0" max="1" step="0.05" value="0.3"></label>
 <label><span data-t="p-gens"></span><br><input id="p-gens" type="number" min="1" max="5000" value="150"></label>
 </div>
 <div class="row">
-<label><span data-t="p-sel1"></span><br><input id="p-sel1" class="mono" size="20" value="0.05, 0, -0.02"></label>
-<label id="p-sel2-wrap"><span data-t="p-sel2"></span><br><input id="p-sel2" class="mono" size="20" value="-0.05, 0, -0.02"></label>
+<label><span data-t="p-sel1"></span><br><input id="p-sel1" class="mono" size="20" value="0.1, 0, -0.05"></label>
+<label id="p-sel2-wrap"><span data-t="p-sel2"></span><br><input id="p-sel2" class="mono" size="20" value="-0.1, 0, -0.05"></label>
 </div>
 <div class="row">
-<label><span data-t="p-rec"></span><br><input id="p-rec" type="number" min="0" max="0.5" step="0.05" value="0.5"></label>
+<label><span data-t="p-rec"></span><br><input id="p-rec" type="number" min="0" max="0.5" step="0.05" value="0.1"></label>
 <label><span data-t="p-mut"></span><br><input id="p-mut" type="number" min="0" max="1" step="0.0005" value="0"></label>
 <label><span data-t="p-mig"></span><br><input id="p-mig" type="number" min="0" max="1" step="0.01" value="0.01"></label>
 <label><span data-t="p-seed"></span><br><input id="p-seed" type="number" min="0" value="1"></label>
@@ -421,7 +421,7 @@ async function showStructure(residue) {
     s.residues.forEach(([res, v], i) => { const b = band(v); counts[b]++; cx.fillStyle = pattern(cx, b); cx.fillRect(i * w, 14, Math.ceil(w), 30); });
     const pct = k => Math.round(100 * counts[k] / n);
     let text = t('sres', s.gene || '', s.description || '', s.organism || '', s.mean_plddt.toFixed(1)) + t('bands', pct('vh'), pct('c'), pct('l'), pct('vl'));
-    if (!s.sequence_matches) text += t('warn');
+    if (!s.sequence_matches) text += s.match_len > 0.5 * s.entry_len ? t('warn2', s.match_len, s.entry_len) : t('warn');
     if (residue) {
       const hit = s.residues.find(x => x[0] === residue);
       cx.fillStyle = '#d4493f'; cx.fillRect((residue - 0.5) * w - 1.5, 4, 3, 52);

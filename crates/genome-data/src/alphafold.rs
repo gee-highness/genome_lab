@@ -120,6 +120,15 @@ pub fn sequence_matches(translated: &str, prediction: &Prediction) -> bool {
         || prediction.sequence.starts_with(translated) && !translated.is_empty()
 }
 
+/// How many residues at the start are identical (a different isoform often differs only near the end).
+pub fn matching_prefix(translated: &str, prediction: &Prediction) -> usize {
+    translated
+        .bytes()
+        .zip(prediction.sequence.bytes())
+        .take_while(|(a, b)| a == b)
+        .count()
+}
+
 const ESM_URL: &str = "https://api.esmatlas.com/foldSequence/v1/pdb/";
 /// The public ESMFold service accepts up to this many residues.
 pub const ESMFOLD_MAX: usize = 400;
@@ -167,6 +176,20 @@ fn scale_confidence(pdb: &str) -> String {
 #[cfg(test)]
 mod fold_tests {
     use super::*;
+    #[test]
+    fn prefix_counts_identical_start() {
+        let p = Prediction {
+            accession: String::new(),
+            gene: None,
+            description: None,
+            organism: None,
+            mean_plddt: 0.0,
+            sequence: "MTEYK".into(),
+            pdb_url: String::new(),
+            cif_url: String::new(),
+        };
+        assert_eq!(matching_prefix("MTEQK", &p), 3);
+    }
     #[test]
     fn rejects_bad_sequences() {
         assert!(fold_sequence("MK").is_err());

@@ -1,8 +1,9 @@
-// Offline-mode strings (merged into GL_X; other languages fall back to English where missing).
+// Offline-mode strings and a few late additions (merged into GL_X; other languages fall back to English where missing).
 (function () {
   const X = window.GL_X;
   const add = (l, o) => Object.assign(X[l] = X[l] || {}, o);
   add('en', {
+    'warn2': (n, m) => ` Note: this protein is identical to the AlphaFold entry up to residue ${n} of ${m}; after that it is a different isoform (a different version of the same gene). Changes before residue ${n} are shown correctly.`,
     'h-offline': 'Offline mode',
     'offline-intro': 'Genome Lab keeps what it fetches on this device, and ships structures and cancer data for its 10 built-in genes, so these work with no internet. New genes and new shape predictions need a connection once.',
     'o-on': 'Never use the internet (offline mode)',
@@ -10,6 +11,7 @@
     'o-status': i => `${i.offline ? 'Offline mode is on.' : 'Online when needed.'} Built in: ${i.bundled} data files. Saved on this device: ${i.files} files, ${(i.bytes / 1048576).toFixed(1)} MB.`
   });
   add('es', {
+    'warn2': (n, m) => ` Nota: esta proteína es idéntica a la entrada de AlphaFold hasta el residuo ${n} de ${m}; después es otra isoforma (otra versión del mismo gen). Los cambios antes del residuo ${n} se muestran bien.`,
     'h-offline': 'Modo sin conexión',
     'offline-intro': 'Genome Lab guarda en este dispositivo lo que descarga e incluye estructuras y datos de cáncer de sus 10 genes integrados, así que funcionan sin internet. Genes nuevos y predicciones de forma nuevas necesitan conexión una vez.',
     'o-on': 'No usar nunca internet (modo sin conexión)',

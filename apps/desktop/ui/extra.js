@@ -140,7 +140,7 @@ async function runVar(fromLast) {
     const r = await invoke('clinvar', { gene: $('v-gene').value, from: $('v-from').value.toUpperCase(), pos: +$('v-pos').value, to: $('v-to').value.toUpperCase() });
     out.replaceChildren(); line(out, r.hgvs);
     if (!r.records.length) line(out, t('v-empty'));
-    for (const x of r.records) { line(out, `${x.title}: ${x.germline || '–'}${x.review_status ? ' (' + x.review_status + ')' : ''}${x.oncogenicity ? ' · ' + t('v-onc') + ': ' + x.oncogenicity : ''}`); line(out, x.url); }
+    for (const x of r.records) { line(out, `${x.title}: ${x.germline || '–'}${x.review_status ? ' (' + x.review_status + ')' : ''}${x.oncogenicity ? ' · ' + t('v-onc') + ': ' + x.oncogenicity : ''}`); line(out, x.url); if (x.note) line(out, x.note); }
     line(out, r.credit + '. ' + t('v-note'));
   } catch (e) { out.textContent = String(e); }
 }

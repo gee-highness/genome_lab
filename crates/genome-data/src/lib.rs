@@ -13,8 +13,8 @@ mod offline;
 mod rmsd;
 
 pub use alphafold::{
-    confidence_band, fetch_pdb, fetch_prediction, fold_sequence, parse_plddt, sequence_matches,
-    Band, DataError, Prediction, ESMFOLD_MAX,
+    confidence_band, fetch_pdb, fetch_prediction, fold_sequence, matching_prefix, parse_plddt,
+    sequence_matches, Band, DataError, Prediction, ESMFOLD_MAX,
 };
 pub use cbioportal::{
     cancer_studies, gene_mutations, CancerStudy, GeneSummary, PositionCount, CBIO_CREDIT,

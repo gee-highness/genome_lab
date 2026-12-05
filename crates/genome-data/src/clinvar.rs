@@ -15,6 +15,8 @@ pub struct ClinVarRecord {
     pub review_status: String,
     pub oncogenicity: String,
     pub url: String,
+    /// Empty normally. Set when the record was found under the older numbering that does not count the first Met.
+    pub note: String,
 }
 
 const AA3: [(char, &str); 21] = [
@@ -84,6 +86,7 @@ pub(crate) fn parse_summary(json: &str, wanted: &str) -> Vec<ClinVarRecord> {
                 return None;
             }
             Some(ClinVarRecord {
+                note: String::new(),
                 id: id.clone(),
                 germline: s(r, "germline_classification", "description"),
                 review_status: s(r, "germline_classification", "review_status"),
@@ -97,6 +100,27 @@ pub(crate) fn parse_summary(json: &str, wanted: &str) -> Vec<ClinVarRecord> {
 
 /// ClinVar records for a single amino-acid change in a human gene (Met = 1 numbering).
 pub fn lookup(gene: &str, from: char, pos: u32, to: char) -> Result<Vec<ClinVarRecord>, DataError> {
+    let found = lookup_exact(gene, from, pos, to)?;
+    if found.is_empty() && pos > 1 {
+        // Some classic variants (sickle cell, HBB) are recorded without counting the start Met.
+        let mut legacy = lookup_exact(gene, from, pos - 1, to)?;
+        for r in &mut legacy {
+            r.note = format!(
+                "Recorded as position {} in the older numbering that does not count the first Met (your position {pos}).",
+                pos - 1
+            );
+        }
+        return Ok(legacy);
+    }
+    Ok(found)
+}
+
+fn lookup_exact(
+    gene: &str,
+    from: char,
+    pos: u32,
+    to: char,
+) -> Result<Vec<ClinVarRecord>, DataError> {
     if gene.is_empty()
         || gene.len() > 20
         || !gene.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'-')
