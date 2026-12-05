@@ -2,15 +2,24 @@
 //! always credit "AlphaFold Protein Structure Database" where they are shown.
 
 mod alphafold;
+mod cbioportal;
+mod chembl;
+mod clinvar;
 mod ensembl;
 mod genes;
 mod hotspots;
+mod http;
 mod rmsd;
 
 pub use alphafold::{
     confidence_band, fetch_pdb, fetch_prediction, fold_sequence, parse_plddt, sequence_matches,
     Band, DataError, Prediction, ESMFOLD_MAX,
 };
+pub use cbioportal::{
+    cancer_studies, gene_mutations, CancerStudy, GeneSummary, PositionCount, CBIO_CREDIT,
+};
+pub use chembl::{known_drugs, KnownDrug, CHEMBL_CREDIT};
+pub use clinvar::{hgvs_protein, lookup as clinvar_lookup, ClinVarRecord, CLINVAR_CREDIT};
 pub use ensembl::{fetch_gene, SPECIES};
 pub use genes::{gene, genes, Gene};
 pub use hotspots::{dna_change, Hotspot, HOTSPOTS};

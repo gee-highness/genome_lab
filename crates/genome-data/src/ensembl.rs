@@ -1,7 +1,7 @@
 //! Fetch any protein-coding gene live from Ensembl REST (vertebrates and model organisms).
 //! The protein is translated here from Ensembl's coding sequence, and the UniProt
 //! accession (for AlphaFold) comes from Ensembl's own cross-references.
-use crate::alphafold::agent;
+use crate::http::get;
 use crate::{DataError, Gene};
 use genome_core::translate;
 use serde::Deserialize;
@@ -50,19 +50,6 @@ struct Lookup {
 struct Xref {
     dbname: String,
     primary_id: String,
-}
-
-fn get(url: &str) -> Result<String, DataError> {
-    match agent().get(url).call() {
-        Ok(r) => r
-            .into_string()
-            .map_err(|e| DataError::Network(e.to_string())),
-        Err(ureq::Error::Status(c @ (400 | 404), r)) => Err(DataError::NotFound(format!(
-            "{c} {url}: {}",
-            r.into_string().unwrap_or_default()
-        ))),
-        Err(e) => Err(DataError::Network(e.to_string())),
-    }
 }
 
 /// The reviewed (Swiss-Prot) UniProt accession from an Ensembl xrefs response.

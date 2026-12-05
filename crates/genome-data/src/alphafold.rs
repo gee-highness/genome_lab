@@ -1,5 +1,4 @@
 use std::fmt;
-use std::time::Duration;
 
 use serde::Deserialize;
 
@@ -51,25 +50,6 @@ pub struct Prediction {
     pub cif_url: String,
 }
 
-/// Uses the system certificate store (and SSL_CERT_FILE) and honours HTTPS_PROXY,
-/// so it works behind school and corporate proxies.
-pub(crate) fn agent() -> ureq::Agent {
-    agent_with(Duration::from_secs(30))
-}
-
-fn agent_with(timeout: Duration) -> ureq::Agent {
-    let mut b = ureq::AgentBuilder::new()
-        .timeout(timeout)
-        .user_agent("genome-lab");
-    let env = ["HTTPS_PROXY", "https_proxy", "ALL_PROXY", "all_proxy"]
-        .iter()
-        .find_map(|k| std::env::var(k).ok().filter(|v| !v.is_empty()));
-    if let Some(p) = env.and_then(|u| ureq::Proxy::new(u).ok()) {
-        b = b.proxy(p);
-    }
-    b.build()
-}
-
 /// UniProt accessions are 6 to 10 letters and digits. Checked before building a URL.
 fn valid_accession(a: &str) -> bool {
     (6..=10).contains(&a.len()) && a.bytes().all(|b| b.is_ascii_alphanumeric())
@@ -79,14 +59,8 @@ pub fn fetch_prediction(accession: &str) -> Result<Prediction, DataError> {
     if !valid_accession(accession) {
         return Err(DataError::BadAccession(accession.to_string()));
     }
-    let resp = match agent().get(&format!("{API}{accession}")).call() {
-        Ok(r) => r,
-        Err(ureq::Error::Status(404, _)) => return Err(DataError::NotFound(accession.to_string())),
-        Err(e) => return Err(DataError::Network(e.to_string())),
-    };
-    let body = resp
-        .into_string()
-        .map_err(|e| DataError::Network(e.to_string()))?;
+    let body = crate::http::get(&format!("{API}{accession}"))
+        .map_err(|_| DataError::NotFound(accession.to_string()))?;
     let mut list: Vec<Prediction> =
         serde_json::from_str(&body).map_err(|e| DataError::Parse(e.to_string()))?;
     if list.is_empty() {
@@ -100,12 +74,7 @@ pub fn fetch_pdb(url: &str) -> Result<String, DataError> {
     if !url.starts_with(FILES_HOST) || url.contains("..") {
         return Err(DataError::BadUrl(url.to_string()));
     }
-    agent()
-        .get(url)
-        .call()
-        .map_err(|e| DataError::Network(e.to_string()))?
-        .into_string()
-        .map_err(|e| DataError::Network(e.to_string()))
+    crate::http::get(url)
 }
 
 /// Per-residue pLDDT from a PDB file. AlphaFold stores it in the B-factor column of each CA atom.
@@ -161,12 +130,7 @@ pub fn fold_sequence(seq: &str) -> Result<String, DataError> {
             "ESMFold needs 16 to {ESMFOLD_MAX} standard amino acids"
         )));
     }
-    let pdb = agent_with(Duration::from_secs(120))
-        .post(ESM_URL)
-        .send_string(&seq)
-        .map_err(|e| DataError::Network(e.to_string()))?
-        .into_string()
-        .map_err(|e| DataError::Network(e.to_string()))?;
+    let pdb = crate::http::post(ESM_URL, &seq, 120)?;
     Ok(scale_confidence(&pdb))
 }
 
