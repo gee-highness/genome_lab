@@ -2,6 +2,7 @@
 //! Phase 0 scope: store, edit, translate, classify a point mutation, seeded random mutation.
 
 mod codon;
+pub mod cross;
 mod edit;
 pub mod evolution;
 pub mod factors;

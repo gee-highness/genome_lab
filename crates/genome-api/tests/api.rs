@@ -78,3 +78,15 @@ fn population_and_experiment_ops_work() {
     let bad = call(&req.replace("\"replicates\":12", "\"replicates\":1"));
     assert!(bad["error"].as_str().unwrap().contains("replicates"));
 }
+
+#[test]
+fn cross_op_works() {
+    let out = genome_api::handle(
+        r#"{"op":"cross","trait_id":"sickle","mother":"HbA HbS","father":"HbA HbS","offspring":400,"seed":1}"#,
+    );
+    assert!(
+        out.contains("sickle cell anaemia") && out.contains("\"ok\""),
+        "{out}"
+    );
+    assert!(genome_api::handle(r#"{"op":"traits"}"#).contains("haemophilia"));
+}

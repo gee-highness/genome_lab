@@ -38,7 +38,7 @@ Legend: [x] done and verified · [ ] to do · [owner] needs the owner's accounts
 - Not offline by design: new species genes (Ensembl) and ESMFold shape prediction of a changed protein, until fetched once
 
 ## Curriculum and schools (from docs/UPDATED_PLAN.md, sections 4.2 and 4.3)
-- [ ] Cross lab: Punnett squares, sex inheritance, ABO codominance, sex linkage, pedigrees
+- [x] Cross lab: Punnett squares, sex inheritance, ABO codominance, sex linkage, chi-square (pedigree view still to do)
 - [ ] DNA builder and cell division (mitosis vs meiosis)
 - [ ] Variation lab (continuous vs discontinuous)
 - [ ] Population scenarios: sickle cell and malaria, MDR-TB and antibiotic courses, HIV adherence, artificial selection

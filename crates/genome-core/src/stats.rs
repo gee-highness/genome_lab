@@ -180,6 +180,54 @@ pub fn welch(a: &[f64], b: &[f64]) -> Option<Welch> {
     })
 }
 
+/// Upper tail of the chi-square distribution: P(X >= x) with `df` degrees of freedom.
+pub fn chi2_p(x: f64, df: f64) -> f64 {
+    if x <= 0.0 {
+        return 1.0;
+    }
+    let (a, z) = (df / 2.0, x / 2.0);
+    let gln = ln_gamma(a);
+    if z < a + 1.0 {
+        // series for the lower part
+        let (mut ap, mut sum) = (a, 1.0 / a);
+        let mut del = sum;
+        for _ in 0..500 {
+            ap += 1.0;
+            del *= z / ap;
+            sum += del;
+            if del.abs() < sum.abs() * 1e-14 {
+                break;
+            }
+        }
+        1.0 - sum * (-z + a * z.ln() - gln).exp()
+    } else {
+        // continued fraction for the upper part (Lentz)
+        let mut b = z + 1.0 - a;
+        let mut c = 1.0 / 1e-300;
+        let mut d = 1.0 / b;
+        let mut h = d;
+        for i in 1..500 {
+            let an = -(i as f64) * (i as f64 - a);
+            b += 2.0;
+            d = an * d + b;
+            if d.abs() < 1e-300 {
+                d = 1e-300;
+            }
+            c = b + an / c;
+            if c.abs() < 1e-300 {
+                c = 1e-300;
+            }
+            d = 1.0 / d;
+            let del = d * c;
+            h *= del;
+            if (del - 1.0).abs() < 1e-14 {
+                break;
+            }
+        }
+        (-z + a * z.ln() - gln).exp() * h
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

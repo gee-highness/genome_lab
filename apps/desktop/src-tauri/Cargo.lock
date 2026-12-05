@@ -1029,6 +1029,7 @@ name = "genome-lab-desktop"
 version = "0.0.1"
 dependencies = [
  "genome-api",
+ "genome-core",
  "genome-data",
  "serde",
  "tauri",

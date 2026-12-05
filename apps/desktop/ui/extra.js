@@ -27,7 +27,7 @@ function setMode(m) {
   try { localStorage.setItem('gl-mode', m); } catch (e) {}
   $('modeinfo').firstChild.textContent = t('mi-' + m);
   const cur = document.querySelector('[data-pane]:not([hidden])');
-  const bad = cur && ((m === 'discover' && cur.dataset.pane !== 'lab') || (m === 'explore' && cur.dataset.pane === 'data'));
+  const bad = cur && ((m === 'discover' && !['lab', 'inherit'].includes(cur.dataset.pane)) || (m === 'explore' && cur.dataset.pane === 'data'));
   if (bad) showTab('lab');
 }
 

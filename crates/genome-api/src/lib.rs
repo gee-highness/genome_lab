@@ -198,6 +198,14 @@ enum Request {
     Evolve(EvolveRequest),
     Population(PopulationParams),
     Experiment(ExperimentRequest),
+    Traits,
+    Cross {
+        trait_id: String,
+        mother: String,
+        father: String,
+        offspring: u32,
+        seed: u64,
+    },
 }
 
 fn to_json<T: Serialize>(r: Result<T, String>) -> String {
@@ -222,6 +230,17 @@ pub fn handle(request_json: &str) -> String {
         Ok(Request::Evolve(r)) => to_json(evolve(&r)),
         Ok(Request::Population(p)) => to_json(population(&p)),
         Ok(Request::Experiment(r)) => to_json(experiment(&r)),
+        Ok(Request::Traits) => to_json(Ok(genome_core::cross::TRAITS.to_vec())),
+        Ok(Request::Cross {
+            trait_id,
+            mother,
+            father,
+            offspring,
+            seed,
+        }) => to_json(
+            genome_core::cross::cross(&trait_id, &mother, &father, offspring, seed)
+                .map_err(|e| e.to_string()),
+        ),
     }
 }
 

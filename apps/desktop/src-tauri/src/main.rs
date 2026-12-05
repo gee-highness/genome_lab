@@ -210,6 +210,25 @@ fn clear_cache() -> OfflineInfo {
     offline_info()
 }
 
+/// Cross lab: list of teaching traits.
+#[tauri::command]
+fn traits() -> Vec<genome_core::cross::Trait> {
+    genome_core::cross::TRAITS.to_vec()
+}
+
+/// Cross lab: Punnett square, expected ratios and simulated offspring.
+#[tauri::command]
+fn cross(
+    trait_id: String,
+    mother: String,
+    father: String,
+    offspring: u32,
+    seed: u64,
+) -> Result<genome_core::cross::CrossResult, String> {
+    genome_core::cross::cross(&trait_id, &mother, &father, offspring, seed)
+        .map_err(|e| e.to_string())
+}
+
 /// Debug helper: appends a line to the file named by GL_AUTOTEST_LOG (does nothing otherwise).
 #[tauri::command]
 fn gl_log(line: String) {
@@ -337,6 +356,8 @@ fn main() {
             structure,
             fold,
             gl_log,
+            traits,
+            cross,
             set_offline,
             offline_status,
             clear_cache,
