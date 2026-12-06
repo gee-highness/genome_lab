@@ -199,6 +199,9 @@ enum Request {
     Population(PopulationParams),
     Experiment(ExperimentRequest),
     Traits,
+    CentralDogma {
+        dna: String,
+    },
     HwExpected {
         p: f64,
     },
@@ -290,6 +293,7 @@ pub fn handle(request_json: &str) -> String {
             reverse,
         }) => to_json(genome_core::gel::pcr(&template, &forward, &reverse)),
         Ok(Request::GelCase { seed }) => to_json(Ok(gel_case(seed))),
+        Ok(Request::CentralDogma { dna }) => to_json(central_dogma(&dna)),
         Ok(Request::Traits) => to_json(Ok(genome_core::cross::TRAITS.to_vec())),
         Ok(Request::Cross {
             trait_id,
@@ -493,4 +497,89 @@ pub fn gel_case(seed: u64) -> GelCaseResult {
         lanes,
         case,
     }
+}
+
+const AA_NAMES: &[(char, &str, &str)] = &[
+    ('A', "Ala", "alanine"),
+    ('R', "Arg", "arginine"),
+    ('N', "Asn", "asparagine"),
+    ('D', "Asp", "aspartic acid"),
+    ('C', "Cys", "cysteine"),
+    ('Q', "Gln", "glutamine"),
+    ('E', "Glu", "glutamic acid"),
+    ('G', "Gly", "glycine"),
+    ('H', "His", "histidine"),
+    ('I', "Ile", "isoleucine"),
+    ('L', "Leu", "leucine"),
+    ('K', "Lys", "lysine"),
+    ('M', "Met", "methionine"),
+    ('F', "Phe", "phenylalanine"),
+    ('P', "Pro", "proline"),
+    ('S', "Ser", "serine"),
+    ('T', "Thr", "threonine"),
+    ('W', "Trp", "tryptophan"),
+    ('Y', "Tyr", "tyrosine"),
+    ('V', "Val", "valine"),
+    ('*', "Stop", "stop"),
+];
+
+#[derive(Serialize)]
+pub struct CodonRow {
+    pub dna: String,
+    pub mrna: String,
+    pub letter: char,
+    pub short: &'static str,
+    pub name: &'static str,
+}
+
+#[derive(Serialize)]
+pub struct DogmaResult {
+    /// The other DNA strand (the template), written under the coding strand, base for base.
+    pub template: String,
+    pub mrna: String,
+    pub codons: Vec<CodonRow>,
+    pub protein: String,
+}
+
+/// DNA coding strand to template strand, mRNA, codons and protein (EGCSE 2.1, IGCSE, IB D1.2).
+pub fn central_dogma(dna: &str) -> Result<DogmaResult, String> {
+    let d: String = dna
+        .split_whitespace()
+        .collect::<String>()
+        .to_ascii_uppercase();
+    if d.len() < 3 || d.len() > 3000 || !d.bytes().all(|b| b"ACGT".contains(&b)) {
+        return Err("DNA must be 3 to 3000 letters of A, C, G, T".into());
+    }
+    let template: String = d
+        .chars()
+        .map(|c| match c {
+            'A' => 'T',
+            'T' => 'A',
+            'C' => 'G',
+            _ => 'C',
+        })
+        .collect();
+    let mrna = d.replace('T', "U");
+    let protein = genome_core::translate(d.as_bytes());
+    let mut codons = Vec::new();
+    for (i, aa) in protein.chars().enumerate() {
+        let (short, name) = AA_NAMES
+            .iter()
+            .find(|(l, _, _)| *l == aa)
+            .map(|(_, s, n)| (*s, *n))
+            .unwrap_or(("?", "unknown"));
+        codons.push(CodonRow {
+            dna: d[i * 3..i * 3 + 3].to_string(),
+            mrna: mrna[i * 3..i * 3 + 3].to_string(),
+            letter: aa,
+            short,
+            name,
+        });
+    }
+    Ok(DogmaResult {
+        template,
+        mrna,
+        codons,
+        protein,
+    })
 }

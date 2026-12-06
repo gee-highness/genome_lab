@@ -30,6 +30,13 @@ body.m-discover .explore-up,body.m-discover .lab-only,body.m-explore .lab-only{d
 body.m-discover{font-size:20px}body.m-discover button{min-height:52px;font-size:1.1rem}
 canvas{max-width:100%;height:auto}
 table.punnett td,table.punnett th{min-width:90px;text-align:center;padding:8px}table.punnett th{background:var(--soft,#eef3fb)}table.punnett td small{display:block;color:#555}
+#lab-body .row{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end}#lab-body canvas{max-width:100%;height:auto}.labsec{border-top:1px solid var(--line);margin-top:18px;padding-top:6px}
+.strand{display:flex;gap:2px;margin:6px 0;flex-wrap:wrap}.base{display:inline-block;width:1.6em;text-align:center;border:1px solid #999;border-radius:3px;padding:2px 0;font-family:ui-monospace,monospace}.base.ok{background:#d6efd8;border-color:#1a9850}.base.bad{background:#f8d7d4;border-color:#d4493f}
+.bA{background:#fde7c7}.bT{background:#d9e8ff}.bC{background:#e9ddf7}.bG{background:#d5efe8}
+.dnamol{display:inline-flex;flex-direction:column;gap:2px;margin:3px;width:46px}.dnamol i{display:block;height:7px;border-radius:3px}.dnamol .old{background:#0b2a6b}.dnamol .new{background:#9db7e8;border:1px solid #0b2a6b}
+.tube{position:relative;height:110px;width:260px;border:2px solid #666;border-radius:0 0 30px 30px;background:#f6f8fb;margin:6px 0}.tube .band{position:absolute;left:6px;right:6px;background:#0b2a6b;border-radius:3px}.tube .band span{position:absolute;left:105%;white-space:nowrap;font-size:12px;color:#222;top:-2px}
+.timeline .tl{display:flex;gap:12px;padding:6px 0;border-bottom:1px solid var(--line)}.timeline .tl>b{min-width:160px}
+.align{overflow-x:auto;background:#f6f8fb;padding:8px;border-radius:6px}.err{color:#a11}
 table.t{border-collapse:collapse;margin:6px 0;font-size:.95rem}table.t td,table.t th{border:1px solid var(--line);padding:3px 8px;text-align:left}
 </style>
 <main>
@@ -39,7 +46,7 @@ table.t{border-collapse:collapse;margin:6px 0;font-size:.95rem}table.t td,table.
 <div class="row"><label><span data-t="mode"></span><br><select id="mode"><option value="discover" data-t="m-discover"></option><option value="explore" data-t="m-explore"></option><option value="lab" data-t="m-lab"></option></select></label>
 <span id="modeinfo"><small></small></span></div>
 <div role="tablist" id="tabs">
-<button role="tab" data-tab="lab" data-t="tab-lab"></button><button role="tab" data-tab="inherit" data-t="tab-inh"></button><button role="tab" data-tab="evo" class="explore-up" data-t="tab-evo"></button><button role="tab" data-tab="cancer" class="explore-up" data-t="tab-cancer"></button><button role="tab" data-tab="med" class="explore-up" data-t="tab-med"></button><button role="tab" data-tab="data" class="lab-only" data-t="tab-data"></button>
+<button role="tab" data-tab="lab" data-t="tab-lab"></button><button role="tab" data-tab="inherit" data-t="tab-inh"></button><button role="tab" data-tab="labs" class="explore-up" data-t="tab-labs"></button><button role="tab" data-tab="evo" class="explore-up" data-t="tab-evo"></button><button role="tab" data-tab="cancer" class="explore-up" data-t="tab-cancer"></button><button role="tab" data-tab="med" class="explore-up" data-t="tab-med"></button><button role="tab" data-tab="data" class="lab-only" data-t="tab-data"></button>
 </div>
 <section id="pane-lab" role="tabpanel" data-pane="lab">
 
@@ -150,6 +157,12 @@ table.t{border-collapse:collapse;margin:6px 0;font-size:.95rem}table.t td,table.
 <canvas id="i-chart" width="700" height="230" role="img"></canvas>
 <div id="i-out" class="out" aria-live="polite"></div>
 </section>
+<section id="pane-labs" role="tabpanel" data-pane="labs" hidden>
+<h2 data-t="h-labs"></h2>
+<div class="row"><label><span data-t="lab-choose"></span><br><select id="lab-pick"></select></label></div>
+<p><small id="lab-syl"></small></p>
+<div id="lab-body"></div>
+</section>
 <section id="pane-cancer" role="tabpanel" data-pane="cancer" hidden>
 <h2 data-t="h-cancer"></h2>
 <p><small data-t="cancer-intro"></small></p>
@@ -197,6 +210,8 @@ table.t{border-collapse:collapse;margin:6px 0;font-size:.95rem}table.t td,table.
 </main>
 <script src="i18n-extra.js"></script>
 <script src="i18n-offline.js"></script>
+<script src="labs-core.js"></script>
+<script src="labs.js"></script>
 <script src="inherit.js"></script>
 <script src="extra.js"></script>
 <script>
@@ -343,6 +358,7 @@ async function init() {
   $('foldbtn').onclick = foldMutant;
   setupExtra();
   if (window.setupInherit) setupInherit();
+  if (window.setupLabs) setupLabs();
   $('go').onclick = mutate; $('runf').onclick = runFactor;
   $('evo-run').onclick = () => evolve(0); $('evo-many').onclick = () => evolve(200);
 }

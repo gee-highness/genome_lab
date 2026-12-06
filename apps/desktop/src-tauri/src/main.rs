@@ -210,6 +210,54 @@ fn clear_cache() -> OfflineInfo {
     offline_info()
 }
 
+/// Generic JSON gateway to every offline teaching model in genome-api (labs, lessons, scenarios).
+#[tauri::command]
+fn api(request: String) -> String {
+    genome_api::handle(&request)
+}
+
+#[derive(Serialize)]
+struct SpeciesTree {
+    tree: genome_api::TreeResult,
+    missing: Vec<String>,
+    lengths: Vec<usize>,
+}
+
+/// Tree lab: fetch the same gene in several species (Ensembl, cached for offline use), compare the
+/// proteins and build a tree of relatedness.
+#[tauri::command]
+async fn species_tree(symbol: String) -> Result<SpeciesTree, String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        let found: Vec<(String, Result<genome_data::Gene, String>)> = std::thread::scope(|sc| {
+            let hs: Vec<_> = genome_data::SPECIES
+                .iter()
+                .map(|(sp, name)| {
+                    let symbol = symbol.clone();
+                    sc.spawn(move || (name.to_string(), genome_data::fetch_gene(sp, &symbol).map_err(|e| e.to_string())))
+                })
+                .collect();
+            hs.into_iter().filter_map(|h| h.join().ok()).collect()
+        });
+        let (mut names, mut seqs, mut missing, mut lengths) = (vec![], vec![], vec![], vec![]);
+        for (name, r) in found {
+            match r {
+                Ok(g) if g.protein.len() >= 20 && g.protein.len() <= 2500 => {
+                    lengths.push(g.protein.len());
+                    names.push(name);
+                    seqs.push(g.protein.trim_end_matches('*').to_string());
+                }
+                _ => missing.push(name),
+            }
+        }
+        if names.len() < 3 {
+            return Err(format!("only {} species had this gene; try another symbol (for example TP53, INS, MB, CYCS)", names.len()));
+        }
+        Ok(SpeciesTree { tree: genome_api::tree(&names, &seqs)?, missing, lengths })
+    })
+    .await
+    .map_err(|e| e.to_string())?
+}
+
 /// Cross lab: list of teaching traits.
 #[tauri::command]
 fn traits() -> Vec<genome_core::cross::Trait> {
@@ -356,6 +404,8 @@ fn main() {
             structure,
             fold,
             gl_log,
+            api,
+            species_tree,
             traits,
             cross,
             set_offline,

@@ -127,3 +127,12 @@ fn teaching_ops_work() {
     ok(r#"{"op":"aneuploidy"}"#);
     assert!(genome_api::handle(r#"{"op":"hw_test","observed":[5,0,0]}"#).contains("error"));
 }
+
+#[test]
+fn central_dogma_op() {
+    let o = genome_api::handle(r#"{"op":"central_dogma","dna":"ATGGTGCACCTGACT"}"#);
+    assert!(
+        o.contains("MVHLT") && o.contains("AUGGUGCACCUGACU") && o.contains("TACCACGTGGACTGA"),
+        "{o}"
+    );
+}
