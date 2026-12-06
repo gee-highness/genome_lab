@@ -23,7 +23,7 @@ Legend: [x] done and verified · [ ] to do · [owner] needs the owner's accounts
 - [ ] (ClinVar part done) Variant-to-Fix: ClinVar significance for a variant, effect, shape change, and "what if this letter were corrected"
 - [ ] (known drugs done) Drug Discovery (education): known drugs for a target from ChEMBL, mechanism, phase; key-and-lock view; no design-for-harm
 - [x] Cancer Lab: real tumour mutation counts per position from cBioPortal (TCGA PanCancer), lollipop chart per gene and cancer type
-- [ ] Lessons and challenges: short guided tasks for each mode
+- [x] Lessons and challenges: short guided tasks for each mode
 
 ## Release gate
 - [ ] All tests green on Windows, macOS and Linux; JS check; WASM; desktop check
@@ -39,12 +39,12 @@ Legend: [x] done and verified · [ ] to do · [owner] needs the owner's accounts
 
 ## Curriculum and schools (from docs/UPDATED_PLAN.md, sections 4.2 and 4.3)
 - [x] Cross lab: Punnett squares, sex inheritance, ABO codominance, sex linkage, chi-square (pedigree view still to do)
-- [ ] DNA builder and cell division (mitosis vs meiosis)
-- [ ] Variation lab (continuous vs discontinuous)
-- [ ] Population scenarios: sickle cell and malaria, MDR-TB and antibiotic courses, HIV adherence, artificial selection
+- [x] DNA builder and cell division (mitosis vs meiosis)
+- [x] Variation lab (continuous vs discontinuous)
+- [x] Population scenarios: sickle cell and malaria, MDR-TB and antibiotic courses, HIV adherence, artificial selection
 - [ ] Insulin / genetic engineering story and GMO card; lock-and-key and enzyme temperature/pH view
-- [ ] Investigation planner (Paper 3/4 skills); lessons and exam-style questions per syllabus point; teacher pack
-- [ ] Syllabus genes bundled: TYR, F8, OPN1LW, ABO (plus existing HBB, INS, CFTR)
+- [x] Investigation planner (Paper 3/4 skills); lessons and exam-style questions per syllabus point; teacher pack
+- [x] Syllabus genes bundled: TYR, F8, OPN1LW, ABO (plus existing HBB, INS, CFTR)
 - [ ] siSwati glossary and interface ([owner] native-speaker review)
 - [ ] Android build and APK; low-end mode; offline installers and USB bundle; PWA; classroom mode
-- [ ] Learning Passport package ([owner] MoET contact); expanded offline snapshot
+- [x] Learning Passport package ([owner] MoET contact); expanded offline snapshot

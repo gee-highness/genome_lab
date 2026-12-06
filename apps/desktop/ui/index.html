@@ -26,6 +26,7 @@ small{color:GrayText}
 #tabs{display:flex;flex-wrap:wrap;gap:4px;margin:12px 0;border-bottom:2px solid var(--line)}
 #tabs button{background:transparent;color:CanvasText;border:1px solid transparent;border-bottom:none;border-radius:8px 8px 0 0}
 #tabs button[aria-selected=true]{background:var(--accent);color:#fff}
+.opt{display:block;width:100%;text-align:left;margin:.25rem 0}.opt.ok{background:#d6f5df;border-color:#1a9850}.opt.bad{background:#fde0dd;border-color:#d4493f}
 body.m-discover .explore-up,body.m-discover .lab-only,body.m-explore .lab-only{display:none!important}
 body.m-discover{font-size:20px}body.m-discover button{min-height:52px;font-size:1.1rem}
 canvas{max-width:100%;height:auto}
@@ -46,7 +47,7 @@ table.t{border-collapse:collapse;margin:6px 0;font-size:.95rem}table.t td,table.
 <div class="row"><label><span data-t="mode"></span><br><select id="mode"><option value="discover" data-t="m-discover"></option><option value="explore" data-t="m-explore"></option><option value="lab" data-t="m-lab"></option></select></label>
 <span id="modeinfo"><small></small></span></div>
 <div role="tablist" id="tabs">
-<button role="tab" data-tab="lab" data-t="tab-lab"></button><button role="tab" data-tab="inherit" data-t="tab-inh"></button><button role="tab" data-tab="labs" class="explore-up" data-t="tab-labs"></button><button role="tab" data-tab="evo" class="explore-up" data-t="tab-evo"></button><button role="tab" data-tab="cancer" class="explore-up" data-t="tab-cancer"></button><button role="tab" data-tab="med" class="explore-up" data-t="tab-med"></button><button role="tab" data-tab="data" class="lab-only" data-t="tab-data"></button>
+<button role="tab" data-tab="lab" data-t="tab-lab"></button><button role="tab" data-tab="learn" data-t="tab-learn"></button><button role="tab" data-tab="inherit" data-t="tab-inh"></button><button role="tab" data-tab="labs" class="explore-up" data-t="tab-labs"></button><button role="tab" data-tab="evo" class="explore-up" data-t="tab-evo"></button><button role="tab" data-tab="cancer" class="explore-up" data-t="tab-cancer"></button><button role="tab" data-tab="med" class="explore-up" data-t="tab-med"></button><button role="tab" data-tab="data" class="lab-only" data-t="tab-data"></button>
 </div>
 <section id="pane-lab" role="tabpanel" data-pane="lab">
 
@@ -157,6 +158,10 @@ table.t{border-collapse:collapse;margin:6px 0;font-size:.95rem}table.t td,table.
 <canvas id="i-chart" width="700" height="230" role="img"></canvas>
 <div id="i-out" class="out" aria-live="polite"></div>
 </section>
+<section id="pane-learn" role="tabpanel" data-pane="learn" hidden>
+<h2 data-t="h-learn"></h2>
+<div id="learn-body"></div>
+</section>
 <section id="pane-labs" role="tabpanel" data-pane="labs" hidden>
 <h2 data-t="h-labs"></h2>
 <div class="row"><label><span data-t="lab-choose"></span><br><select id="lab-pick"></select></label></div>
@@ -212,6 +217,8 @@ table.t{border-collapse:collapse;margin:6px 0;font-size:.95rem}table.t td,table.
 <script src="i18n-offline.js"></script>
 <script src="labs-core.js"></script>
 <script src="labs.js"></script>
+<script src="lessons-data.js"></script>
+<script src="learn.js"></script>
 <script src="inherit.js"></script>
 <script src="extra.js"></script>
 <script>
@@ -359,6 +366,7 @@ async function init() {
   setupExtra();
   if (window.setupInherit) setupInherit();
   if (window.setupLabs) setupLabs();
+  if (window.setupLearn) setupLearn();
   $('go').onclick = mutate; $('runf').onclick = runFactor;
   $('evo-run').onclick = () => evolve(0); $('evo-many').onclick = () => evolve(200);
 }
