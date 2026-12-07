@@ -13,7 +13,7 @@
     const prog = load(), got = {};
     box.append(h('button', { text: '← All lessons', onclick: back }), h('h3', { text: l.title }), h('p', { class: 'hint', text: 'About ' + l.min + ' minutes. Syllabus links: ' + Object.entries(l.tags).map(([k, v]) => k + ' ' + v).join('; ') + ' (topic level; check your own syllabus).' }));
     const ol = h('ol'); for (const s of l.steps) ol.append(h('li', { text: s })); box.append(ol);
-    box.append(h('button', { class: 'primary', text: 'Try it in the lab', onclick: () => { if (l.lab === 'gene') showTab('lab'); else if (l.lab === 'inherit') showTab('inherit'); else openLab(l.lab); } }));
+    box.append(h('button', { class: 'primary', text: 'Try it in the lab', onclick: () => { if (l.lab === 'gene') showTab('lab'); else if (l.lab === 'inherit') showTab('inherit'); else if (l.lab === 'med') showTab('med'); else openLab(l.lab); } }));
     const ev = h('div', { class: 'card' }); box.append(ev);
     window.__TAURI__.core.invoke('evidence_section', { name: 'refs' }).then(txt => {
       const d = JSON.parse(txt || '{}'), ids = (d.lessons || {})[l.id] || [], byId = Object.fromEntries((d.refs || []).map(r => [r.pmid, r]));

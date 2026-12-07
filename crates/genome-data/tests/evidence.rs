@@ -58,3 +58,19 @@ fn install_newer_wins_and_older_is_refused() {
     evidence::set_dir(None);
     let _ = std::fs::remove_dir_all(dir);
 }
+
+#[test]
+fn trials_section_is_complete_and_labelled() {
+    let (p, _) = evidence::active();
+    let t: serde_json::Value =
+        serde_json::from_str(p.section("trials").expect("trials section")).unwrap();
+    assert!(t["note"].as_str().unwrap().contains("not medical advice"));
+    let conds = t["conditions"].as_array().unwrap();
+    assert!(conds.len() >= 10);
+    for c in conds {
+        assert!(c["recruiting_total"].as_u64().is_some());
+        for s in c["studies"].as_array().unwrap() {
+            assert!(s["nct"].as_str().unwrap().starts_with("NCT"));
+        }
+    }
+}

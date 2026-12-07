@@ -1,0 +1,2499 @@
+{
+ "source": "ClinicalTrials.gov (NIH/NLM), public data",
+ "fetched": "2026-12-07",
+ "note": "Information only. Not a recommendation to join a trial and not medical advice.",
+ "conditions": [
+  {
+   "id": "sickle cell disease",
+   "label": "Sickle cell disease",
+   "recruiting_total": 121,
+   "recruiting_south_africa": 0,
+   "recruiting_eswatini": 0,
+   "ever_south_africa": 9,
+   "ever_eswatini": 0,
+   "studies": [
+    {
+     "nct": "NCT07752043",
+     "title": "Standard of Care Comparative Arm of Phase 1/2 Gene Therapy Trial DREPAMIR\" in Severe Sickle Cell Disease Patients",
+     "status": "RECRUITING",
+     "phase": [
+      "NA"
+     ],
+     "sponsor": "Assistance Publique - Hôpitaux de Paris",
+     "enrollment": 30,
+     "start": "2026-11-19",
+     "interventions": [
+      "standard of care"
+     ]
+    },
+    {
+     "nct": "NCT07674277",
+     "title": "Virtual Reality for SCD VOC",
+     "status": "RECRUITING",
+     "phase": [
+      "NA"
+     ],
+     "sponsor": "University of Maryland, Baltimore",
+     "enrollment": 50,
+     "start": "2026-11-01",
+     "interventions": [
+      "Sham 2D Headset Control",
+      "Passive Immersive 3D Virtual Reality",
+      "Active Immersive Interactive 3D Virtual Reality"
+     ]
+    },
+    {
+     "nct": "NCT07282210",
+     "title": "Efficacy and Safety of SIL-8301 for Control of Hemolysis in a Uniform Sickle Cell Disease Endotype",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE2"
+     ],
+     "sponsor": "Biossil Inc.",
+     "enrollment": 65,
+     "start": "2026-11",
+     "interventions": [
+      "Senicapoc",
+      "Placebo"
+     ]
+    },
+    {
+     "nct": "NCT07719972",
+     "title": "Universal Newborn Screening For Sickle Cell Disease In Mozambique",
+     "status": "RECRUITING",
+     "phase": [
+      "NA"
+     ],
+     "sponsor": "St. Jude Children's Research Hospital",
+     "enrollment": 6750,
+     "start": "2026-09-24",
+     "interventions": [
+      "Point-of-care testing (POCT) -Patient participants",
+      "Point-of-care testing (POCT) - Healthy control participants",
+      "Context Assessment for Community Health (COACH) survey"
+     ]
+    },
+    {
+     "nct": "NCT07616154",
+     "title": "Haploidentical Donor Hematopoietic Cell Transplant for Sickle Cell Disease",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE2"
+     ],
+     "sponsor": "St. Jude Children's Research Hospital",
+     "enrollment": 45,
+     "start": "2026-09-10",
+     "interventions": [
+      "Cyclophosphamide 50mg",
+      "Abatacept",
+      "Alemtuzumab"
+     ]
+    },
+    {
+     "nct": "NCT07369024",
+     "title": "Sub-dissociative Dose Ketamine in Treatment of Vaso-occlusive Pain Event in Children and Young Adults",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE2"
+     ],
+     "sponsor": "Mohsen Saidinejad",
+     "enrollment": 120,
+     "start": "2026-09-10",
+     "interventions": [
+      "Sub-dissociative Ketamine Infusion",
+      "Normal Saline Placebo Infusion"
+     ]
+    },
+    {
+     "nct": "NCT07562451",
+     "title": "Assessing Molecular Mechanisms and Effects of Music Therapy in Youth With Sickle Cell Disease Using Single-cell RNA-sequencing",
+     "status": "RECRUITING",
+     "phase": [
+      "NA"
+     ],
+     "sponsor": "Emory University",
+     "enrollment": 25,
+     "start": "2026-09-01",
+     "interventions": [
+      "Music Therapy",
+      "Standard of Care"
+     ]
+    },
+    {
+     "nct": "NCT07708350",
+     "title": "Hematopoietic Stem Cell BCL11A Enhancer Gene Editing for Sickle Cell Disease",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE1"
+     ],
+     "sponsor": "Daniel Bauer",
+     "enrollment": 5,
+     "start": "2026-08-01",
+     "interventions": [
+      "autologous bone marrow derived CD34+ HSPCs electroporated with BCL11A enhancer targeting Cas9 ribonucleoprotein",
+      "Sequencing Assay for Variant rs114518452"
+     ]
+    },
+    {
+     "nct": "NCT05377372",
+     "title": "Early Life Exposures Among Children With Sickle Cell Disease",
+     "status": "RECRUITING",
+     "phase": [
+      "NA"
+     ],
+     "sponsor": "University of Alabama at Birmingham",
+     "enrollment": 20,
+     "start": "2026-08-01",
+     "interventions": [
+      "Breastfeeding support group",
+      "Observation"
+     ]
+    },
+    {
+     "nct": "NCT07566494",
+     "title": "Escalating Doses of VAS-101 in Subjects With Stable Sickle Cell Disease",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE1"
+     ],
+     "sponsor": "National Heart, Lung, and Blood Institute (NHLBI)",
+     "enrollment": 25,
+     "start": "2026-07-31",
+     "interventions": [
+      "VAS-101"
+     ]
+    },
+    {
+     "nct": "NCT07488520",
+     "title": "Integrating Point of Care Testing (POCT) For Newborn Screening and Early Care for Sickle Cell Disease in Yopougon, Côte d'Ivoire",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE4"
+     ],
+     "sponsor": "Swiss Tropical & Public Health Institute",
+     "enrollment": 120,
+     "start": "2026-07-27",
+     "interventions": [
+      "Gazelle-Multispectral point of care testing for newborn sickle cell disease screening; and initiation of early comprehensive clinical interventions"
+     ]
+    },
+    {
+     "nct": "NCT07656415",
+     "title": "A Study to Investigate the Effect of Mitapivat on Transfusion Burden in Subjects With Sickle Cell Disease (SCD)",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE3"
+     ],
+     "sponsor": "Agios Pharmaceuticals, Inc.",
+     "enrollment": 159,
+     "start": "2026-07-21",
+     "interventions": [
+      "Mitapivat Matched Placebo",
+      "Mitapivat"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "breast cancer",
+   "label": "Breast cancer",
+   "recruiting_total": 1864,
+   "recruiting_south_africa": 11,
+   "recruiting_eswatini": 0,
+   "ever_south_africa": 130,
+   "ever_eswatini": 0,
+   "studies": [
+    {
+     "nct": "NCT04861077",
+     "title": "Monitoring Breast Cancer Immunotherapy Treatment With Advanced Positron Emission Tomography Magnetic Resonance Imaging (PET/MRI)",
+     "status": "RECRUITING",
+     "phase": [
+      "EARLY_PHASE1"
+     ],
+     "sponsor": "University of Alabama at Birmingham",
+     "enrollment": 20,
+     "start": "2027-06",
+     "interventions": [
+      "[18F]FMISO-PET with contrast-enhanced MRI"
+     ]
+    },
+    {
+     "nct": "NCT07578116",
+     "title": "Adding Surgery and Radiation to the Usual Treatment for HER2-Positive Breast Cancer That Had Already Spread at Diagnosis",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE3"
+     ],
+     "sponsor": "SWOG Cancer Research Network",
+     "enrollment": 562,
+     "start": "2027-03-09",
+     "interventions": [
+      "Biopsy Procedure",
+      "Biospecimen Collection",
+      "Breast Conservation Treatment"
+     ]
+    },
+    {
+     "nct": "NCT07009093",
+     "title": "Utility of a Mobile Application for Young Women With Breast Cancer",
+     "status": "RECRUITING",
+     "phase": [
+      "NA"
+     ],
+     "sponsor": "Wake Forest University Health Sciences",
+     "enrollment": 120,
+     "start": "2027-01",
+     "interventions": [
+      "Mighty Pro Application"
+     ]
+    },
+    {
+     "nct": "NCT06949410",
+     "title": "HER2 Vaccine for Locally Advanced Breast Cancer",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE1"
+     ],
+     "sponsor": "Pravin T.P Kaumaya",
+     "enrollment": 36,
+     "start": "2027-01",
+     "interventions": [
+      "HER2 Vaccine"
+     ]
+    },
+    {
+     "nct": "NCT07743190",
+     "title": "A Phase II Study of Biomarker-Guided De-escalation Using Anthracycline-Free Neoadjuvant Chemoimmunotherapy in Early-Stage Triple Negative Breast Cancer (TNBC) Patients With High Tumor-Infiltrating Lymphocytes (TILs)",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE2"
+     ],
+     "sponsor": "Medical University of South Carolina",
+     "enrollment": 55,
+     "start": "2027-01-01",
+     "interventions": [
+      "Carboplatin",
+      "Paclitaxcel",
+      "Pembrolizumab"
+     ]
+    },
+    {
+     "nct": "NCT07824869",
+     "title": "A Phase II Study of HLX22 in Combination With Trastuzumab and Chemotherapy in HER2-Positive Locally Advanced or Metastatic Breast Cancer Patients",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE2"
+     ],
+     "sponsor": "Shanghai Henlius Biotech",
+     "enrollment": 90,
+     "start": "2026-12-31",
+     "interventions": [
+      "HLX22",
+      "Trastuzumab",
+      "Capecitabine"
+     ]
+    },
+    {
+     "nct": "NCT07679269",
+     "title": "Roll-Over Study of Alpelisib (BYL719) for Continued Access and Long-Term Safety.",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE2"
+     ],
+     "sponsor": "Novartis Pharmaceuticals",
+     "enrollment": 51,
+     "start": "2026-12-23",
+     "interventions": [
+      "Alpelisib",
+      "Fulvestrant",
+      "Trastuzumab"
+     ]
+    },
+    {
+     "nct": "NCT07721259",
+     "title": "A Vaccine (STEMVAC) for Improving Survival in Patients With Triple-Negative Breast Cancer and Moderate or Extensive Residual Cancer Burden",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE2"
+     ],
+     "sponsor": "University of Washington",
+     "enrollment": 60,
+     "start": "2026-12-15",
+     "interventions": [
+      "CD105/Yb-1/SOX2/CDH3/MDM2-polyepitope Plasmid DNA Vaccine",
+      "Recombinant Granulocyte-Macrophage Colony-Stimulating Factor",
+      "Biospecimen Collection"
+     ]
+    },
+    {
+     "nct": "NCT07699991",
+     "title": "A Navigation Program to Improve Survivorship Support Service Participation Among Non-metastatic Breast Cancer Survivors",
+     "status": "RECRUITING",
+     "phase": [
+      "NA"
+     ],
+     "sponsor": "Ohio State University Comprehensive Cancer Center",
+     "enrollment": 330,
+     "start": "2026-12-09",
+     "interventions": [
+      "Best Practice",
+      "Patient Navigation",
+      "Patient Navigation"
+     ]
+    },
+    {
+     "nct": "NCT07015853",
+     "title": "ASTRAEA: ReinvigorAting ReSponse To ImmunotheRApy in MEtAstatic TNBC With Combination Myeloid Inhibition and Radiation",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE2"
+     ],
+     "sponsor": "Stephen Shiao",
+     "enrollment": 34,
+     "start": "2026-12",
+     "interventions": [
+      "Pembrolizumab",
+      "Radiotherapy",
+      "Axatilimab"
+     ]
+    },
+    {
+     "nct": "NCT07706179",
+     "title": "Targeting Aurora A Kinase to Overcome Treatment Resistance in Advanced HR+/HER2+ Breast Cancer",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE2"
+     ],
+     "sponsor": "University of Wisconsin, Madison",
+     "enrollment": 10,
+     "start": "2026-12",
+     "interventions": [
+      "Alisertib"
+     ]
+    },
+    {
+     "nct": "NCT07929116",
+     "title": "Gryrotonic Training in Behcet-diseased Elders With Breast Cancer",
+     "status": "RECRUITING",
+     "phase": [
+      "NA"
+     ],
+     "sponsor": "Cairo University",
+     "enrollment": 40,
+     "start": "2026-11-30",
+     "interventions": [
+      "exercise"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lung cancer",
+   "label": "Lung cancer",
+   "recruiting_total": 1783,
+   "recruiting_south_africa": 7,
+   "recruiting_eswatini": 0,
+   "ever_south_africa": 91,
+   "ever_eswatini": 0,
+   "studies": [
+    {
+     "nct": "NCT07388524",
+     "title": "Testing the Impact of an Anti-Cancer Drug, Atezolizumab, After Surgery to Prevent Early Stage Non-small Cell Lung Cancer From Returning, AASI-NSCLC Trial",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE3"
+     ],
+     "sponsor": "National Cancer Institute (NCI)",
+     "enrollment": 336,
+     "start": "2027-03-02",
+     "interventions": [
+      "Atezolizumab",
+      "Atezolizumab and Recombinant Human Hyaluronidase",
+      "Biospecimen Collection"
+     ]
+    },
+    {
+     "nct": "NCT06492954",
+     "title": "Atezolizumab in Combination With Stereotactic Body Radiation Therapy (SBRT) and Surgery for Relapsed Osteosarcoma",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE1"
+     ],
+     "sponsor": "Emory University",
+     "enrollment": 12,
+     "start": "2027-03",
+     "interventions": [
+      "Surgical Resection",
+      "Stereotactic Body Radiation Therapy (SBRT)",
+      "Atezolizumab"
+     ]
+    },
+    {
+     "nct": "NCT07733141",
+     "title": "Mindfulness Intervention to Reduce Patient Reported Symptoms in Patients With Chronic Graft-Versus-Host Disease",
+     "status": "RECRUITING",
+     "phase": [
+      "NA"
+     ],
+     "sponsor": "City of Hope Medical Center",
+     "enrollment": 17,
+     "start": "2027-03-01",
+     "interventions": [
+      "Biospecimen Collection",
+      "Mindfulness Relaxation",
+      "Mindfulness Relaxation"
+     ]
+    },
+    {
+     "nct": "NCT07720167",
+     "title": "Cemiplimab for Clinical Stage I, 2-3.9cm, Non-Small Cell Lung Cancer",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE2"
+     ],
+     "sponsor": "Medical University of South Carolina",
+     "enrollment": 38,
+     "start": "2027-02-01",
+     "interventions": [
+      "Cemiplimab",
+      "Pemetrexed (1)",
+      "Cisplatin"
+     ]
+    },
+    {
+     "nct": "NCT07140315",
+     "title": "DK222 Study at Hopkins",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE1"
+     ],
+     "sponsor": "Sidney Kimmel Comprehensive Cancer Center at Johns Hopkins",
+     "enrollment": 6,
+     "start": "2027-01-31",
+     "interventions": [
+      "[18F]DK222 radiotracer"
+     ]
+    },
+    {
+     "nct": "NCT07761910",
+     "title": "Prospective Study on Radiation Induced Cardiotoxicity Assessed By PET-CT for Locally Advanced Non-Small Cell Lung Cancer (NSCLC)",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE2"
+     ],
+     "sponsor": "Indiana University",
+     "enrollment": 10,
+     "start": "2027-01",
+     "interventions": [
+      "PET/CT 18F-Flurpiridaz Rest/Stress Test",
+      "Coronary CT Angiography (CCTA)",
+      "18F-Flurpiridaz"
+     ]
+    },
+    {
+     "nct": "NCT07153055",
+     "title": "Lurbinectedin With Osimertinib in Transformed Small Cell Lung Cancer",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE1",
+      "PHASE2"
+     ],
+     "sponsor": "Misty Shields",
+     "enrollment": 16,
+     "start": "2027-01",
+     "interventions": [
+      "Lurbinectedin",
+      "Osimertinib"
+     ]
+    },
+    {
+     "nct": "NCT07390565",
+     "title": "YSQTG Combined With Immuno-chemotherapy for Extensive-Stage Small Cell Lung Cancer",
+     "status": "RECRUITING",
+     "phase": [
+      "NA"
+     ],
+     "sponsor": "LI FENG",
+     "enrollment": 308,
+     "start": "2026-12-17",
+     "interventions": [
+      "Yishen Qutong Granules",
+      "Yishen Qutong Simulant Granules"
+     ]
+    },
+    {
+     "nct": "NCT07845786",
+     "title": "Zanzalintinib and Pembrolizumab in First-Line Maintenance for Metastatic Squamous Non-Small Cell Lung Cancer (NSCLC)",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE2"
+     ],
+     "sponsor": "Exelixis",
+     "enrollment": 60,
+     "start": "2026-12-15",
+     "interventions": [
+      "Carboplatin",
+      "Paclitaxel",
+      "Nab-paclitaxel"
+     ]
+    },
+    {
+     "nct": "NCT07603856",
+     "title": "A Study Evaluating The Combination of Immunotherapy With Radiotherapy in Non-Small Cell Lung Cancer",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE2"
+     ],
+     "sponsor": "University of Chicago",
+     "enrollment": 39,
+     "start": "2026-12-12",
+     "interventions": [
+      "Investigator Choice Immunotherapy (for example: pembrolizumab, cemiplimab, durvalumab, ipilimumab plus nivolumab)",
+      "Investigator Choice Chemotherapy (for example docetaxel with or without ramucirumab, gemcitabine, or other National Comprehensive Cancer Network (NCCN)-recommended treatments)",
+      "Ablative Hypofractionated Radiotherapy"
+     ]
+    },
+    {
+     "nct": "NCT07718672",
+     "title": "Hotspot Stereotactic Ablative Radiotherapy Versus Traditional Stereotactic Ablative Radiotherapy for the Treatment of Early-Stage Non-Small Cell Lung Cancer",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE2"
+     ],
+     "sponsor": "Roswell Park Cancer Institute",
+     "enrollment": 200,
+     "start": "2026-12-01",
+     "interventions": [
+      "Biospecimen Collection",
+      "Computed Tomography",
+      "Lymph Node Biopsy"
+     ]
+    },
+    {
+     "nct": "NCT07957820",
+     "title": "A Study of ZW209 in Participants With Advanced Solid Tumors",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE1"
+     ],
+     "sponsor": "Zymeworks BC Inc.",
+     "enrollment": 140,
+     "start": "2026-12",
+     "interventions": [
+      "ZW209"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "colorectal cancer",
+   "label": "Colorectal cancer",
+   "recruiting_total": 1183,
+   "recruiting_south_africa": 0,
+   "recruiting_eswatini": 0,
+   "ever_south_africa": 22,
+   "ever_eswatini": 0,
+   "studies": [
+    {
+     "nct": "NCT07551596",
+     "title": "Testing the Combination of Anti-Cancer Drugs, Botensilimab (AGEN1181) and Balstilimab (AGEN2034), After Standard Treatment for Colorectal Cancer, Combat Trial",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE2"
+     ],
+     "sponsor": "National Cancer Institute (NCI)",
+     "enrollment": 20,
+     "start": "2027-05-25",
+     "interventions": [
+      "Balstilimab",
+      "Biopsy Procedure",
+      "Biospecimen Collection"
+     ]
+    },
+    {
+     "nct": "NCT06424522",
+     "title": "A Bowel Management Program (Retrograde Rectal Enema) for the Treatment of Low Anterior Resection Syndrome in Rectal Cancer Patients",
+     "status": "RECRUITING",
+     "phase": [
+      "NA"
+     ],
+     "sponsor": "Ohio State University Comprehensive Cancer Center",
+     "enrollment": 80,
+     "start": "2027-02-15",
+     "interventions": [
+      "Dietary Fiber",
+      "Enema Administration",
+      "Loperamide Hydrochloride"
+     ]
+    },
+    {
+     "nct": "NCT07271355",
+     "title": "Pressurized Intraperitoneal Aerosolized Chemotherapy With Mitomycin for the Treatment of Unresectable Appendix or Colorectal Cancer With Peritoneal Metastases, The IMPACT Trial",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE3"
+     ],
+     "sponsor": "City of Hope Medical Center",
+     "enrollment": 129,
+     "start": "2027-01-04",
+     "interventions": [
+      "Bevacizumab",
+      "Biopsy Procedure",
+      "Biospecimen Collection"
+     ]
+    },
+    {
+     "nct": "NCT07363408",
+     "title": "Ivonescimab and ADG126, Alone, and in Combination With Leucovorin and Fluorouracil or FOLFIRI Regimen for the Treatment of Microsatellite Stable Advanced/Metastatic Colorectal Cancer",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE1"
+     ],
+     "sponsor": "City of Hope Medical Center",
+     "enrollment": 30,
+     "start": "2027-01-01",
+     "interventions": [
+      "Biospecimen Collection",
+      "Computed Tomography",
+      "Fluorouracil"
+     ]
+    },
+    {
+     "nct": "NCT07433673",
+     "title": "Gemcitabine, Cisplatin, Nab-paclitaxel (GAP) and Cemiplimab for Locally Advanced Biliary Tract Cancer (BTC)",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE2"
+     ],
+     "sponsor": "Columbia University",
+     "enrollment": 20,
+     "start": "2027-01",
+     "interventions": [
+      "Cemiplimab"
+     ]
+    },
+    {
+     "nct": "NCT07801352",
+     "title": "CapeOx Combined With Anti-PD1 Antibody Plus Dihydroartemisinin as Neoadjuvant or Conversion Therapy for Microsatellite Stable Locally Advanced and Metastatic Colorectal Cancer",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE2"
+     ],
+     "sponsor": "Shanghai Changzheng Hospital",
+     "enrollment": 15,
+     "start": "2027-01-01",
+     "interventions": [
+      "Capecitabine",
+      "Oxaliplatin",
+      "Dihydroartemisinin"
+     ]
+    },
+    {
+     "nct": "NCT07750158",
+     "title": "Zanzalintinib Alone or in Combination With Pembrolizumab and Berahyaluronidase Alfa in Participants With Colorectal Cancer With Molecular Residual Disease",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE3"
+     ],
+     "sponsor": "Exelixis",
+     "enrollment": 600,
+     "start": "2026-12-18",
+     "interventions": [
+      "Zanzalintinib",
+      "Pembrolizumab (+) Berahyaluronidase alfa",
+      "Placebo"
+     ]
+    },
+    {
+     "nct": "NCT07790718",
+     "title": "Testing the Effects of Exercise on Colorectal Cancer Development After Treatment With Pelvic Radiation Therapy for Prostate Cancer",
+     "status": "RECRUITING",
+     "phase": [
+      "NA"
+     ],
+     "sponsor": "City of Hope Medical Center",
+     "enrollment": 30,
+     "start": "2026-12-16",
+     "interventions": [
+      "Aerobic Exercise",
+      "Biopsy Procedure",
+      "Biospecimen Collection"
+     ]
+    },
+    {
+     "nct": "NCT07823322",
+     "title": "A Study to Evaluate INCA33890 in the Treatment of Circulating Tumor DNA-Positive Stage II/III Microsatellite Stable Colorectal Cancer After Curative Resection and Chemotherapy",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE2"
+     ],
+     "sponsor": "Incyte Corporation",
+     "enrollment": 40,
+     "start": "2026-12-14",
+     "interventions": [
+      "INCA33890"
+     ]
+    },
+    {
+     "nct": "NCT07759921",
+     "title": "Novel Couple-Based Mindfulness Intervention for Metastatic Colorectal Cancer",
+     "status": "RECRUITING",
+     "phase": [
+      "NA"
+     ],
+     "sponsor": "University of Colorado, Denver",
+     "enrollment": 90,
+     "start": "2026-12",
+     "interventions": [
+      "Couple-based Mindfulness Intervention",
+      "Health and Wellness Education Control Condition"
+     ]
+    },
+    {
+     "nct": "NCT07594067",
+     "title": "TCR1188-ABC Cells in KRAS-mutated Cancers",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE1"
+     ],
+     "sponsor": "University of Pennsylvania",
+     "enrollment": 30,
+     "start": "2026-12",
+     "interventions": [
+      "TCR1188-ABC cells",
+      "Fludarabine + Cyclophosphamide combination",
+      "Tocilizumab"
+     ]
+    },
+    {
+     "nct": "NCT07873450",
+     "title": "SumMET: Study of [225Ac]Ac-FL-261 in Participants With Solid Tumors Overexpressing c-MET",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE1",
+      "PHASE2"
+     ],
+     "sponsor": "Full-Life Technologies UK Limited",
+     "enrollment": 208,
+     "start": "2026-12-01",
+     "interventions": [
+      "[225Ac]Ac-FL-261",
+      "[225Ac]Ac-FL-261",
+      "[225Ac]Ac-FL-261"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cervical cancer",
+   "label": "Cervical cancer",
+   "recruiting_total": 1480,
+   "recruiting_south_africa": 4,
+   "recruiting_eswatini": 0,
+   "ever_south_africa": 52,
+   "ever_eswatini": 0,
+   "studies": [
+    {
+     "nct": "NCT07156227",
+     "title": "Testing the Addition of an Anti-Cancer Drug, Camonsertib, to Radiation Therapy for Recurrent Head and Neck Squamous Cell Carcinoma",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE1"
+     ],
+     "sponsor": "National Cancer Institute (NCI)",
+     "enrollment": 39,
+     "start": "2027-02-13",
+     "interventions": [
+      "Biospecimen Collection",
+      "Camonsertib",
+      "Computed Tomography"
+     ]
+    },
+    {
+     "nct": "NCT07659678",
+     "title": "CCR2 PET Imaging Head and Neck Squamous Cell Carcinoma",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE2"
+     ],
+     "sponsor": "Washington University School of Medicine",
+     "enrollment": 90,
+     "start": "2026-12-31",
+     "interventions": [
+      "64Cu-DOTA-ECL1i"
+     ]
+    },
+    {
+     "nct": "NCT07351110",
+     "title": "Improving Cervical Cancer Prevention Among Women Living With Chronic Conditions.",
+     "status": "RECRUITING",
+     "phase": [
+      "NA"
+     ],
+     "sponsor": "University of Florida",
+     "enrollment": 20,
+     "start": "2026-12-01",
+     "interventions": [
+      "patient navigation and self-collection"
+     ]
+    },
+    {
+     "nct": "NCT07873450",
+     "title": "SumMET: Study of [225Ac]Ac-FL-261 in Participants With Solid Tumors Overexpressing c-MET",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE1",
+      "PHASE2"
+     ],
+     "sponsor": "Full-Life Technologies UK Limited",
+     "enrollment": 208,
+     "start": "2026-12-01",
+     "interventions": [
+      "[225Ac]Ac-FL-261",
+      "[225Ac]Ac-FL-261",
+      "[225Ac]Ac-FL-261"
+     ]
+    },
+    {
+     "nct": "NCT07977437",
+     "title": "Lattice Adaptive Radiotherapy Protocol (LARP) for Symptomatic, Bulky Tumors",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE2"
+     ],
+     "sponsor": "University of California, Irvine",
+     "enrollment": 15,
+     "start": "2026-11-20",
+     "interventions": [
+      "Lattice Adaptive Radiotherapy"
+     ]
+    },
+    {
+     "nct": "NCT07832266",
+     "title": "Proactively Intervening On Early Cranial Nerve Injury As A Delayed Sequela Of Oropharyngeal Cancer: A Randomized Feasibility Clinical Trial For Pro-Habilitation (proNERVE RCT)",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE1"
+     ],
+     "sponsor": "M.D. Anderson Cancer Center",
+     "enrollment": 48,
+     "start": "2026-11-20",
+     "interventions": [
+      "Prednisone",
+      "Ajovy",
+      "Manual Therapy"
+     ]
+    },
+    {
+     "nct": "NCT07815522",
+     "title": "Abiraterone With Dalpiciclib in Salivary Gland Carcinoma",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE2"
+     ],
+     "sponsor": "Shanghai Ninth People's Hospital Affiliated to Shanghai Jiao Tong University",
+     "enrollment": 36,
+     "start": "2026-11-17",
+     "interventions": [
+      "abiraterone combined with dalpiciclib"
+     ]
+    },
+    {
+     "nct": "NCT07917949",
+     "title": "Zemetostat With Anlotinib in Patients With Recurrent/Metastatic Head and Neck Soft Tissue Sarcoma",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE2"
+     ],
+     "sponsor": "Shanghai Ninth People's Hospital Affiliated to Shanghai Jiao Tong University",
+     "enrollment": 34,
+     "start": "2026-11-17",
+     "interventions": [
+      "zemetostat combined with anlotinib"
+     ]
+    },
+    {
+     "nct": "NCT07852949",
+     "title": "Understanding the Role of MyCareGorithm as a Visual Digital Platforms in Cancer Treatment Education and Patient Comprehension of Oncology Treatment Plans",
+     "status": "RECRUITING",
+     "phase": [
+      "NA"
+     ],
+     "sponsor": "M.D. Anderson Cancer Center",
+     "enrollment": 94,
+     "start": "2026-11-16",
+     "interventions": [
+      "MyCareGorithm Digital Tool"
+     ]
+    },
+    {
+     "nct": "NCT07882888",
+     "title": "Iparomlimab and Tuvonralimab With With Cetuximab in Resectable OSCC",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE2"
+     ],
+     "sponsor": "Shanghai Ninth People's Hospital Affiliated to Shanghai Jiao Tong University",
+     "enrollment": 26,
+     "start": "2026-11-16",
+     "interventions": [
+      "iparomlimab and tuvonralimab combined with cetuximab"
+     ]
+    },
+    {
+     "nct": "NCT07732634",
+     "title": "Phase 2 Study of RiMO-301 for the Neoadjuvant Treatment of Resectable, Locally Advanced Head-Neck Cancer",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE2"
+     ],
+     "sponsor": "University of Illinois Chicago",
+     "enrollment": 20,
+     "start": "2026-11-11",
+     "interventions": [
+      "RiMO-301",
+      "Pembrolizumab",
+      "Radiation"
+     ]
+    },
+    {
+     "nct": "NCT07576842",
+     "title": "C2001P-CS3: Testing the Feasibility of Different HPV Screening and Care Strategies for Women Living With HIV",
+     "status": "RECRUITING",
+     "phase": [
+      "NA"
+     ],
+     "sponsor": "University of California, San Diego",
+     "enrollment": 750,
+     "start": "2026-11-09",
+     "interventions": [
+      "HPV DNA Testing (Abbott Alinity m HPV Assay)",
+      "Visual Inspection with Acetic Acid",
+      "Cervical Histology (Biopsy Procedures)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "prostate cancer",
+   "label": "Prostate cancer",
+   "recruiting_total": 939,
+   "recruiting_south_africa": 4,
+   "recruiting_eswatini": 0,
+   "ever_south_africa": 48,
+   "ever_eswatini": 0,
+   "studies": [
+    {
+     "nct": "NCT07518888",
+     "title": "Exercise-induced Steroid Changes in Active Surveillance for Prostate Cancer",
+     "status": "RECRUITING",
+     "phase": [
+      "NA"
+     ],
+     "sponsor": "University of Miami",
+     "enrollment": 50,
+     "start": "2027-01-31",
+     "interventions": [
+      "High-Intensity Interval Training (HIIT) Exercise"
+     ]
+    },
+    {
+     "nct": "NCT07278362",
+     "title": "Testosterone Replacement Therapy in Hypogonadal Patients With Prostate Cancer Under Active Surveillance",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE4"
+     ],
+     "sponsor": "University of Miami",
+     "enrollment": 35,
+     "start": "2027-01-31",
+     "interventions": [
+      "Testosterone cypionate"
+     ]
+    },
+    {
+     "nct": "NCT07515651",
+     "title": "Molecular Imaging Informed Radiation Dose Escalation to Sites of Recurrent Disease and De-escalation to Uninvolved Areas in Salvage Radiotherapy Using SBRT for Prostate Cancer to Reduce Treatment Toxicity",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE2"
+     ],
+     "sponsor": "University Health Network, Toronto",
+     "enrollment": 50,
+     "start": "2027-01-06",
+     "interventions": [
+      "Image-guided Radiotherapy"
+     ]
+    },
+    {
+     "nct": "NCT07698535",
+     "title": "Measuring Circulating Tumor Deoxyribonucleic Acid Tumor Fraction to Guide Early 177Lu-PSMA-617 Treatment Discontinuation in Patients With Metastatic Castration-Resistant Prostate Cancer, DYNAMO Trial",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE2"
+     ],
+     "sponsor": "University of Washington",
+     "enrollment": 64,
+     "start": "2027-01-01",
+     "interventions": [
+      "Lutetium Lu 177 Vipivotide Tetraxetan",
+      "Cell-free Circulating Tumor DNA Assay",
+      "Computed Tomography"
+     ]
+    },
+    {
+     "nct": "NCT07535905",
+     "title": "Clinical Trial to Observe the Effects of Tamoxifen on Testosterone Recovery in Medically Castrated Prostate Cancer Patients",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE2"
+     ],
+     "sponsor": "University Health Network, Toronto",
+     "enrollment": 96,
+     "start": "2026-12-31",
+     "interventions": [
+      "Tamoxifen"
+     ]
+    },
+    {
+     "nct": "NCT07790718",
+     "title": "Testing the Effects of Exercise on Colorectal Cancer Development After Treatment With Pelvic Radiation Therapy for Prostate Cancer",
+     "status": "RECRUITING",
+     "phase": [
+      "NA"
+     ],
+     "sponsor": "City of Hope Medical Center",
+     "enrollment": 30,
+     "start": "2026-12-16",
+     "interventions": [
+      "Aerobic Exercise",
+      "Biopsy Procedure",
+      "Biospecimen Collection"
+     ]
+    },
+    {
+     "nct": "NCT07574541",
+     "title": "Multitargeted Recombinant Ad5 PSA/MUC-1/Brachyury-Based Immunotherapy (TriAdeno) Vaccine With IL-15 Superagonist N-803 in Participants With Clinically Localized Prostate Cancer Undergoing Active Surveillance",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE2"
+     ],
+     "sponsor": "National Cancer Institute (NCI)",
+     "enrollment": 52,
+     "start": "2026-12-10",
+     "interventions": [
+      "TriAdeno vaccine",
+      "N-803"
+     ]
+    },
+    {
+     "nct": "NCT07725523",
+     "title": "Safety and Efficacy of OTL78",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE2",
+      "PHASE3"
+     ],
+     "sponsor": "Clinton Bahler",
+     "enrollment": 45,
+     "start": "2026-12",
+     "interventions": [
+      "0.06 mg/kg ZOPOCIANINE given 1-7 days prior to surgery"
+     ]
+    },
+    {
+     "nct": "NCT06836726",
+     "title": "Clinical Trial to Test Efficacy of Targeting Hypoxia Combined With ARSI After First-line ARSI Therapy for Castrate Resistant Prostate Cancer",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE2"
+     ],
+     "sponsor": "University Health Network, Toronto",
+     "enrollment": 35,
+     "start": "2026-12-01",
+     "interventions": [
+      "Evofosfamide"
+     ]
+    },
+    {
+     "nct": "NCT07747493",
+     "title": "68Ga-PSMA-11 PET/MRI for Selecting Men With Prostate Cancer for Focal Therapy",
+     "status": "RECRUITING",
+     "phase": [
+      "NA"
+     ],
+     "sponsor": "University Health Network, Toronto",
+     "enrollment": 8,
+     "start": "2026-12-01",
+     "interventions": [
+      "Gallium Ga 68 Gozetotide (68Ga-PSMA-11)",
+      "Intervention Description: Integrated positron emission tomography/magnetic resonance imaging (PET/MRI) combines molecular imaging with high-resolution anatomical MRI to evaluate intraprostatic lesions"
+     ]
+    },
+    {
+     "nct": "NCT07466498",
+     "title": "Estrogen to Improve Quality of Life for Men With Newly Diagnosed or Recurrent Metastatic Hormone Sensitive Prostate Cancer, EQUIP Trial",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE2"
+     ],
+     "sponsor": "Fred Hutchinson Cancer Center",
+     "enrollment": 60,
+     "start": "2026-12-01",
+     "interventions": [
+      "Androgen Receptor Pathway Inhibitor",
+      "Transdermal Estrogen",
+      "Bone Scan"
+     ]
+    },
+    {
+     "nct": "NCT06536374",
+     "title": "Folate Study in Men With Advanced Prostate Cancer",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE2"
+     ],
+     "sponsor": "University of California, San Diego",
+     "enrollment": 50,
+     "start": "2026-12",
+     "interventions": [
+      "Trimethoprim Tablets"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tuberculosis",
+   "label": "Tuberculosis",
+   "recruiting_total": 95,
+   "recruiting_south_africa": 22,
+   "recruiting_eswatini": 0,
+   "ever_south_africa": 244,
+   "ever_eswatini": 1,
+   "studies": [
+    {
+     "nct": "NCT07883226",
+     "title": "A Phase 1 Multiple Dose Trial in Healthy Adult Participants to Evaluate the Safety, Tolerability, Drug-Drug Interactions, and Pharmacokinetics of TBD11",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE1"
+     ],
+     "sponsor": "Gates Medical Research Institute",
+     "enrollment": 66,
+     "start": "2026-10-21",
+     "interventions": [
+      "TBD11 (300 mg)",
+      "Placebo",
+      "Itraconazole (200 mg)"
+     ]
+    },
+    {
+     "nct": "NCT07163143",
+     "title": "Optimal Treatment Duration for Radiographically Apparent, Bacteriologically Unconfirmed TB, Identified Through Active Case Finding (RADIO-TB Trial)",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE3"
+     ],
+     "sponsor": "University College, London",
+     "enrollment": 784,
+     "start": "2026-10-12",
+     "interventions": [
+      "Isoniazid (H)",
+      "Rifampicin (R)",
+      "Pyrazinamide (Z)"
+     ]
+    },
+    {
+     "nct": "NCT07124559",
+     "title": "A Study of Daily Rifapentine Combined With Isoniazid (1HP) for Tuberculosis Prevention in Children Less Than 13 Years of Age With and Without HIV",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE1",
+      "PHASE2"
+     ],
+     "sponsor": "National Institute of Allergy and Infectious Diseases (NIAID)",
+     "enrollment": 144,
+     "start": "2026-09-28",
+     "interventions": [
+      "Rifapentine",
+      "Isoniazid",
+      "Dolutegravir"
+     ]
+    },
+    {
+     "nct": "NCT07830771",
+     "title": "Fibroblast Activating Protein (FAP) PET/CT in Adults With Tuberculosis",
+     "status": "RECRUITING",
+     "phase": [
+      "EARLY_PHASE1"
+     ],
+     "sponsor": "University of Pennsylvania",
+     "enrollment": 10,
+     "start": "2026-09-22",
+     "interventions": [
+      "[18F]-FAPI-74"
+     ]
+    },
+    {
+     "nct": "NCT07234929",
+     "title": "Effectiveness of Chat-based Mobile Application for Consultation (Zalo) in Improving Compliance With Follow-up Tests After Abnormal Chest X-ray Findings Interpret by Artificial Intelligent",
+     "status": "RECRUITING",
+     "phase": [
+      "NA"
+     ],
+     "sponsor": "Gia Dinh People Hospital",
+     "enrollment": 2692,
+     "start": "2026-09-15",
+     "interventions": [
+      "chat-based mobile application (Zalo)"
+     ]
+    },
+    {
+     "nct": "NCT07762014",
+     "title": "rBCG-N-RSV Vaccine in Adults Aged 60 Years and Older",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE2"
+     ],
+     "sponsor": "Biothervax SpA",
+     "enrollment": 200,
+     "start": "2026-09-14",
+     "interventions": [
+      "Vaccination with rBCG-N-RSV",
+      "Vaccination with conventional BCG (BCG-WT)"
+     ]
+    },
+    {
+     "nct": "NCT07486024",
+     "title": "Feasibility of the Application of a New Six-month Treatment for Multidrug-resistant Tuberculosis (MDR-TB) Patients in France (FAST-MDR)",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE3"
+     ],
+     "sponsor": "Assistance Publique - Hôpitaux de Paris",
+     "enrollment": 55,
+     "start": "2026-09-11",
+     "interventions": [
+      "Bedaquiline Oral Tablet",
+      "Bedaquiline Oral Tablet"
+     ]
+    },
+    {
+     "nct": "NCT07647107",
+     "title": "A Phase I Study of Lipovaxin Tuberculosis Vaccine in Adult Healthy Populations",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE1"
+     ],
+     "sponsor": "PT Bio Farma",
+     "enrollment": 60,
+     "start": "2026-09-08",
+     "interventions": [
+      "LipovaxinS4-EAH (Middle Dose)",
+      "LipovaksinS4-EAH (High Dose)",
+      "Placebo"
+     ]
+    },
+    {
+     "nct": "NCT07940413",
+     "title": "Bronchial Artery Embolization and Bronchoscopy in The Management of Hemoptysis in Cavitary Tuberculosis Lung Lesions",
+     "status": "RECRUITING",
+     "phase": [
+      "NA"
+     ],
+     "sponsor": "Al-Azhar University",
+     "enrollment": 30,
+     "start": "2026-09-01",
+     "interventions": [
+      "Bronchial artery embolization",
+      "Bronchial artery embolization combined with bronchoscopy"
+     ]
+    },
+    {
+     "nct": "NCT07737275",
+     "title": "Screening With Portable X-rays for Rapid Recognition of TB",
+     "status": "RECRUITING",
+     "phase": [
+      "NA"
+     ],
+     "sponsor": "Columbia University",
+     "enrollment": 1000,
+     "start": "2026-08-25",
+     "interventions": [
+      "Mobile chest radiography for tuberculosis screening"
+     ]
+    },
+    {
+     "nct": "NCT07784894",
+     "title": "A Study to Investigate the Repeat-dose Pharmacokinetics of a Combined Oral Contraceptive When Given Alone and in Combination With Ganfeborole in Female Participants of Non-childbearing Potential",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE1"
+     ],
+     "sponsor": "GlaxoSmithKline",
+     "enrollment": 28,
+     "start": "2026-08-20",
+     "interventions": [
+      "Ganfeborole",
+      "Microgynon"
+     ]
+    },
+    {
+     "nct": "NCT07118059",
+     "title": "Effects of Adjunct Omega-3 Long Chain Polyunsaturated Fatty Acids in Pulmonary Tuberculosis Patient: an Early Bactericidal Activity and Inflammatory Trial",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE2"
+     ],
+     "sponsor": "North-West University, South Africa",
+     "enrollment": 40,
+     "start": "2026-08-19",
+     "interventions": [
+      "Omega-3 (EPA+DHA)",
+      "Placebo"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "HIV infections",
+   "label": "HIV",
+   "recruiting_total": 447,
+   "recruiting_south_africa": 44,
+   "recruiting_eswatini": 0,
+   "ever_south_africa": 620,
+   "ever_eswatini": 14,
+   "studies": [
+    {
+     "nct": "NCT07649304",
+     "title": "AMC 120, Glofitamab Plus Chemoimmunotherapy in Newly Diagnosed HIV-Associated Large B-Cell Lymphoma (The \"Glofit-RCHOP Study\")",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE1"
+     ],
+     "sponsor": "National Cancer Institute (NCI)",
+     "enrollment": 15,
+     "start": "2027-07-05",
+     "interventions": [
+      "Biopsy Procedure",
+      "Biospecimen Collection",
+      "Bone Marrow Aspiration"
+     ]
+    },
+    {
+     "nct": "NCT07665372",
+     "title": "Liver Transplantation From Donors With HIV: Impact on Opportunistic Infections, Cancer, and Long-Term Outcomes (Expanding HOPE Liver)",
+     "status": "RECRUITING",
+     "phase": [
+      "NA"
+     ],
+     "sponsor": "Johns Hopkins University",
+     "enrollment": 80,
+     "start": "2027-01",
+     "interventions": [
+      "HIV D+/R+",
+      "HIV D-/R+"
+     ]
+    },
+    {
+     "nct": "NCT07281378",
+     "title": "Reducing Co-occurring Substance Use and HIV Risk Among Stimulant-using Men at High Risk for HIV in the United States of America.",
+     "status": "RECRUITING",
+     "phase": [
+      "NA"
+     ],
+     "sponsor": "University of Florida",
+     "enrollment": 84,
+     "start": "2026-12-17",
+     "interventions": [
+      "Tailored Positive Affect Intervention",
+      "Contingency Management"
+     ]
+    },
+    {
+     "nct": "NCT07569029",
+     "title": "A Trial to Evaluate the Safety and Tolerability of DV700P-RNA and DV701B1.1-RNA Immunization in Combination With Antiretroviral Analytical Treatment Interruption (ATI) in People Living With HIV for Elicitation of V3-glycan Antibodies",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE1"
+     ],
+     "sponsor": "National Institute of Allergy and Infectious Diseases (NIAID)",
+     "enrollment": 42,
+     "start": "2026-12-14",
+     "interventions": [
+      "DV700P-RNA 100 mcg",
+      "DV701B1.1-RNA 100 mcg"
+     ]
+    },
+    {
+     "nct": "NCT07756736",
+     "title": "Psilocybin Therapy for Methamphetamine Use Disorder and HIV",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE2"
+     ],
+     "sponsor": "Nicky Mehtani, MD, MPH",
+     "enrollment": 30,
+     "start": "2026-12",
+     "interventions": [
+      "Psilocybin 5 mg",
+      "Psilocybin 25 mg",
+      "Motivational Support"
+     ]
+    },
+    {
+     "nct": "NCT07526948",
+     "title": "Vaginal Estradiol vs Moisturizer to Improve Postmenopausal Vaginal Aging Symptoms and the Microbiome in Women Living With HIV",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE4"
+     ],
+     "sponsor": "Albert Einstein College of Medicine",
+     "enrollment": 62,
+     "start": "2026-12-01",
+     "interventions": [
+      "Vaginal estradiol tablets",
+      "Vaginal moisturizer"
+     ]
+    },
+    {
+     "nct": "NCT07438041",
+     "title": "Linking Youth to Pre-Exposure Prophylaxis (PrEP) Services",
+     "status": "RECRUITING",
+     "phase": [
+      "NA"
+     ],
+     "sponsor": "Westat",
+     "enrollment": 272,
+     "start": "2026-11-30",
+     "interventions": [
+      "LYPS",
+      "Enhanced Standard of Care"
+     ]
+    },
+    {
+     "nct": "NCT07788599",
+     "title": "Strengthening, Guidance, Health, Empowerment",
+     "status": "RECRUITING",
+     "phase": [
+      "NA"
+     ],
+     "sponsor": "University Hospital, Montpellier",
+     "enrollment": 200,
+     "start": "2026-11-10",
+     "interventions": [
+      "Self-sampling for six sexually transmitted infections"
+     ]
+    },
+    {
+     "nct": "NCT07864766",
+     "title": "SEPA+PrEP-Women Pilot Trial for HIV Prevention Among Women at Risk for HIV",
+     "status": "RECRUITING",
+     "phase": [
+      "NA"
+     ],
+     "sponsor": "University of Miami",
+     "enrollment": 70,
+     "start": "2026-11-09",
+     "interventions": [
+      "SEPA+PrEP Women"
+     ]
+    },
+    {
+     "nct": "NCT07576842",
+     "title": "C2001P-CS3: Testing the Feasibility of Different HPV Screening and Care Strategies for Women Living With HIV",
+     "status": "RECRUITING",
+     "phase": [
+      "NA"
+     ],
+     "sponsor": "University of California, San Diego",
+     "enrollment": 750,
+     "start": "2026-11-09",
+     "interventions": [
+      "HPV DNA Testing (Abbott Alinity m HPV Assay)",
+      "Visual Inspection with Acetic Acid",
+      "Cervical Histology (Biopsy Procedures)"
+     ]
+    },
+    {
+     "nct": "NCT07875504",
+     "title": "A Clinical Trial of Analytical Treatment Interruption in People With HIV With a Highly Favourable Profile",
+     "status": "RECRUITING",
+     "phase": [
+      "NA"
+     ],
+     "sponsor": "Fundacion Clinic per a la Recerca Biomédica",
+     "enrollment": 20,
+     "start": "2026-11",
+     "interventions": [
+      "Treatment interruption"
+     ]
+    },
+    {
+     "nct": "NCT07031219",
+     "title": "HIV/HBV/HCV Triple Screening in Primary Care",
+     "status": "RECRUITING",
+     "phase": [
+      "NA"
+     ],
+     "sponsor": "University of Texas Southwestern Medical Center",
+     "enrollment": 50,
+     "start": "2026-11-01",
+     "interventions": [
+      "electronic medical record alert linked to orders"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "malaria",
+   "label": "Malaria",
+   "recruiting_total": 36,
+   "recruiting_south_africa": 0,
+   "recruiting_eswatini": 0,
+   "ever_south_africa": 7,
+   "ever_eswatini": 2,
+   "studies": [
+    {
+     "nct": "NCT07545681",
+     "title": "A Phase 2A Study of a Novel Antimalarial Pyrrolidinamide in Adult Patients With Uncomplicated P. Falciparum Malaria",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE2"
+     ],
+     "sponsor": "GlaxoSmithKline",
+     "enrollment": 70,
+     "start": "2026-10-07",
+     "interventions": [
+      "GSK3772701 600 mg",
+      "GSK3772701 900 mg",
+      "GSK3772701 150 mg"
+     ]
+    },
+    {
+     "nct": "NCT07246525",
+     "title": "Intermittent Preventive Treatment of Malaria in School-age Children to Decrease Community Transmission",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE4"
+     ],
+     "sponsor": "University of California, San Francisco",
+     "enrollment": 4800,
+     "start": "2026-09-22",
+     "interventions": [
+      "dihydroartemisinin-piperaquine"
+     ]
+    },
+    {
+     "nct": "NCT07758985",
+     "title": "Safety, Tolerability, Pharmacokinetics, and Mosquitocidal Activity of Lotilaner in Healthy Participants in Mali.",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE1"
+     ],
+     "sponsor": "Medicines for Malaria Venture",
+     "enrollment": 75,
+     "start": "2026-09-14",
+     "interventions": [
+      "Cohort 1 low dose lotilaner with a high-fat meal",
+      "Cohort 1 low dose placebo with a high-fat meal",
+      "Cohort 2 high dose lotilaner in fasted state"
+     ]
+    },
+    {
+     "nct": "NCT07646353",
+     "title": "First-in-Human Dose-escalation of GSK4425689A: Safety, Tolerability, and PK in Healthy Adults",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE1"
+     ],
+     "sponsor": "GlaxoSmithKline",
+     "enrollment": 40,
+     "start": "2026-07-27",
+     "interventions": [
+      "GSK4425689A SC",
+      "GSK4425689A IV",
+      "Placebo"
+     ]
+    },
+    {
+     "nct": "NCT07675785",
+     "title": "PfSPZ-LARC2 Vaccine in Women of Child-bearing Potential (WOCBP) in Mali",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE2"
+     ],
+     "sponsor": "Sanaria Inc.",
+     "enrollment": 300,
+     "start": "2026-07-20",
+     "interventions": [
+      "PfSPZ-LARC2 Vaccine",
+      "Normal Saline"
+     ]
+    },
+    {
+     "nct": "NCT07708714",
+     "title": "Optimizing Hydroxyurea Therapy in Children With Sickle Cell Anemia In Malaria Endemic Areas: The NOHARM Maximum Tolerated Dose (MTD) Study",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE1",
+      "PHASE2"
+     ],
+     "sponsor": "Children's Hospital Medical Center, Cincinnati",
+     "enrollment": 250,
+     "start": "2026-05-13",
+     "interventions": [
+      "hydroxycarbamide"
+     ]
+    },
+    {
+     "nct": "NCT07385287",
+     "title": "Field Trial of PfSPZ-LARC2 Vaccine in Burkinabe Adults",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE2"
+     ],
+     "sponsor": "Sanaria Inc.",
+     "enrollment": 180,
+     "start": "2026-05-04",
+     "interventions": [
+      "Genetically attenuated PfSPZ Vaccine",
+      "Normal Saline (0.9% Sodium Chloride)"
+     ]
+    },
+    {
+     "nct": "NCT07021430",
+     "title": "Focal Mass Drug Administration for the Prevention of Malaria in Pregnancy",
+     "status": "RECRUITING",
+     "phase": [
+      "EARLY_PHASE1"
+     ],
+     "sponsor": "University of North Carolina, Chapel Hill",
+     "enrollment": 300,
+     "start": "2026-04-22",
+     "interventions": [
+      "Dihydroartemisinin Piperaquine"
+     ]
+    },
+    {
+     "nct": "NCT06816524",
+     "title": "The Effects of Iron Treatment on Vaccine Immunogenicity in Kenyan Infants With Iron Deficiency",
+     "status": "RECRUITING",
+     "phase": [
+      "NA"
+     ],
+     "sponsor": "Nicole Stoffel",
+     "enrollment": 324,
+     "start": "2026-03-13",
+     "interventions": [
+      "Iron syrup",
+      "Multivitamin syrup",
+      "R21-Matrix/M Vaccine (malaria vaccine)"
+     ]
+    },
+    {
+     "nct": "NCT06862453",
+     "title": "Safety, Tolerability and Efficacy of PfSPZ-LARC2 Vaccine Against CHMI in Malaria-Naïve Adults",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE1"
+     ],
+     "sponsor": "Sanaria Inc.",
+     "enrollment": 42,
+     "start": "2026-03-12",
+     "interventions": [
+      "Normal Saline (Placebo)",
+      "PfSPZ-LARC2 Vaccine",
+      "PfSPZ Challenge (7G8)"
+     ]
+    },
+    {
+     "nct": "NCT07811908",
+     "title": "Platform Study to Evaluate the Efficacy and Safety of Anti-malarial Agents in Participants With Uncomplicated Plasmodium Falciparum Malaria (Cohort C2)",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE2"
+     ],
+     "sponsor": "Novartis Pharmaceuticals",
+     "enrollment": 120,
+     "start": "2026-02-12",
+     "interventions": [
+      "KAE609",
+      "SoC (Coartem)",
+      "KLU156"
+     ]
+    },
+    {
+     "nct": "NCT07257965",
+     "title": "Clinical Study to Assess Minimum Mosquito Bites for P. Vivax Infection in Thai Adults",
+     "status": "RECRUITING",
+     "phase": [
+      "NA"
+     ],
+     "sponsor": "University of Oxford",
+     "enrollment": 24,
+     "start": "2026-02-02",
+     "interventions": [
+      "Mosquito bite (1 or 2 or 3)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "type 2 diabetes",
+   "label": "Type 2 diabetes",
+   "recruiting_total": 676,
+   "recruiting_south_africa": 7,
+   "recruiting_eswatini": 0,
+   "ever_south_africa": 207,
+   "ever_eswatini": 0,
+   "studies": [
+    {
+     "nct": "NCT07792226",
+     "title": "ENLIGHT Trial: ESG With Fundal Mucosal Ablation",
+     "status": "RECRUITING",
+     "phase": [
+      "NA"
+     ],
+     "sponsor": "West Virginia University",
+     "enrollment": 62,
+     "start": "2027-01",
+     "interventions": [
+      "Endoscopic Sleeve Gastroplasty (ESG)",
+      "Fundal Mucosal Ablation"
+     ]
+    },
+    {
+     "nct": "NCT07889648",
+     "title": "A Clinical Study to Evaluate the Effects of Enicepatide Versus Tirzepatide in Participants With Type 2 Diabetes and Inadequate Blood Sugar Control on Oral Glucose-Lowering Medications",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE3"
+     ],
+     "sponsor": "Hoffmann-La Roche",
+     "enrollment": 948,
+     "start": "2026-12-01",
+     "interventions": [
+      "Enicepatide",
+      "Tirzepatide"
+     ]
+    },
+    {
+     "nct": "NCT07953296",
+     "title": "Exercise and Energy Metabolism in Adults With Type 2 Diabetes",
+     "status": "RECRUITING",
+     "phase": [
+      "NA"
+     ],
+     "sponsor": "China Institute of Sport Science",
+     "enrollment": 25,
+     "start": "2026-12-01",
+     "interventions": [
+      "Moderate-Intensity Continuous Training (MICT)",
+      "High-Intensity Interval Training (HIIT)",
+      "Non-Exercise Control (CON)"
+     ]
+    },
+    {
+     "nct": "NCT07748208",
+     "title": "A Study Evaluating the Safety of Inavolisib and Fulvestrant With or Without Palbociclib in Participants With Advanced Breast Cancer (ABC) and Type 2 Diabetes",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE2"
+     ],
+     "sponsor": "Hoffmann-La Roche",
+     "enrollment": 40,
+     "start": "2026-11-30",
+     "interventions": [
+      "Inavolisib",
+      "Fulvestrant",
+      "Palbociclib"
+     ]
+    },
+    {
+     "nct": "NCT07942129",
+     "title": "4-7-8 Breathing Exercises for Stress, Well-Being, and Quality of Life in Newly Diagnosed Type 2 Diabetes",
+     "status": "RECRUITING",
+     "phase": [
+      "NA"
+     ],
+     "sponsor": "Artvin Coruh University",
+     "enrollment": 60,
+     "start": "2026-11-27",
+     "interventions": [
+      "4-7-8 Breathing Exercise"
+     ]
+    },
+    {
+     "nct": "NCT07949292",
+     "title": "Home Visits and Telephone-Supported Education for Adults With Type 2 Diabetes",
+     "status": "RECRUITING",
+     "phase": [
+      "NA"
+     ],
+     "sponsor": "Saglik Bilimleri Universitesi",
+     "enrollment": 90,
+     "start": "2026-11-10",
+     "interventions": [
+      "Nurse-Led Home Visit-Based Diabetes Education",
+      "Nurse-Led Telephone-Supported Diabetes Education"
+     ]
+    },
+    {
+     "nct": "NCT07931573",
+     "title": "AMBITION 3: A Research Study Investigating How Well Zenagamtide at Higher Dose Levels Lowers Blood Sugar and Body Weight Compared to Semaglutide in People With Type 2 Diabetes Treated With Metformin, SGLT2i, or Both",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE3"
+     ],
+     "sponsor": "Novo Nordisk A/S",
+     "enrollment": 1200,
+     "start": "2026-11-10",
+     "interventions": [
+      "Zenagamtide",
+      "Semaglutide",
+      "Placebo"
+     ]
+    },
+    {
+     "nct": "NCT07931547",
+     "title": "A Research Study Investigating How Well Zenagamtide Lowers Blood Sugar and Body Weight Compared to Placebo in People With Type 2 Diabetes and Chronic Kidney Disease Treated With Once Daily Basal Insulin Alone or in Combination With Metformin, SGLT2i, or Both",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE3"
+     ],
+     "sponsor": "Novo Nordisk A/S",
+     "enrollment": 450,
+     "start": "2026-11-10",
+     "interventions": [
+      "Placebo",
+      "Zenagamtide"
+     ]
+    },
+    {
+     "nct": "NCT07931599",
+     "title": "A Research Study Investigating How Well Zenagamtide at Lower Dose Levels Lowers Blood Sugar and Body Weight Compared to Semaglutide at Lower Dose Levels in People With Type 2 Diabetes Treated With Metformin, Sodium-Glucose Cotransporter 2 Inhibitors (SGLT2i), or Both",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE3"
+     ],
+     "sponsor": "Novo Nordisk A/S",
+     "enrollment": 1060,
+     "start": "2026-11-10",
+     "interventions": [
+      "Zenagamtide",
+      "Semaglutide",
+      "Placebo zenagamtide"
+     ]
+    },
+    {
+     "nct": "NCT07931495",
+     "title": "A Research Study Investigating How Well Zenagamtide Lowers Blood Sugar and Body Weight Compared to Placebo in People With Type 2 Diabetes Treated With Diet and Exercise",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE3"
+     ],
+     "sponsor": "Novo Nordisk A/S",
+     "enrollment": 200,
+     "start": "2026-11-10",
+     "interventions": [
+      "Zenagamtide",
+      "Placebo"
+     ]
+    },
+    {
+     "nct": "NCT07954817",
+     "title": "Targeted Artificial Intelligence Language mOdel Recommendations for Chronic Kidney Disease",
+     "status": "RECRUITING",
+     "phase": [
+      "NA"
+     ],
+     "sponsor": "Brigham and Women's Hospital",
+     "enrollment": 300,
+     "start": "2026-11-10",
+     "interventions": [
+      "LLM CKD GDMT Clinical Decision Support"
+     ]
+    },
+    {
+     "nct": "NCT07763366",
+     "title": "Pain Neuroscience Education and Graded Motor Imagery Combined With Conventional Physiotherapy on Diabetic Adhesive Capsulitis",
+     "status": "RECRUITING",
+     "phase": [
+      "NA"
+     ],
+     "sponsor": "Riphah International University",
+     "enrollment": 50,
+     "start": "2026-11-10",
+     "interventions": [
+      "Pain Neuroscience Education (PNE)",
+      "Graded Motor Imagery (GMI)",
+      "Conventional Physiotherapy"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hypertension",
+   "label": "High blood pressure",
+   "recruiting_total": 782,
+   "recruiting_south_africa": 7,
+   "recruiting_eswatini": 0,
+   "ever_south_africa": 72,
+   "ever_eswatini": 1,
+   "studies": [
+    {
+     "nct": "NCT06333652",
+     "title": "Ravulizumab in Pregnancies Complicated by Severe Hypertensive Disorders",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE2"
+     ],
+     "sponsor": "Mayo Clinic",
+     "enrollment": 14,
+     "start": "2027-04-01",
+     "interventions": [
+      "Ravulizumab"
+     ]
+    },
+    {
+     "nct": "NCT07955896",
+     "title": "Brownsville Wellness Program for Blood Pressure",
+     "status": "RECRUITING",
+     "phase": [
+      "NA"
+     ],
+     "sponsor": "New York University",
+     "enrollment": 108,
+     "start": "2027-01-26",
+     "interventions": [
+      "B-WELL BP Nutrition Intervention"
+     ]
+    },
+    {
+     "nct": "NCT06770023",
+     "title": "Bridge to Lung Transplant With Trans-septal Extra-corporeal Membrane Oxygenation (ECMO) for Right Heart Failure From Pulmonary Hypertension",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE1"
+     ],
+     "sponsor": "Mayo Clinic",
+     "enrollment": 4,
+     "start": "2026-12-11",
+     "interventions": [
+      "Protek Solo Transseptal Cannula"
+     ]
+    },
+    {
+     "nct": "NCT07803536",
+     "title": "Effect of Late Ripcord Removal From Glaucoma Drainage Device",
+     "status": "RECRUITING",
+     "phase": [
+      "NA"
+     ],
+     "sponsor": "Duke University",
+     "enrollment": 80,
+     "start": "2026-12",
+     "interventions": [
+      "Ripcord removal"
+     ]
+    },
+    {
+     "nct": "NCT07793253",
+     "title": "Phase 2 Study of Daraxonrasib in Recurrent KRAS-Mutant Biliary Tract Cancer",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE2"
+     ],
+     "sponsor": "Sidney Kimmel Comprehensive Cancer Center at Johns Hopkins",
+     "enrollment": 55,
+     "start": "2026-12",
+     "interventions": [
+      "Daraxonrasib"
+     ]
+    },
+    {
+     "nct": "NCT07940647",
+     "title": "A Safety and Tolerability Study of HJB647 in Adult Participants With Uncontrolled Hypertension",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE1"
+     ],
+     "sponsor": "Novartis Pharmaceuticals",
+     "enrollment": 24,
+     "start": "2026-11-23",
+     "interventions": [
+      "HJB647",
+      "Placebo"
+     ]
+    },
+    {
+     "nct": "NCT07761572",
+     "title": "CS1 Added to Standard of Care Therapy for Pulmonary Arterial Hypertension",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE2"
+     ],
+     "sponsor": "Cereno Scientific AB",
+     "enrollment": 126,
+     "start": "2026-11-18",
+     "interventions": [
+      "CS1",
+      "Placebo"
+     ]
+    },
+    {
+     "nct": "NCT07869472",
+     "title": "Post-exercise Blood Pressure With Inorganic Nitrate",
+     "status": "RECRUITING",
+     "phase": [
+      "NA"
+     ],
+     "sponsor": "University of Virginia",
+     "enrollment": 12,
+     "start": "2026-11-15",
+     "interventions": [
+      "Beetroot Juice - Active + Exercise",
+      "Beetroot juice placebo + Exercise",
+      "Beetroot Juice - Active + No exercise"
+     ]
+    },
+    {
+     "nct": "NCT07916961",
+     "title": "Study of AB-110 in Healthy and Hypertensive Participants",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE1"
+     ],
+     "sponsor": "Antlia Bioscience, Inc",
+     "enrollment": 104,
+     "start": "2026-11-12",
+     "interventions": [
+      "Active drug",
+      "AB-110 Matching Placebo"
+     ]
+    },
+    {
+     "nct": "NCT07759804",
+     "title": "A Study of Inhaled Treprostinil (LIQ861) in Adults With Pulmonary Arterial Hypertension Transitioning From Oral Selexipag",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE4"
+     ],
+     "sponsor": "Liquidia Technologies, Inc.",
+     "enrollment": 20,
+     "start": "2026-11-12",
+     "interventions": [
+      "LIQ861 (treprostinil) inhalation powder"
+     ]
+    },
+    {
+     "nct": "NCT07962487",
+     "title": "Noninvasive Assessment of Intracranial Pressure Using Otoacoustic Emissions in Healthy Subjects and Glaucoma Patients",
+     "status": "RECRUITING",
+     "phase": [
+      "NA"
+     ],
+     "sponsor": "Fondazione G.B. Bietti, IRCCS",
+     "enrollment": 112,
+     "start": "2026-11-11",
+     "interventions": [
+      "Titan System for DPOAE Measurement"
+     ]
+    },
+    {
+     "nct": "NCT07857551",
+     "title": "Comparing Simulated Patients and Manikin Based Simulation in Obstetrics",
+     "status": "RECRUITING",
+     "phase": [
+      "NA"
+     ],
+     "sponsor": "Medical University of Vienna",
+     "enrollment": 72,
+     "start": "2026-11-10",
+     "interventions": [
+      "Trained, standardized patient",
+      "MamaAnne Patient Simulator"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hemophilia",
+   "label": "Haemophilia",
+   "recruiting_total": 53,
+   "recruiting_south_africa": 6,
+   "recruiting_eswatini": 0,
+   "ever_south_africa": 63,
+   "ever_eswatini": 0,
+   "studies": [
+    {
+     "nct": "NCT07838194",
+     "title": "Clinical Trial of NXT007 for the Prophylactic Treatment of Hemophilia A in Infants and Children",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE3"
+     ],
+     "sponsor": "Hoffmann-La Roche",
+     "enrollment": 50,
+     "start": "2026-11-30",
+     "interventions": [
+      "NXT007"
+     ]
+    },
+    {
+     "nct": "NCT07923981",
+     "title": "A Study to Assess the Safety of Marstacimab and How Well it Works in People With Mild to Moderate Hemophilia A or B Without Inhibitors",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE3"
+     ],
+     "sponsor": "Pfizer",
+     "enrollment": 95,
+     "start": "2026-11-12",
+     "interventions": [
+      "marstacimab"
+     ]
+    },
+    {
+     "nct": "NCT07876674",
+     "title": "Evaluating SR604 Injection for Prophylactic Treatment in Patients With Hemophilia",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE3"
+     ],
+     "sponsor": "Shanghai RAAS Blood Products Co., Ltd.",
+     "enrollment": 90,
+     "start": "2026-10-29",
+     "interventions": [
+      "SR604"
+     ]
+    },
+    {
+     "nct": "NCT07830732",
+     "title": "A Research Study Investigating Denecimig (Mim8) in Adults With Acquired Haemophilia A",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE3"
+     ],
+     "sponsor": "Novo Nordisk A/S",
+     "enrollment": 84,
+     "start": "2026-10-16",
+     "interventions": [
+      "Denecimig"
+     ]
+    },
+    {
+     "nct": "NCT07681089",
+     "title": "A Phase 2 Study of Foscenvivint in Liver Cirrhosis Patients Caused by HIV/HCV Co-infection With Hemophilia",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE2"
+     ],
+     "sponsor": "Kiminori Kimura, MD",
+     "enrollment": 7,
+     "start": "2026-10-01",
+     "interventions": [
+      "Foscenvivint"
+     ]
+    },
+    {
+     "nct": "NCT07955103",
+     "title": "Effects of Structured Physical Therapy Program on Joint Health in Hemophilia",
+     "status": "RECRUITING",
+     "phase": [
+      "NA"
+     ],
+     "sponsor": "Riphah International University",
+     "enrollment": 22,
+     "start": "2026-09-21",
+     "interventions": [
+      "RICE Protocol+ Structured Physical Therapy Program"
+     ]
+    },
+    {
+     "nct": "NCT07226206",
+     "title": "A Gene Therapy Study of SPK-8011QQ in Adults With Severe or Moderately Severe Hemophilia A",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE1",
+      "PHASE2"
+     ],
+     "sponsor": "Hoffmann-La Roche",
+     "enrollment": 5,
+     "start": "2026-09-08",
+     "interventions": [
+      "SPK-8011QQ"
+     ]
+    },
+    {
+     "nct": "NCT07787091",
+     "title": "A First-in Human Study of ARD001 in Healthy Volunteers and People With Hemophilia A",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE1",
+      "PHASE2"
+     ],
+     "sponsor": "Arditus Pte Ltd",
+     "enrollment": 20,
+     "start": "2026-08-19",
+     "interventions": [
+      "ARD001",
+      "Placebo"
+     ]
+    },
+    {
+     "nct": "NCT07682519",
+     "title": "Multimodal Telerehabilitation Versus Face-to-Face Care for Adults With Hemophilia and Chronic Pain",
+     "status": "RECRUITING",
+     "phase": [
+      "NA"
+     ],
+     "sponsor": "University of Chile",
+     "enrollment": 24,
+     "start": "2026-07-02",
+     "interventions": [
+      "other",
+      "Exercise"
+     ]
+    },
+    {
+     "nct": "NCT07416526",
+     "title": "A Clinical Study to Evaluate the Effects of NXT007 Compared to Factor VIII Prophylaxis in Participants With Hemophilia A",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE3"
+     ],
+     "sponsor": "Hoffmann-La Roche",
+     "enrollment": 138,
+     "start": "2026-05-15",
+     "interventions": [
+      "NXT007",
+      "Human Coagulation Factor VIII"
+     ]
+    },
+    {
+     "nct": "NCT05936580",
+     "title": "Nuwiq Dosing and Outcomes In the ManagEment of Women/Girls With Haemophilia A Needing FVIII Treatment for Surgery",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE4"
+     ],
+     "sponsor": "Octapharma",
+     "enrollment": 28,
+     "start": "2026-05-12",
+     "interventions": [
+      "Nuwiq"
+     ]
+    },
+    {
+     "nct": "NCT07416604",
+     "title": "A Clinical Study to Evaluate the Effects of NXT007 Compared to Emicizumab Prophylaxis in People With Hemophilia A",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE3"
+     ],
+     "sponsor": "Hoffmann-La Roche",
+     "enrollment": 360,
+     "start": "2026-04-27",
+     "interventions": [
+      "NXT007",
+      "Emicizumab"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cystic fibrosis",
+   "label": "Cystic fibrosis",
+   "recruiting_total": 74,
+   "recruiting_south_africa": 0,
+   "recruiting_eswatini": 0,
+   "ever_south_africa": 7,
+   "ever_eswatini": 0,
+   "studies": [
+    {
+     "nct": "NCT07780344",
+     "title": "MRI Parameters as Biomarkers in Cystic Fibrosis (FEMPTO)",
+     "status": "RECRUITING",
+     "phase": [
+      "NA"
+     ],
+     "sponsor": "University of Nottingham",
+     "enrollment": 12,
+     "start": "2026-10-22",
+     "interventions": [
+      "Linaclotide 290 micrograms",
+      "Placebo"
+     ]
+    },
+    {
+     "nct": "NCT07559175",
+     "title": "A Study to Evaluate Safety and Explore Efficacy of New Lipase NHS7108 in Adult Participants With Exocrine Pancreatic Insufficiency.",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE2"
+     ],
+     "sponsor": "Aimmune Nestlé Health Science US R&D, LLC",
+     "enrollment": 66,
+     "start": "2026-10",
+     "interventions": [
+      "NHS7108",
+      "Zenpep®"
+     ]
+    },
+    {
+     "nct": "NCT07809867",
+     "title": "Pharmacokinetics of Elexacaftor/Tezacaftor/Ivacaftor in Cystic Fibrosis",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE4"
+     ],
+     "sponsor": "Istituto Giannina Gaslini",
+     "enrollment": 50,
+     "start": "2026-09-18",
+     "interventions": [
+      "Elexacaftor, Tezacaftor, Ivacaftor",
+      "Ivacaftor (VX-770)"
+     ]
+    },
+    {
+     "nct": "NCT07223255",
+     "title": "Gastrointestinal Response of Pediatric Cystic Fibrosis Patients on Mediterranean Diet",
+     "status": "RECRUITING",
+     "phase": [
+      "NA"
+     ],
+     "sponsor": "Dartmouth-Hitchcock Medical Center",
+     "enrollment": 20,
+     "start": "2026-09-01",
+     "interventions": [
+      "Mediterranean diet"
+     ]
+    },
+    {
+     "nct": "NCT07275905",
+     "title": "Bacteriophages for Adults With Cystic Fibrosis and Chronic Achromobacter Lung Infection",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE1"
+     ],
+     "sponsor": "Ghady Haidar",
+     "enrollment": 12,
+     "start": "2026-08-20",
+     "interventions": [
+      "AchromoPhage"
+     ]
+    },
+    {
+     "nct": "NCT07915024",
+     "title": "Phase 1 Study to Assess the Effects of HSK31858 on the QT/QTc Interval in Healthy Chinese Participants",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE1"
+     ],
+     "sponsor": "Haisco Pharmaceutical Group Co., Ltd.",
+     "enrollment": 47,
+     "start": "2026-08-06",
+     "interventions": [
+      "HSK31858 tablet",
+      "Placebo",
+      "Moxifloxacin"
+     ]
+    },
+    {
+     "nct": "NCT07720375",
+     "title": "A Study of 24 to 52 Weeks Treatment to Evaluate The Efficacy And Safety of Galvokimig in Adult Study Participants With Non-Cystic Fibrosis Bronchiectasis",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE2"
+     ],
+     "sponsor": "UCB Biopharma SRL",
+     "enrollment": 300,
+     "start": "2026-08-05",
+     "interventions": [
+      "Galvokimig",
+      "Placebo"
+     ]
+    },
+    {
+     "nct": "NCT07608328",
+     "title": "Azithromycin to Modify Bronchiectasis Exacerbation Risk",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE4"
+     ],
+     "sponsor": "Assiut University",
+     "enrollment": 500,
+     "start": "2026-06-29",
+     "interventions": [
+      "Standard Bronchiectasis Care",
+      "Azithromycin",
+      "Matching Placebo"
+     ]
+    },
+    {
+     "nct": "NCT07729787",
+     "title": "Autogenic Drainage Versus Mechanical Percussion in Children With Cystic Fibrosis",
+     "status": "RECRUITING",
+     "phase": [
+      "NA"
+     ],
+     "sponsor": "Riphah International University",
+     "enrollment": 32,
+     "start": "2026-06-14",
+     "interventions": [
+      "Autogenic Drainage",
+      "Mechanical Percussion"
+     ]
+    },
+    {
+     "nct": "NCT07903792",
+     "title": "Diagnostic Value of Oropharyngeal Suction and Effect of Respiratory Physiotherapy on the Detection of Microorganisms in the Pediatric Patient",
+     "status": "RECRUITING",
+     "phase": [
+      "NA"
+     ],
+     "sponsor": "Corporacion Parc Tauli",
+     "enrollment": 196,
+     "start": "2026-06-01",
+     "interventions": [
+      "Respiratory physiothperapy",
+      "Oropharyngeal suction",
+      "Oropharyngeal swab"
+     ]
+    },
+    {
+     "nct": "NCT07915011",
+     "title": "Investigation of Pharmacokinetics, Safety of HSK31858 in Subjects With Renal Impairment",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE1"
+     ],
+     "sponsor": "Haisco Pharmaceutical Group Co., Ltd.",
+     "enrollment": 24,
+     "start": "2026-05-26",
+     "interventions": [
+      "HSK31858 tablets"
+     ]
+    },
+    {
+     "nct": "NCT07450547",
+     "title": "Phase 2 Study to Assess the Safety and Efficacy of ANG003",
+     "status": "RECRUITING",
+     "phase": [
+      "PHASE2"
+     ],
+     "sponsor": "Anagram Therapeutics, Inc.",
+     "enrollment": 113,
+     "start": "2026-04-24",
+     "interventions": [
+      "ANG003 Dose A",
+      "ANG003 Dose B",
+      "Creon"
+     ]
+    }
+   ]
+  }
+ ]
+}

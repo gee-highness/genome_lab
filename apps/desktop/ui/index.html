@@ -180,6 +180,10 @@ table.t{border-collapse:collapse;margin:6px 0;font-size:.95rem}table.t td,table.
 </section>
 
 <section id="pane-med" role="tabpanel" data-pane="med" hidden>
+<h2>Clinical trials: how medicines are tested</h2>
+<p><small>Real trials from the public ClinicalTrials.gov registry, saved on this device (works offline). For learning only: this is not medical advice and not a way to find a trial to join. Ask a health worker or doctor about treatment and trials.</small></p>
+<div id="trials-body" class="out"></div>
+<hr>
 <h2 data-t="h-var"></h2>
 <p><small data-t="var-intro"></small></p>
 <div class="row">
@@ -223,6 +227,7 @@ table.t{border-collapse:collapse;margin:6px 0;font-size:.95rem}table.t td,table.
 <script src="labs.js"></script>
 <script src="lessons-data.js"></script>
 <script src="learn.js"></script>
+<script src="trials.js"></script>
 <script src="inherit.js"></script>
 <script src="extra.js"></script>
 <script>
@@ -371,6 +376,7 @@ async function init() {
   if (window.setupInherit) setupInherit();
   if (window.setupLabs) setupLabs();
   if (window.setupLearn) setupLearn();
+  if (window.setupTrials) setupTrials();
   $('go').onclick = mutate; $('runf').onclick = runFactor;
   $('evo-run').onclick = () => evolve(0); $('evo-many').onclick = () => evolve(200);
 }
