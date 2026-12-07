@@ -1,8 +1,507 @@
 {
-  "attribution": "Based on articles retrieved from PubMed (NCBI). Titles, authors and DOIs only; open the DOI for the full article.",
-  "refs": [
-    { "pmid": "23170194", "doi": "10.4084/MJHID.2012.065", "pmc": "PMC3499995", "title": "Sickle cell anaemia and malaria.", "authors": "Luzzatto L", "journal": "Mediterr J Hematol Infect Dis", "year": 2012, "topics": ["sickle", "selection"], "note": "Heterozygotes (AS) are relatively protected from dying of malaria; homozygotes (SCA) are highly susceptible." },
-    { "pmid": "30595467", "doi": "10.1016/j.pt.2018.11.010", "title": "Plasmodium falciparum.", "authors": "Maier AG, Matuschewski K, Zhang M, Rug M", "journal": "Trends Parasitol", "year": 2019, "topics": ["sickle", "selection"], "note": "Few pathogens have exerted more selection on the human genome; over 20 polymorphisms, including sickle cell trait, protect against fatal infection." },
-    { "pmid": "26637716", "doi": "10.1182/asheducation-2015.1.160", "pmc": "PMC4697437", "title": "Sickle cell trait diagnosis: clinical and social implications.", "authors": "Naik RP, Haywood C", "journal": "Hematology Am Soc Hematol Educ Program", "year": 2015, "topics": ["sickle", "ethics", "counselling"], "note": "HbS arose by selection at least five times; screening and stigma raise ethical questions." }
+ "attribution": "Based on articles retrieved from PubMed (NCBI). Titles, authors and DOIs only; open the DOI or search the PubMed ID for the full article. A reference is further reading, not a statement that the article says exactly what a lesson says.",
+ "lessons": {
+  "dna": [
+   "31652314",
+   "16678428"
+  ],
+  "protein": [
+   "29018283",
+   "38052923"
+  ],
+  "mutation": [
+   "30381610",
+   "32663048"
+  ],
+  "mono": [
+   "38866919",
+   "38805696"
+  ],
+  "codom": [
+   "7483485",
+   "1790358"
+  ],
+  "sexlink": [
+   "34168126",
+   "40023652"
+  ],
+  "dihybrid": [
+   "26511629",
+   "25986558"
+  ],
+  "pedigree": [
+   "36106433",
+   "18792771"
+  ],
+  "variation": [
+   "37343163"
+  ],
+  "meiosis": [
+   "11283700",
+   "40452542"
+  ],
+  "selection": [
+   "16111928",
+   "11976447",
+   "23170194"
+  ],
+  "sickle": [
+   "23170194",
+   "30595467",
+   "26637716"
+  ],
+  "resist": [
+   "20208551",
+   "35065702",
+   "36868253"
+  ],
+  "hw": [
+   "18498203",
+   "39068553"
+  ],
+  "artificial": [
+   "20541451",
+   "16110903"
+  ],
+  "tree": [
+   "33205299"
+  ],
+  "engineering": [
+   "2690608",
+   "38471133",
+   "20850572",
+   "24069841"
+  ],
+  "gel": [
+   "33792660"
+  ],
+  "enzymes": [
+   "32441137",
+   "19837083"
+  ],
+  "cancer": [
+   "36766853",
+   "40604281",
+   "36521855",
+   "40269487"
+  ],
+  "skills": [
+   "36685452"
   ]
+ },
+ "refs": [
+  {
+   "pmid": "31652314",
+   "doi": "10.1042/EBC20180038",
+   "pmc": "PMC6822018",
+   "title": "Understanding biochemistry: structure and function of nucleic acids.",
+   "authors": "Minchin et al.",
+   "journal": "Essays Biochem",
+   "year": 2019,
+   "review": true
+  },
+  {
+   "pmid": "16678428",
+   "doi": "10.1016/j.tibs.2006.04.004",
+   "title": "Historical article: DNA polymorphism and the early history of the double helix.",
+   "authors": "Arnott",
+   "journal": "Trends Biochem Sci",
+   "year": 2006,
+   "review": true
+  },
+  {
+   "pmid": "29018283",
+   "doi": "10.1038/nrm.2017.91",
+   "pmc": "PMC6594389",
+   "title": "Codon optimality, bias and usage in translation and mRNA decay.",
+   "authors": "Hanson et al.",
+   "journal": "Nat Rev Mol Cell Biol",
+   "year": 2018,
+   "review": true
+  },
+  {
+   "pmid": "38052923",
+   "doi": "10.1038/s41580-023-00624-9",
+   "title": "The molecular basis of translation initiation and its regulation in eukaryotes.",
+   "authors": "Brito Querido et al.",
+   "journal": "Nat Rev Mol Cell Biol",
+   "year": 2024,
+   "review": true
+  },
+  {
+   "pmid": "30381610",
+   "doi": "10.1266/ggs.18-00015",
+   "title": "Spontaneous de novo germline mutations in humans and mice: rates, spectra, causes and consequences.",
+   "authors": "Ohno",
+   "journal": "Genes Genet Syst",
+   "year": 2019,
+   "review": true
+  },
+  {
+   "pmid": "32663048",
+   "doi": "10.1146/annurev-genet-112618-043617",
+   "title": "The Sins of Our Forefathers: Paternal Impacts on De Novo Mutation Rate and Development.",
+   "authors": "Aitken et al.",
+   "journal": "Annu Rev Genet",
+   "year": 2020,
+   "review": true
+  },
+  {
+   "pmid": "38866919",
+   "doi": "10.1038/s41576-024-00753-7",
+   "title": "From Mendel's laws to non-Mendelian inheritance.",
+   "authors": "Ross",
+   "journal": "Nat Rev Genet",
+   "year": 2024,
+   "review": false
+  },
+  {
+   "pmid": "38805696",
+   "doi": "10.1093/genetics/iyae078",
+   "pmc": "PMC11228857",
+   "title": "Clarifying Mendelian vs non-Mendelian inheritance.",
+   "authors": "Strome et al.",
+   "journal": "Genetics",
+   "year": 2024,
+   "review": false
+  },
+  {
+   "pmid": "7483485",
+   "doi": "10.1111/j.1423-0410.1995.tb00339.x",
+   "title": "Molecular genetics of the ABO histo-blood group system.",
+   "authors": "Yamamoto",
+   "journal": "Vox Sang",
+   "year": 1995,
+   "review": true
+  },
+  {
+   "pmid": "1790358",
+   "doi": "10.1016/s0950-3536(06)80038-7",
+   "title": "Immunochemical and molecular genetic basis of the histo-blood group ABO(H) and related antigen system.",
+   "authors": "Hakomori",
+   "journal": "Baillieres Clin Haematol",
+   "year": 1991,
+   "review": true
+  },
+  {
+   "pmid": "34168126",
+   "doi": "10.1038/s41572-021-00278-x",
+   "title": "Haemophilia.",
+   "authors": "Berntorp et al.",
+   "journal": "Nat Rev Dis Primers",
+   "year": 2021,
+   "review": true
+  },
+  {
+   "pmid": "40023652",
+   "doi": "10.1016/S0140-6736(24)02139-1",
+   "title": "Haemophilia.",
+   "authors": "Chowdary et al.",
+   "journal": "Lancet",
+   "year": 2025,
+   "review": true
+  },
+  {
+   "pmid": "26511629",
+   "doi": "10.1101/cshperspect.a016618",
+   "pmc": "PMC4665078",
+   "title": "Meiotic Recombination: The Essence of Heredity.",
+   "authors": "Hunter",
+   "journal": "Cold Spring Harb Perspect Biol",
+   "year": 2015,
+   "review": true
+  },
+  {
+   "pmid": "25986558",
+   "doi": "10.1101/cshperspect.a016626",
+   "pmc": "PMC4448610",
+   "title": "Recombination, Pairing, and Synapsis of Homologs during Meiosis.",
+   "authors": "Zickler et al.",
+   "journal": "Cold Spring Harb Perspect Biol",
+   "year": 2015,
+   "review": true
+  },
+  {
+   "pmid": "36106433",
+   "doi": "10.1002/jgc4.1621",
+   "title": "Practice resource-focused revision: Standardized pedigree nomenclature update centered on sex and gender inclusivity: A practice resource of the National Society of Genetic Counselors.",
+   "authors": "Bennett et al.",
+   "journal": "J Genet Couns",
+   "year": 2022,
+   "review": true
+  },
+  {
+   "pmid": "18792771",
+   "doi": "10.1007/s10897-008-9169-9",
+   "title": "Standardized human pedigree nomenclature: update and assessment of the recommendations of the National Society of Genetic Counselors.",
+   "authors": "Bennett et al.",
+   "journal": "J Genet Couns",
+   "year": 2008,
+   "review": false
+  },
+  {
+   "pmid": "37343163",
+   "doi": "10.1080/03014460.2023.2215546",
+   "pmc": "PMC10368389",
+   "title": "Human height: a model common complex trait.",
+   "authors": "Conery et al.",
+   "journal": "Ann Hum Biol",
+   "year": 2023,
+   "review": true
+  },
+  {
+   "pmid": "11283700",
+   "doi": "10.1038/35066065",
+   "title": "To err (meiotically) is human: the genesis of human aneuploidy.",
+   "authors": "Hassold et al.",
+   "journal": "Nat Rev Genet",
+   "year": 2001,
+   "review": true
+  },
+  {
+   "pmid": "40452542",
+   "doi": "10.1002/bdr2.2489",
+   "pmc": "PMC12127893",
+   "title": "Maternal Age-Related Gender Bias in Trisomy 21 and Trisomy 18.",
+   "authors": "Pan et al.",
+   "journal": "Birth Defects Res",
+   "year": 2025,
+   "review": false
+  },
+  {
+   "pmid": "16111928",
+   "doi": "10.1016/j.cub.2005.08.014",
+   "title": "Darwin's finches.",
+   "authors": "Grant et al.",
+   "journal": "Curr Biol",
+   "year": 2005,
+   "review": true
+  },
+  {
+   "pmid": "11976447",
+   "doi": "10.1126/science.1070315",
+   "title": "Unpredictable evolution in a 30-year study of Darwin's finches.",
+   "authors": "Grant et al.",
+   "journal": "Science",
+   "year": 2002,
+   "review": false
+  },
+  {
+   "pmid": "23170194",
+   "doi": "10.4084/MJHID.2012.065",
+   "pmc": "PMC3499995",
+   "title": "Sickle cell anaemia and malaria.",
+   "authors": "Luzzatto",
+   "journal": "Mediterr J Hematol Infect Dis",
+   "year": 2012,
+   "review": true
+  },
+  {
+   "pmid": "30595467",
+   "doi": "10.1016/j.pt.2018.11.010",
+   "title": "Plasmodium falciparum.",
+   "authors": "Maier et al.",
+   "journal": "Trends Parasitol",
+   "year": 2019,
+   "review": true
+  },
+  {
+   "pmid": "26637716",
+   "doi": "10.1182/asheducation-2015.1.160",
+   "pmc": "PMC4697437",
+   "title": "Sickle cell trait diagnosis: clinical and social implications.",
+   "authors": "Naik et al.",
+   "journal": "Hematology Am Soc Hematol Educ Program",
+   "year": 2015,
+   "review": true
+  },
+  {
+   "pmid": "20208551",
+   "doi": "10.1038/nrmicro2319",
+   "title": "Antibiotic resistance and its cost: is it possible to reverse resistance?",
+   "authors": "Andersson et al.",
+   "journal": "Nat Rev Microbiol",
+   "year": 2010,
+   "review": true
+  },
+  {
+   "pmid": "35065702",
+   "doi": "10.1016/S0140-6736(21)02724-0",
+   "pmc": "PMC8841637",
+   "title": "Global burden of bacterial antimicrobial resistance in 2019: a systematic analysis.",
+   "authors": "GBD 2019 Antimicrobial Resistance Collaborators",
+   "journal": "Lancet",
+   "year": 2022,
+   "review": false
+  },
+  {
+   "pmid": "36868253",
+   "doi": "10.1016/S1473-3099(22)00875-1",
+   "pmc": "PMC11460057",
+   "title": "Clinical implications of molecular drug resistance testing for Mycobacterium tuberculosis: a 2023 TBnet/RESIST-TB consensus statement.",
+   "authors": "Domínguez et al.",
+   "journal": "Lancet Infect Dis",
+   "year": 2023,
+   "review": true
+  },
+  {
+   "pmid": "18498203",
+   "doi": "10.1375/twin.11.3.249",
+   "title": "A century of Hardy-Weinberg equilibrium.",
+   "authors": "Mayo",
+   "journal": "Twin Res Hum Genet",
+   "year": 2008,
+   "review": true
+  },
+  {
+   "pmid": "39068553",
+   "doi": "10.31557/APJCP.2024.25.7.2229",
+   "pmc": "PMC11480592",
+   "title": "Hardy-Weinberg Equilibrium in Meta-Analysis Studies and Large-Scale Genomic Sequencing Era.",
+   "authors": "Neamatzadeh et al.",
+   "journal": "Asian Pac J Cancer Prev",
+   "year": 2024,
+   "review": true
+  },
+  {
+   "pmid": "20541451",
+   "doi": "10.1016/j.tplants.2010.05.008",
+   "pmc": "PMC2939243",
+   "title": "Genetic perspectives on crop domestication.",
+   "authors": "Gross et al.",
+   "journal": "Trends Plant Sci",
+   "year": 2010,
+   "review": true
+  },
+  {
+   "pmid": "16110903",
+   "title": "The use of marker-assisted selection in animal breeding and biotechnology.",
+   "authors": "Williams",
+   "journal": "Rev Sci Tech",
+   "year": 2005,
+   "review": true
+  },
+  {
+   "pmid": "33205299",
+   "doi": "10.1007/s00239-020-09973-x",
+   "title": "Richard Dickerson, Molecular Clocks, and Rates of Protein Evolution.",
+   "authors": "Alvarez-Ponce",
+   "journal": "J Mol Evol",
+   "year": 2021,
+   "review": false
+  },
+  {
+   "pmid": "2690608",
+   "title": "Human insulin: DNA technology's first drug.",
+   "authors": "(no author listed)",
+   "journal": "Am J Hosp Pharm",
+   "year": 1989,
+   "review": true
+  },
+  {
+   "pmid": "38471133",
+   "doi": "10.1080/21645698.2024.2305944",
+   "pmc": "PMC10939142",
+   "title": "Twenty-eight years of GM Food and feed without harm: why not accept them?",
+   "authors": "Goodman",
+   "journal": "GM Crops Food",
+   "year": 2024,
+   "review": true
+  },
+  {
+   "pmid": "20850572",
+   "doi": "10.1016/j.nbt.2010.08.013",
+   "title": "Ethical arguments relevant to the use of GM crops.",
+   "authors": "Weale",
+   "journal": "N Biotechnol",
+   "year": 2010,
+   "review": true
+  },
+  {
+   "pmid": "24069841",
+   "title": "Benefits and risks associated with genetically modified food products.",
+   "authors": "Kramkowska et al.",
+   "journal": "Ann Agric Environ Med",
+   "year": 2013,
+   "review": true
+  },
+  {
+   "pmid": "33792660",
+   "doi": "10.1042/ETLS20200304",
+   "pmc": "PMC8457771",
+   "title": "Developments in forensic DNA analysis.",
+   "authors": "Haddrill",
+   "journal": "Emerg Top Life Sci",
+   "year": 2021,
+   "review": true
+  },
+  {
+   "pmid": "32441137",
+   "doi": "10.1080/10409238.2020.1768209",
+   "title": "Substrate specificity of polyphenol oxidase.",
+   "authors": "McLarin et al.",
+   "journal": "Crit Rev Biochem Mol Biol",
+   "year": 2020,
+   "review": true
+  },
+  {
+   "pmid": "19837083",
+   "doi": "10.1016/j.jmb.2009.10.016",
+   "pmc": "PMC2801061",
+   "title": "Switching from an induced-fit to a lock-and-key mechanism in an aminoacyl-tRNA synthetase with modified specificity.",
+   "authors": "Schmitt et al.",
+   "journal": "J Mol Biol",
+   "year": 2009,
+   "review": false
+  },
+  {
+   "pmid": "36766853",
+   "doi": "10.3390/cells12030512",
+   "pmc": "PMC9914165",
+   "title": "The Role of TP53 in Adaptation and Evolution.",
+   "authors": "Voskarides et al.",
+   "journal": "Cells",
+   "year": 2023,
+   "review": true
+  },
+  {
+   "pmid": "36521855",
+   "doi": "10.1136/bmj-2022-070115",
+   "title": "Human papillomavirus vaccination and cervical cancer risk.",
+   "authors": "Rahangdale et al.",
+   "journal": "BMJ",
+   "year": 2022,
+   "review": true
+  },
+  {
+   "pmid": "40269487",
+   "doi": "10.12659/MSM.947173",
+   "pmc": "PMC12039458",
+   "title": "Global Guidelines and Trends in HPV Vaccination for Cervical Cancer Prevention.",
+   "authors": "Miazga et al.",
+   "journal": "Med Sci Monit",
+   "year": 2025,
+   "review": true
+  },
+  {
+   "pmid": "36685452",
+   "doi": "10.1016/j.heliyon.2022.e12672",
+   "pmc": "PMC9849974",
+   "title": "Inquiry-based learning and students' self-efficacy in Chemistry among secondary schools in Kenya.",
+   "authors": "Nzomo et al.",
+   "journal": "Heliyon",
+   "year": 2023,
+   "review": false
+  },
+  {
+   "pmid": "40604281",
+   "doi": "10.1038/s41586-025-09219-0",
+   "pmc": "PMC12667038",
+   "title": "The mutagenic forces shaping the genomes of lung cancer in never smokers.",
+   "authors": "Díaz-Gay et al.",
+   "journal": "Nature",
+   "year": 2025,
+   "review": false
+  }
+ ]
 }

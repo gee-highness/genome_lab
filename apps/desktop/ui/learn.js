@@ -13,6 +13,14 @@
     box.append(h('button', { text: '← All lessons', onclick: back }), h('h3', { text: l.title }), h('p', { class: 'hint', text: 'About ' + l.min + ' minutes. Syllabus links: ' + Object.entries(l.tags).map(([k, v]) => k + ' ' + v).join('; ') + ' (topic level; check your own syllabus).' }));
     const ol = h('ol'); for (const s of l.steps) ol.append(h('li', { text: s })); box.append(ol);
     box.append(h('button', { class: 'primary', text: 'Try it in the lab', onclick: () => { if (l.lab === 'gene') showTab('lab'); else if (l.lab === 'inherit') showTab('inherit'); else openLab(l.lab); } }));
+    const ev = h('div', { class: 'card' }); box.append(ev);
+    window.__TAURI__.core.invoke('evidence_section', { name: 'refs' }).then(txt => {
+      const d = JSON.parse(txt || '{}'), ids = (d.lessons || {})[l.id] || [], byId = Object.fromEntries((d.refs || []).map(r => [r.pmid, r]));
+      if (!ids.length) return;
+      ev.append(h('b', { text: 'Further reading' }), h('p', { class: 'hint', text: d.attribution }));
+      const ul = h('ul'); for (const i of ids) { const r = byId[i]; if (!r) continue; ul.append(h('li', {}, r.authors + ' (' + r.year + '). ' + r.title + ' ', h('i', { text: r.journal }), '. ', r.doi ? h('a', { href: 'https://doi.org/' + r.doi, target: '_blank', rel: 'noopener', text: 'DOI ' + r.doi }) : 'PubMed ' + r.pmid, ' ', h('span', { class: 'hint', text: (r.review ? 'review' : 'research') + (r.pmc ? ', free full text (PMC)' : '') }))); }
+      ev.append(ul);
+    }).catch(() => { });
     box.append(h('h4', { text: 'Check yourself' }));
     const score = h('p', { class: 'hint', role: 'status' }); let done = 0, right = 0, mc = l.qs.filter(q => !q.t).length;
     l.qs.forEach((q, n) => {

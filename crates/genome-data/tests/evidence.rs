@@ -6,7 +6,27 @@ fn bundled_pack_verifies_and_has_refs() {
     assert_eq!(info.origin, "bundled");
     let refs: serde_json::Value =
         serde_json::from_str(p.section("refs").expect("refs section")).unwrap();
-    assert!(refs["refs"].as_array().unwrap().len() >= 3);
+    assert!(refs["refs"].as_array().unwrap().len() >= 40);
+    // every lesson reference points at a real entry with a DOI or PubMed id
+    let ids: Vec<&str> = refs["refs"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|r| r["pmid"].as_str().unwrap())
+        .collect();
+    assert_eq!(refs["lessons"].as_object().unwrap().len(), 21);
+    for (lesson, list) in refs["lessons"].as_object().unwrap() {
+        assert!(
+            !list.as_array().unwrap().is_empty(),
+            "{lesson} has no references"
+        );
+        for id in list.as_array().unwrap() {
+            assert!(
+                ids.contains(&id.as_str().unwrap()),
+                "{lesson}: unknown {id}"
+            );
+        }
+    }
     assert!(refs["attribution"].as_str().unwrap().contains("PubMed"));
 }
 
