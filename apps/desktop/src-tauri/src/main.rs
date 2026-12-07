@@ -199,6 +199,24 @@ fn set_offline(offline: bool) -> OfflineInfo {
     offline_info()
 }
 
+/// Evidence pack in use (version, date, sections, bundled or installed).
+#[tauri::command]
+fn evidence_status() -> genome_data::evidence::PackInfo {
+    genome_data::evidence::active().1
+}
+
+/// Installs an evidence pack from the text of a file the user picked; verifies checksums first.
+#[tauri::command]
+fn evidence_import(text: String) -> Result<genome_data::evidence::PackInfo, String> {
+    genome_data::evidence::install(&text)
+}
+
+/// One section (JSON text) of the evidence pack in use, for example "refs".
+#[tauri::command]
+fn evidence_section(name: String) -> Option<String> {
+    genome_data::evidence::section(&name)
+}
+
 #[tauri::command]
 fn offline_status() -> OfflineInfo {
     offline_info()
@@ -396,6 +414,9 @@ fn main() {
                 if let Ok(d) = app.path().app_cache_dir() {
                     genome_data::http::set_cache_dir(Some(d.join("data")));
                 }
+                if let Ok(d) = app.path().app_data_dir() {
+                    genome_data::evidence::set_dir(Some(d));
+                }
             }
             Ok(())
         })
@@ -410,6 +431,9 @@ fn main() {
             cross,
             set_offline,
             offline_status,
+            evidence_status,
+            evidence_import,
+            evidence_section,
             clear_cache,
             population,
             experiment,

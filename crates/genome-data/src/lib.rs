@@ -6,6 +6,7 @@ mod cbioportal;
 mod chembl;
 mod clinvar;
 mod ensembl;
+pub mod evidence;
 mod genes;
 mod hotspots;
 pub mod http;

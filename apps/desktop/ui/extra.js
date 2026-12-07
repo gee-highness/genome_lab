@@ -189,6 +189,9 @@ function setupExtra() {
   const offShow = i => { $('o-on').checked = i.offline; $('o-out').textContent = t('o-status', i); };
   const offSet = on => invoke('set_offline', { offline: on }).then(offShow).catch(() => {});
   $('o-on').onchange = e => { try { localStorage.setItem('gl-offline', e.target.checked ? '1' : '0'); } catch (x) {} offSet(e.target.checked); };
+  const evShow = i => { $('ev-out').textContent = 'Evidence pack ' + i.version + ' (' + i.date + '), ' + i.origin + ': ' + i.sections.join(', ') + ' (' + Math.round(i.bytes / 1024) + ' KB).'; };
+  invoke('evidence_status').then(evShow).catch(() => {});
+  $('ev-file').onchange = async e => { const f = e.target.files[0]; if (!f) return; try { evShow(await invoke('evidence_import', { text: await f.text() })); } catch (x) { $('ev-out').textContent = 'Could not add the pack: ' + (x.message || x); } e.target.value = ''; };
   $('o-clear').onclick = () => invoke('clear_cache').then(offShow).catch(() => {});
   let wasOff = false; try { wasOff = localStorage.getItem('gl-offline') === '1'; } catch (e) {}
   (wasOff ? offSet(true) : invoke('offline_status').then(offShow)).catch(() => {});
