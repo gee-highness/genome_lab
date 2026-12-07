@@ -1,12 +1,13 @@
 // Learn tab: syllabus picker, lessons, quizzes with worked answers, progress saved on this device, results export/import.
 (function () {
   const { h, $ } = window.GLH;
-  const SYL = [['', 'All syllabuses'], ['EGCSE', 'Eswatini EGCSE Biology (6884)'], ['IGCSE', 'Cambridge IGCSE Biology (0610)'], ['GCSE', 'GCSE Biology (UK)'], ['IB', 'IB Biology'], ['AP', 'AP Biology'], ['NGSS', 'NGSS (USA)'], ['CBSE', 'CBSE / NCERT (India)'], ['CAPS', 'CAPS (South Africa)'], ['WAEC', 'WAEC / WASSCE'], ['A level', 'A level / Pre-U']];
+  const SYL = [['', 'All syllabuses'], ['EGCSE', 'Eswatini EGCSE Biology (6884)'], ['IGCSE', 'Cambridge IGCSE Biology (0610)'], ['GCSE', 'GCSE Biology (UK)'], ['IB', 'IB Biology'], ['AP', 'AP Biology'], ['NGSS', 'NGSS (USA)'], ['CBSE', 'CBSE / NCERT (India)'], ['CAPS-IP', 'South Africa: CAPS Intermediate Phase (Gr 4–6)'], ['CAPS-SP', 'South Africa: CAPS Senior Phase Natural Sciences (Gr 7–9)'], ['CAPS', 'South Africa: CAPS Life Sciences / NSC (Gr 10–12)'], ['IEB', 'South Africa: IEB (follows CAPS content; check IEB guidelines)'], ['UNI', 'University first-year (generic)'], ['WAEC', 'WAEC / WASSCE'], ['A level', 'A level / Pre-U']];
   const KEY = 'gl-progress';
   const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; } };
   const save = p => { try { localStorage.setItem(KEY, JSON.stringify(p)); } catch (e) { } };
   const download = (name, text, type) => { const a = h('a', { href: URL.createObjectURL(new Blob([text], { type })), download: name }); document.body.append(a); a.click(); a.remove(); };
 
+  const tagOf = l => { const v = (document.getElementById('learn-syl') || {}).value; return l.tags[v] || (v === 'IEB' ? l.tags.CAPS : undefined); };
   function lessonView(box, l, back) {
     box.replaceChildren();
     const prog = load(), got = {};
@@ -61,9 +62,9 @@
     const list = h('div'), prog = h('div');
     const home = () => {
       const p = load(); list.replaceChildren(); try { localStorage.setItem('gl-syl', sel.value); } catch (e) { }
-      const ls = window.GL_LESSONS.filter(l => !sel.value || l.tags[sel.value]);
+      const ls = window.GL_LESSONS.filter(l => !sel.value || tagOf(l));
       list.append(h('p', { class: 'hint', text: ls.length + ' lessons' + (sel.value ? ' linked to ' + sel.options[sel.selectedIndex].text : '') + '. Links are at topic level; always check your own syllabus document.' }));
-      for (const l of ls) list.append(h('div', { class: 'card' }, h('b', { text: l.title }), ' ', h('span', { class: 'hint', text: l.min + ' min' + (sel.value ? ' · ' + sel.value + ' ' + l.tags[sel.value] : '') + (p[l.id] ? ' · score ' + p[l.id].right + '/' + p[l.id].of : '') }), h('br'), h('button', { text: p[l.id] ? 'Review' : 'Start', onclick: () => lessonView(list, l, home) })));
+      for (const l of ls) list.append(h('div', { class: 'card' }, h('b', { text: l.title }), ' ', h('span', { class: 'hint', text: l.min + ' min' + (sel.value ? ' · ' + sel.value + ' ' + tagOf(l) : '') + (p[l.id] ? ' · score ' + p[l.id].right + '/' + p[l.id].of : '') }), h('br'), h('button', { text: p[l.id] ? 'Review' : 'Start', onclick: () => lessonView(list, l, home) })));
       summary(prog);
     };
     sel.onchange = home; pane.replaceChildren(h('label', {}, h('span', { text: 'My syllabus' }), h('br'), sel), list, prog); home();
