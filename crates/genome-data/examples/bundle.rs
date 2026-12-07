@@ -37,6 +37,11 @@ fn main() {
         }
         let _ = clinvar_lookup("HBB", 'E', 6, 'V');
     }
+    // Species-tree lab: the same protein across every listed species.
+    for sym in ["CYCS", "TP53", "INS", "MB", "HBB"] {
+        let ok = SPECIES.iter().filter(|(sp, _)| fetch_gene(sp, sym).is_ok()).count();
+        println!("tree {sym}: {ok}/{} species", SPECIES.len());
+    }
     let out = &root.join("data/offline");
     let _ = fs::remove_dir_all(out);
     fs::create_dir_all(out).unwrap();
