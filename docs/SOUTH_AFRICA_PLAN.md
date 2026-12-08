@@ -21,6 +21,8 @@ A 2023 Wits study found learners average only 40-50% in the genetics and evoluti
 - Four new lessons: "Why do children look like their parents?" (Gr 4-6 enrichment, honestly labelled as not a listed topic), "Sexual reproduction" (Gr 7), "Cells" (Gr 9), "First-year genetics: testing ratios with chi-square" (university). 25 lessons and 75 questions in total.
 - Existing lessons tagged for university topics and the Gr 7 variation link.
 
+- Exam practice (NSC style): 11 original questions, 47 parts, 87 marks across DNA, meiosis, genetics and inheritance, evolution, DNA profiling and investigation skills. Each part has marks; multiple choice is auto-marked, written answers reveal a marking guideline to tick off; marks are saved on the device and included in the results export. Not past papers; format and mark allocation follow general NSC style and have not been checked by a teacher.
+
 ## 3. Next, by phase
 **Primary (Gr 4-6):** a "Discover" path with large text, pictures and listening support: living things and life processes, plants and animals and their young, inherited versus learnt. Needs a teacher to confirm the Gr 4-6 topics against the CAPS document.
 **Senior phase (Gr 7-9):** Natural Sciences lessons with practical-style activities (variation survey, sexual reproduction, cells and the microscope, biodiversity, micro-organisms) using the existing labs.

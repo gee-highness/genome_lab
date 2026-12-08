@@ -43,13 +43,41 @@
     box.append(score);
   }
 
+
+  // ---------- NSC-style exam practice ----------
+  function examView(box, q, back) {
+    box.replaceChildren();
+    const total = q.parts.reduce((a, x) => a + x.m, 0), got = {}, tick = h('p', { class: 'hint', role: 'status' });
+    const upd = () => { const sc = Object.values(got).reduce((a, b) => a + b, 0); tick.textContent = 'Marks so far: ' + sc + ' of ' + total; const p = load(); p['nsc:' + q.id] = { right: sc, of: total, when: new Date().toISOString().slice(0, 10) }; save(p); };
+    box.append(h('button', { text: '← All exam questions', onclick: back }), h('h3', { text: q.title + ' (' + total + ' marks)' }), h('p', { class: 'hint', text: q.topic + '. Original practice question in NSC style; not a past paper.' }));
+    for (const line of q.intro.split('\n')) box.append(h('p', { text: line }));
+    for (const p of q.parts) {
+      const card = h('fieldset', { class: 'card' }, h('legend', { text: p.n + '  (' + p.m + (p.m === 1 ? ' mark)' : ' marks)') }), h('p', { text: p.q })), fb = h('div', { class: 'hint', role: 'status' });
+      if (p.t === 'mc') {
+        p.o.forEach((o, i) => card.append(h('button', { class: 'opt', text: 'ABCD'[i] + '. ' + o, onclick: ev => { if (got[p.n] != null) return; got[p.n] = i === p.a ? 1 : 0; ev.target.classList.add(i === p.a ? 'ok' : 'bad'); fb.textContent = (i === p.a ? 'Correct. ' : 'Not quite: the answer is ' + 'ABCD'[p.a] + '. ') + p.g[0]; upd(); } })));
+      } else {
+        const ta = h('textarea', { rows: p.t === 'term' ? 1 : 3, placeholder: 'Your answer', 'aria-label': 'Your answer to ' + p.n });
+        const guide = h('div'); card.append(ta, h('button', { text: 'Show marking guideline', onclick: ev => {
+          ev.target.disabled = true; guide.append(h('b', { text: p.t === 'term' ? 'Answer: ' + p.g[0] : 'Marking guideline (tick each point you made' + (p.m < p.g.length ? '; any ' + p.m + ' score' : '') + '):' }));
+          const boxes = [];
+          const recount = () => { got[p.n] = Math.min(p.m, boxes.filter(b => b.checked).length); upd(); };
+          if (p.t === 'term') { const b = h('input', { type: 'checkbox', 'aria-label': 'I got this right', onchange: recount }); boxes.push(b); guide.append(h('label', { class: 'chk' }, b, ' I got this right')); }
+          else { const ul = h('ul'); for (const g of p.g) { const b = h('input', { type: 'checkbox', onchange: recount }); boxes.push(b); ul.append(h('li', {}, h('label', { class: 'chk' }, b, ' ' + g))); } guide.append(ul); }
+          got[p.n] = 0; upd();
+        } }), guide);
+      }
+      card.append(fb); box.append(card);
+    }
+    box.append(tick); tick.textContent = 'Marks so far: 0 of ' + total;
+  }
+
   function summary(box) {
-    const p = load(), rows = window.GL_LESSONS.filter(l => p[l.id]);
+    const p = load(), rows = window.GL_LESSONS.filter(l => p[l.id]).concat((window.GL_NSC || []).filter(q => p['nsc:' + q.id]).map(q => ({ id: 'nsc:' + q.id, title: 'Exam practice: ' + q.title })));
     box.replaceChildren(h('h3', { text: 'My progress' }));
     if (!rows.length) { box.append(h('p', { text: 'No quizzes completed yet. Pick a lesson and answer the questions.' })); }
     else { const t = h('table'); t.append(h('tr', {}, h('th', { text: 'Lesson' }), h('th', { text: 'Score' }), h('th', { text: 'Date' }))); for (const l of rows) t.append(h('tr', {}, h('td', { text: l.title }), h('td', { text: p[l.id].right + ' / ' + p[l.id].of }), h('td', { text: p[l.id].when }))); box.append(t); }
     const name = h('input', { type: 'text', placeholder: 'Student name or ID (optional)', 'aria-label': 'Student name' });
-    box.append(h('p', {}, name), h('button', { text: 'Export results (CSV)', onclick: () => download('genome-lab-results.csv', 'student,lesson,right,of,date\n' + window.GL_LESSONS.filter(l => p[l.id]).map(l => [JSON.stringify(name.value), JSON.stringify(l.title), p[l.id].right, p[l.id].of, p[l.id].when].join(',')).join('\n') + '\n', 'text/csv') }),
+    box.append(h('p', {}, name), h('button', { text: 'Export results (CSV)', onclick: () => download('genome-lab-results.csv', 'student,lesson,right,of,date\n' + rows.map(l => [JSON.stringify(name.value), JSON.stringify(l.title), p[l.id].right, p[l.id].of, p[l.id].when].join(',')).join('\n') + '\n', 'text/csv') }),
       h('button', { text: 'Export results (JSON)', onclick: () => download('genome-lab-results.json', JSON.stringify({ student: name.value, results: p }, null, 1), 'application/json') }),
       h('button', { text: 'Reset progress on this device', onclick: () => { if (confirm('Clear all saved quiz scores on this device?')) { save({}); summary(box); } } }),
       h('p', { class: 'hint', text: 'Results stay on this device. Teachers can collect the exported files from students and join them in a spreadsheet.' }));
@@ -59,14 +87,16 @@
     const pane = $('learn-body'); if (!pane) return;
     const sel = h('select', { id: 'learn-syl', 'aria-label': 'Syllabus' }); for (const [v, t] of SYL) sel.append(new Option(t, v));
     try { sel.value = localStorage.getItem('gl-syl') || ''; } catch (e) { }
-    const list = h('div'), prog = h('div');
+    const list = h('div'), exam = h('div'), prog = h('div');
+    const examList = () => { const p = load(); exam.replaceChildren(h('h3', { text: 'Exam practice (NSC style, Grade 12 Life Sciences)' }), h('p', { class: 'hint', text: 'Questions with marks and a marking guideline, written fresh for Genome Lab (not past papers). Answer, then compare with the guideline and tick the points you earned.' })); for (const q of window.GL_NSC || []) { const m = q.parts.reduce((a, x) => a + x.m, 0); exam.append(h('div', { class: 'card' }, h('b', { text: q.title }), ' ', h('span', { class: 'hint', text: q.topic + ' \u00b7 ' + m + ' marks' + (p['nsc:' + q.id] ? ' \u00b7 last ' + p['nsc:' + q.id].right + '/' + p['nsc:' + q.id].of : '') }), h('br'), h('button', { text: 'Practise', onclick: () => { list.hidden = true; prog.hidden = true; const box = h('div'); exam.replaceChildren(box); examView(box, q, () => { list.hidden = false; prog.hidden = false; home(); }); } }))); } };
     const home = () => {
       const p = load(); list.replaceChildren(); try { localStorage.setItem('gl-syl', sel.value); } catch (e) { }
       const ls = window.GL_LESSONS.filter(l => !sel.value || tagOf(l));
       list.append(h('p', { class: 'hint', text: ls.length + ' lessons' + (sel.value ? ' linked to ' + sel.options[sel.selectedIndex].text : '') + '. Links are at topic level; always check your own syllabus document.' }));
       for (const l of ls) list.append(h('div', { class: 'card' }, h('b', { text: l.title }), ' ', h('span', { class: 'hint', text: l.min + ' min' + (sel.value ? ' · ' + sel.value + ' ' + tagOf(l) : '') + (p[l.id] ? ' · score ' + p[l.id].right + '/' + p[l.id].of : '') }), h('br'), h('button', { text: p[l.id] ? 'Review' : 'Start', onclick: () => lessonView(list, l, home) })));
+      examList();
       summary(prog);
     };
-    sel.onchange = home; pane.replaceChildren(h('label', {}, h('span', { text: 'My syllabus' }), h('br'), sel), list, prog); home();
+    sel.onchange = home; pane.replaceChildren(h('label', {}, h('span', { text: 'My syllabus' }), h('br'), sel), list, exam, prog); home();
   };
 })();
