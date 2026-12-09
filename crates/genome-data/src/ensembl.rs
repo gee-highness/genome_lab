@@ -23,6 +23,7 @@ pub const SPECIES: &[(&str, &str)] = &[
     ("drosophila_melanogaster", "Fruit fly"),
     ("caenorhabditis_elegans", "Roundworm"),
     ("saccharomyces_cerevisiae", "Baker's yeast"),
+    ("arabidopsis_thaliana", "Thale cress (plant)"),
 ];
 
 fn valid_species(s: &str) -> bool {
@@ -82,7 +83,12 @@ pub fn fetch_gene(species: &str, symbol: &str) -> Result<Gene, DataError> {
     let tx = l
         .canonical_transcript
         .ok_or_else(|| DataError::NotFound(format!("{symbol} has no canonical transcript")))?;
-    let tx_id = tx.split('.').next().unwrap_or(&tx).to_string();
+    // Ensembl ids (ENST...) carry a version after the dot; plant ids (AT5G10140.1) do not.
+    let tx_id = if tx.starts_with("ENS") {
+        tx.split('.').next().unwrap_or(&tx).to_string()
+    } else {
+        tx.trim_end_matches('.').to_string()
+    };
     let cds = get(&cds_url(&tx_id))?.trim().to_ascii_uppercase();
     if cds.len() < 6 || !cds.bytes().all(|b| b"ACGT".contains(&b)) {
         return Err(DataError::Parse(format!(
