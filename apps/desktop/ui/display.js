@@ -25,3 +25,17 @@ body.d-kiosk{font-size:20px}body.d-kiosk button,body.d-kiosk select{min-height:5
     apply(m);
   };
 })();
+
+// Save any chart as a PNG (adds a small button after each canvas; skips the Mol* viewer).
+(function () {
+  const addBtn = c => {
+    if (c.dataset.save || c.closest('#viewer') || !c.id) return; c.dataset.save = '1';
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Save picture (PNG)'; b.className = 'savepng'; b.style.cssText = 'font-size:.8rem;min-height:32px;padding:2px 8px;background:transparent;color:inherit;border:1px solid var(--line)';
+    b.onclick = () => { const w = document.createElement('canvas'); w.width = c.width; w.height = c.height; const x = w.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, w.width, w.height); x.drawImage(c, 0, 0);
+      w.toBlob(bl => { const a = document.createElement('a'); a.href = URL.createObjectURL(bl); a.download = 'genome-lab-' + c.id + '.png'; document.body.append(a); a.click(); a.remove(); }); };
+    c.after(b);
+  };
+  const scan = () => document.querySelectorAll('canvas').forEach(addBtn);
+  new MutationObserver(scan).observe(document.documentElement, { childList: true, subtree: true });
+  window.addEventListener('DOMContentLoaded', scan);
+})();
