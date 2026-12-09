@@ -35,7 +35,7 @@ Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs t
 - [x] C4 Pharmacogenomics concept cards (gene-drug pairs; concept only, no dosing)
 - [x] C5 Clinical-genetics counselling cases (fictional families; links to Cross, Pedigree, Hardy-Weinberg labs)
 - [x] C6 Karyotype view (normal and trisomy 21, 18, 13, Turner, Klinefelter) as a lab
-- [ ] C7 Ensembl Plants/other kingdoms in the species list (check REST host)
+- [x] C7 Arabidopsis thaliana (Ensembl Plants, served by rest.ensembl.org) added; plant transcript ids fixed; FLC and FT verified live
 - [x] C8 New labs carry evidence wording (illustrative picture, thought experiment, guideline-level evidence, fictional cases, reference data)
 
 ## D. Learning layer
@@ -43,12 +43,12 @@ Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs t
 - [~] D2 Lesson references for the 5 newest lessons: PubMed keyword searches returned off-topic hits (textbook topics); needs hand-picked PMIDs, not guessed
 - [x] D3 Exam practice: timed mode and "build a paper" (random questions up to N marks)
 - [~] D4 More NSC-style questions: 17 of 25 written (123 marks)
-- [ ] D5 Investigation planner (Paper 3/4 and SBA skills): hypothesis, variables, table, graph, conclusion; saved locally
+- [x] D5 Investigation planner (Paper 3/4 and SBA skills): hypothesis, variables, table, graph, conclusion; saved locally
 - [x] D6 Teacher tools: assignments by file (lesson set + due date), merge student result files into one gradebook CSV
 - [x] D7 Printable worksheets and teacher guides (HTML to PDF) per lesson
 - [x] D8 xAPI statements and SCORM 1.2 package builder (scripts/make_scorm.py; tested with a mock LMS API, not yet with a real LMS)
 - [ ] D9 Translations: Learn and Labs strings in es/fr/pt; Afrikaans/isiZulu/isiXhosa/Sesotho/Setswana as community and native-speaker work [owner]
-- [ ] D10 siSwati glossary template and interface [owner: native-speaker review]
+- [~] D10 siSwati and SA-language glossary template written (docs/glossary-template.csv, 38 terms, empty on purpose); [owner] native-speaker translation and review
 
 ## E. Reach and quality
 - [~] E1 axe-core: 0 violations on all tabs/labs (light+dark); manual screen-reader, keyboard-3D testing still to do (needs real AT)

@@ -89,6 +89,38 @@
     $('b-chr').onchange = zoom; zoom();
   });
 
+  // ---------- Investigation planner (Paper 3/4 and SBA skills) ----------
+  lab('planner', 'Investigation planner: from question to conclusion', 'EGCSE Paper 3/4; IGCSE 0610 Paper 5/6; CAPS practical tasks; A level 9700 Paper 3/5; IB internal assessment', body => {
+    const KEY = 'gl-plan';
+    let saved = {}; try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { }
+    const A = (id, label, v, rows) => field(id, label, 'area', saved[id] != null ? saved[id] : v, { rows: rows || 2 });
+    body.append(h('p', {}, 'Plan a fair test the way exam practical papers ask. Fill each box, enter your results, and the planner finds the mean of repeated readings and draws the graph. Your plan is saved on this device only.'),
+      A('pl-q', 'Question we are investigating', ''), A('pl-h', 'Hypothesis (a prediction with a reason)', ''), field('pl-iv', 'Independent variable (what you change)', 'text', saved['pl-iv'] || '', { size: 30 }), field('pl-dv', 'Dependent variable (what you measure, with units)', 'text', saved['pl-dv'] || '', { size: 30 }),
+      A('pl-cv', 'Variables to keep the same (control variables)', '', 3), A('pl-m', 'Method: numbered steps, equipment, how many repeats', '', 4), A('pl-s', 'Safety and ethics', '', 2));
+    const rows = h('table', { class: 't' }); body.append(h('h3', { text: 'Results table' }), rows);
+    const addRow = (v) => { const r = rows.insertRow(); for (let i = 0; i < 4; i++) r.append(h('td', {}, h('input', { size: 7, value: v && v[i] != null ? v[i] : '', 'aria-label': i ? 'Reading ' + i : 'Value of the independent variable' }))); };
+    const head = () => { rows.replaceChildren(h('tr', {}, ...['Independent variable', 'Reading 1', 'Reading 2', 'Reading 3'].map(t => h('th', { text: t })))); };
+    head(); (saved.rows && saved.rows.length ? saved.rows : [[], [], [], []]).forEach(addRow);
+    const cv = canvas('pl-chart', 600, 240, 'Bar chart of the mean result for each value of the independent variable'); const o = out();
+    function data() { return [...rows.rows].slice(1).map(r => [...r.querySelectorAll('input')].map(i => i.value.trim())); }
+    function persist() { const st = { rows: data() }; for (const id of ['pl-q', 'pl-h', 'pl-iv', 'pl-dv', 'pl-cv', 'pl-m', 'pl-s', 'pl-c']) if ($(id)) st[id] = val(id); try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { } return st; }
+    function analyse() {
+      persist(); o.replaceChildren(); const pts = data().filter(r => r[0]).map(r => { const nums = r.slice(1).filter(x => x !== '').map(Number).filter(x => !isNaN(x)); const m = nums.length ? nums.reduce((a, b) => a + b, 0) / nums.length : NaN; return { x: r[0], n: nums.length, m, range: nums.length ? Math.max(...nums) - Math.min(...nums) : NaN }; }).filter(p => !isNaN(p.m));
+      if (!pts.length) return say(o, 'Enter a value for the independent variable and at least one reading.');
+      const x = GLH.prep(cv), top = Math.max(...pts.map(p => p.m), 0), W = cv.width - 70, bw = W / pts.length; x.font = '12px sans-serif';
+      pts.forEach((p, i) => { const hgt = top ? p.m / top * 170 : 0, px = 50 + i * bw + bw * 0.15; x.fillStyle = '#0053d6'; x.fillRect(px, 200 - hgt, bw * 0.7, hgt); x.fillStyle = '#222'; x.textAlign = 'center'; x.fillText(p.x, px + bw * 0.35, 218); x.fillText(p.m.toFixed(2), px + bw * 0.35, 195 - hgt); });
+      x.textAlign = 'left'; x.fillText(val('pl-dv') || 'Mean result', 4, 14); x.fillText(val('pl-iv') || 'Independent variable', 50, 236);
+      o.append(table(['Independent variable', 'Readings used', 'Mean', 'Range (max − min)'], pts.map(p => [p.x, p.n, p.m.toFixed(2), p.range.toFixed(2)])));
+      const check = []; if (!val('pl-cv').trim()) check.push('List the variables you will keep the same.'); if (pts.some(p => p.n < 3)) check.push('Some values have fewer than three readings: repeat to improve reliability.'); if (pts.length < 5) check.push('Five or more values of the independent variable make a pattern easier to see.'); if (pts.some(p => p.range > p.m * 0.3)) check.push('Some repeats differ a lot: look for a source of error.');
+      o.append(h('h4', { text: 'Fair-test checks' }), check.length ? h('ul', {}, check.map(c => h('li', { text: c }))) : say(o, 'Your table passes the simple checks above.'));
+    }
+    body.append(button('Add a row', () => addRow()), button('Find means and draw the graph', analyse), cv, o,
+      h('h3', { text: 'Conclusion' }), A('pl-c', 'Describe the pattern (use numbers), say whether it supports your hypothesis, explain with biology, and suggest one improvement', '', 5),
+      button('Save plan on this device', () => { persist(); say(o, 'Saved.'); }),
+      button('Download as a text file', () => { const st = persist(); const t = ['Question: ' + st['pl-q'], 'Hypothesis: ' + st['pl-h'], 'Independent variable: ' + st['pl-iv'], 'Dependent variable: ' + st['pl-dv'], 'Controls: ' + st['pl-cv'], 'Method: ' + st['pl-m'], 'Safety and ethics: ' + st['pl-s'], 'Results (IV, readings): ' + st.rows.map(r => r.join(', ')).join(' | '), 'Conclusion: ' + (st['pl-c'] || '')].join('\n\n'); const a = h('a', { href: URL.createObjectURL(new Blob([t], { type: 'text/plain' })), download: 'investigation.txt' }); document.body.append(a); a.click(); a.remove(); }),
+      note('Use your own results. Do not invent data. Mark schemes reward: a clear variable, fair control, repeats, a correct table with units, a labelled graph and a conclusion that uses the numbers.'));
+  });
+
   // ---------- Pharmacogenomics ----------
   const PGX = [
     ['CYP2C19', 'clopidogrel (blood thinner)', 'Some people make less of the active form because the enzyme works slowly, so the drug may work less well.', 'Guideline-level (CPIC/DPWG)'],
