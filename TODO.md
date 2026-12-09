@@ -62,7 +62,7 @@ Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs t
 - [~] E9 Content bundle ready as SCORM zip + offline web app + guides; [owner] Learning Passport submission needs the MoET contact
 
 ## F. Release gate (section Z)
-- [ ] Z1 Tests green on Windows, macOS, Linux CI; JS check; WASM; desktop check
+- [x] Z1 CI green on Windows, macOS, Linux, wasm, js, desktop-check and web (commit 1ad21ea; re-check at merge)
 - [ ] Z2 Every screen exercised in the real app, screenshots reviewed (network on and off)
 - [ ] Z3 Data and licence manifest complete; safety rules checked for every new module
 - [ ] Z4 Merge `build/full` to `main` (only when Z1 to Z3 are ticked)
