@@ -1,0 +1,76 @@
+# Genome Lab: master to-do list
+
+Last audit: 2026-12-09 (branch `build/full`). This file is the single tracker. Rules: offline first on every device; online only for updates and optional downloads; safety rules in `docs/UPDATED_PLAN.md` section 5; merge to `main` only when section Z is all ticked (owner items aside).
+Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs the owner's accounts, devices or people · [blocked] needs an input I do not have.
+
+## Audit summary (what exists today)
+- Rust workspace: genome-core (22 teaching modules), genome-data (7 live sources, offline cache and bundled snapshot, Evidence pack), genome-api (JSON gateway), genome-wasm, genome-cli. Tests, clippy and fmt pass locally.
+- Desktop app (Tauri v2): Gene lab, Learn (26 lessons, 75 questions, 11 NSC-style exam questions, syllabus picker incl. South Africa), Inheritance (Cross lab), Labs (18), Evolution, Cancer, Medicine (variants, drugs, trials explorer), Data (offline, evidence pack, export).
+- Offline: disk cache + bundled snapshot (333 files, 2.6 MB), Tree-lab sequences bundled, Evidence pack 2026.12.3 (44 PubMed refs for 21 lessons, trials for 13 conditions). Verified in the real app with the network cut.
+- Website `site/` has the old demo only (no labs, lessons or trials). README, DATA_MANIFEST and BUILD_STATUS are out of date. A stale duplicate `data/offline/` sits at the repo root.
+- CI runs only on `main` pushes and pull requests, so `build/full` has never been run on Windows, macOS or Linux CI.
+
+## A. Housekeeping and truth
+- [x] A1 Delete the stale root `data/offline/` duplicate (not referenced by code)
+- [ ] A2 Re-audit `docs/BUILD_STATUS.md`: some boxes were ticked in bulk; make every box match reality
+- [ ] A3 Update `README.md` (status, features, platforms, offline, evidence pack, how to run)
+- [ ] A4 Update `docs/DATA_MANIFEST.md`: ClinVar, cBioPortal, ChEMBL, ClinicalTrials.gov, PubMed references, Evidence pack, licences and fetch dates
+- [ ] A5 `CITATION.cff`: version, date, URL, keywords
+- [ ] A6 `PRIVACY.md`: nothing leaves the device unless the user fetches data; what is sent; progress stays local
+- [ ] A7 `CHANGELOG.md`
+- [ ] A8 `docs/TRANSLATING.md` (how to add a language, glossary rules, native-speaker review; no invented siSwati)
+- [ ] A9 Make CI run on `build/**` pushes and on demand; check the GitHub run results on all three OS
+
+## B. Web app and PWA (website gets everything, works offline)
+- [ ] B1 Browser shim for the Tauri commands (`api` via WASM, evidence pack via fetch, offline stubs, clear message for desktop-only features)
+- [ ] B2 Build the full UI into `site/app/` (Learn, Labs, Cross, Trials, Exam practice, Evolution)
+- [ ] B3 Web manifest + service worker precache (installable, works with no network)
+- [ ] B4 Pages workflow builds WASM + app and runs a smoke test
+- [ ] B5 Website home page updated (features, screenshots, download, offline note)
+
+## C. Science features still missing
+- [ ] C1 Pedigree view in the Cross lab (draw the family tree from a cross)
+- [ ] C2 Genome browser: chromosome map with real GRCh38 lengths; genes in a region (Ensembl, cached; bundled for common regions)
+- [ ] C3 Variant-to-Fix: "what if this letter were corrected" (protein before, mutant, corrected; ClinVar significance)
+- [ ] C4 Pharmacogenomics concept cards (gene-drug pairs; concept only, no dosing)
+- [ ] C5 Clinical-genetics counselling cases (fictional families; links to Cross, Pedigree, Hardy-Weinberg labs)
+- [ ] C6 Karyotype view (normal and trisomy 21, 18, 13, Turner, Klinefelter) as a lab
+- [ ] C7 Ensembl Plants/other kingdoms in the species list (check REST host)
+- [~] C8 Keep factor cards' details for new labs; add evidence labels to each new lab output (RoughEstimate where teaching model)
+
+## D. Learning layer
+- [ ] D1 Gr 10 to 11 and primary/senior-phase content once CAPS documents are provided [blocked: needs official CAPS PDFs]
+- [ ] D2 Lesson references for the 5 newest lessons (kids, sexual reproduction, cells, first-year genetics, trials)
+- [ ] D3 Exam practice: timed mode and "build a paper" (random questions up to N marks)
+- [ ] D4 More NSC-style questions (target 25 questions): ecology-free scope, genetics/evolution heavy
+- [ ] D5 Investigation planner (Paper 3/4 and SBA skills): hypothesis, variables, table, graph, conclusion; saved locally
+- [ ] D6 Teacher tools: assignments by file (lesson set + due date), merge student result files into one gradebook CSV
+- [ ] D7 Printable worksheets and teacher guides (HTML to PDF) per lesson
+- [ ] D8 SCORM 1.2 package builder and xAPI statements for results (LMS import)
+- [ ] D9 Translations: Learn and Labs strings in es/fr/pt; Afrikaans/isiZulu/isiXhosa/Sesotho/Setswana as community and native-speaker work [owner]
+- [ ] D10 siSwati glossary template and interface [owner: native-speaker review]
+
+## E. Reach and quality
+- [ ] E1 Accessibility: keyboard alternative for the 3D viewer, text description of each structure, skip links, focus order, axe-core run (Playwright), fix findings
+- [ ] E2 Low-end mode (no 3D viewer, 2D summaries, fewer animations)
+- [ ] E3 Classroom/projector mode (large text, high contrast) and kiosk mode
+- [ ] E4 UI polish pass: consistent spacing, mobile layout at 360 px, dark mode check on every tab
+- [ ] E5 Offline installer and USB guide (`docs/OFFLINE_INSTALL.md`), update-pack download page
+- [ ] E6 Python package wrapping the CLI JSON API + notebooks + sample datasets
+- [ ] E7 Android build job in CI (Tauri mobile) [verify on GitHub Actions]
+- [ ] E8 Video/image export of charts (PNG)
+- [ ] E9 Learning Passport package (MoET) [owner: MoET contact; I can prepare the content bundle]
+
+## F. Release gate (section Z)
+- [ ] Z1 Tests green on Windows, macOS, Linux CI; JS check; WASM; desktop check
+- [ ] Z2 Every screen exercised in the real app, screenshots reviewed (network on and off)
+- [ ] Z3 Data and licence manifest complete; safety rules checked for every new module
+- [ ] Z4 Merge `build/full` to `main` (only when Z1 to Z3 are ticked)
+
+## Owner-only
+- [owner] Tag `v0.0.1` from your machine (tag pushes are blocked here)
+- [owner] Review/approve contributor PR #15
+- [owner] iOS build and signing, store listings, code-signing certificates
+- [owner] siSwati and other language reviewers; South African teacher/subject adviser review
+- [owner] MoET contact and pilot schools; Zenodo DOI account
+- [owner] Official CAPS documents (Gr 4 to 12) to unblock D1
