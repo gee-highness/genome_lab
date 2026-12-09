@@ -65,6 +65,30 @@
     run();
   });
 
+  // ---------- Genome browser (chromosome map) ----------
+  lab('browser', 'Genome map: where genes sit on the chromosomes', 'EGCSE 2.2; IGCSE 6; IB D1.1; AP 6; CAPS Gr 12; university genomics', body => {
+    const G = window.GL_LOCI; if (!G) { body.append(h('p', { text: 'Map data is missing.' })); return; }
+    const order = [...Array(22).keys()].map(i => String(i + 1)).concat(['X', 'Y']);
+    body.append(h('p', {}, 'Real chromosome lengths and gene positions from the human reference genome (' + G.assembly + ', Ensembl). Dots mark the genes that are bundled in Genome Lab. Pick a chromosome to zoom in. Sizes are in megabases (Mb): 1 Mb is one million DNA letters.'));
+    const cv = canvas('b-chart', 700, 440, 'Map of the 24 human chromosomes with bundled genes marked'); const sel = field('b-chr', 'Zoom to chromosome', 'select', '11', { options: order.map(c => [c, 'Chromosome ' + c]) }); const o = out();
+    body.append(cv, sel, o); const maxLen = G.chromosomes['1']; const hit = [];
+    function drawAll() {
+      const x = GLH.prep(cv); x.font = '11px sans-serif'; x.textBaseline = 'middle'; const rowH = 17, left = 34, W = cv.width - left - 20;
+      order.forEach((c, i) => { const y = 14 + i * rowH, len = G.chromosomes[c]; x.fillStyle = '#444'; x.textAlign = 'right'; x.fillText(c, left - 6, y); x.fillStyle = c === val('b-chr') ? '#e08a00' : '#9db7e8'; x.fillRect(left, y - 5, len / maxLen * W, 10);
+        G.genes.filter(g => g.chr === c).forEach((g, k) => { const px = left + g.start / maxLen * W; x.fillStyle = '#d4493f'; x.beginPath(); x.arc(px, y, 4, 0, 7); x.fill(); x.fillStyle = '#222'; x.textAlign = 'left'; x.fillText(g.symbol, px + 6, y + (k % 2 ? 8 : -7)); }); });
+      x.fillStyle = '#444'; x.textAlign = 'left'; x.fillText('0', left, cv.height - 8); x.textAlign = 'right'; x.fillText(Math.round(maxLen / 1e6) + ' Mb', left + W, cv.height - 8);
+    }
+    function zoom() {
+      const c = val('b-chr'), len = G.chromosomes[c], gs = G.genes.filter(g => g.chr === c); drawAll(); o.replaceChildren();
+      say(o, 'Chromosome ' + c + ' is about ' + (len / 1e6).toFixed(1) + ' Mb long.');
+      if (!gs.length) return say(o, 'No bundled gene is on this chromosome. Any gene from any species can still be fetched from Ensembl in the Gene lab (online), and is saved for offline use.');
+      o.append(table(['Gene', 'Start (Mb)', 'End (Mb)', 'Length (kb)', 'Strand'], gs.map(g => [g.symbol, (g.start / 1e6).toFixed(3), (g.end / 1e6).toFixed(3), ((g.end - g.start) / 1e3).toFixed(1), g.strand > 0 ? 'forward (+)' : 'reverse (−)'])),
+        note('A gene’s protein-coding part (the CDS in the Gene lab) is only a small share of its length: most of a gene is introns, which are cut out. Positions are from ' + G.assembly + '. Credit: Ensembl.'));
+      gs.forEach(g => o.append(button('Open ' + g.symbol + ' in the Gene lab', () => { const s = $('gene'); if (s) { s.value = g.symbol; s.onchange && s.onchange(); } showTab('lab'); })));
+    }
+    $('b-chr').onchange = zoom; zoom();
+  });
+
   // ---------- Pharmacogenomics ----------
   const PGX = [
     ['CYP2C19', 'clopidogrel (blood thinner)', 'Some people make less of the active form because the enzyme works slowly, so the drug may work less well.', 'Guideline-level (CPIC/DPWG)'],

@@ -19,7 +19,7 @@ Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs t
 - [x] A6 `PRIVACY.md`: nothing leaves the device unless the user fetches data; what is sent; progress stays local
 - [x] A7 `CHANGELOG.md`
 - [x] A8 `docs/TRANSLATING.md` (how to add a language, glossary rules, native-speaker review; no invented siSwati)
-- [ ] A9 Make CI run on `build/**` pushes and on demand; check the GitHub run results on all three OS
+- [x] A9 Make CI run on `build/**` pushes and on demand; check the GitHub run results on all three OS
 
 ## B. Web app and PWA (website gets everything, works offline)
 - [x] B1 Browser shim for the Tauri commands (`api` via WASM, evidence pack via fetch, offline stubs, clear message for desktop-only features)
@@ -30,7 +30,7 @@ Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs t
 
 ## C. Science features still missing
 - [~] C1 Pedigree lab already draws family trees (labs.js); link a cross result into it still to do
-- [ ] C2 Genome browser: chromosome map with real GRCh38 lengths; genes in a region (Ensembl, cached; bundled for common regions)
+- [x] C2 Genome map lab: real GRCh38.p14 chromosome lengths and gene loci from Ensembl (bundled), zoom, link to Gene lab (live region browsing still online-only: not built)
 - [x] C3 Variant-to-Fix: "what if this letter were corrected" (protein before, mutant, corrected; ClinVar significance)
 - [x] C4 Pharmacogenomics concept cards (gene-drug pairs; concept only, no dosing)
 - [x] C5 Clinical-genetics counselling cases (fictional families; links to Cross, Pedigree, Hardy-Weinberg labs)
@@ -57,7 +57,7 @@ Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs t
 - [x] E4 Dark mode and 360 px layouts checked on every tab and lab (no horizontal overflow, axe clean)
 - [x] E5 Offline installer and USB guide (`docs/OFFLINE_INSTALL.md`), update-pack download page
 - [x] E6 Python package wrapping the CLI JSON API + notebooks + sample datasets
-- [ ] E7 Android build job in CI (Tauri mobile) [verify on GitHub Actions]
+- [~] E7 Android workflow added (manual run, experimental, unverified until run on GitHub; needs mobile Tauri setup)
 - [x] E8 Video/image export of charts (PNG)
 - [ ] E9 Learning Passport package (MoET) [owner: MoET contact; I can prepare the content bundle]
 

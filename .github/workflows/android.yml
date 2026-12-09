@@ -1,0 +1,25 @@
+name: Android (manual)
+# Experimental: builds an unsigned debug APK with Tauri mobile. Run it from the Actions tab.
+on: workflow_dispatch
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: android-actions/setup-android@v3
+      - run: sdkmanager "ndk;27.0.12077973" "platforms;android-34" "build-tools;34.0.0"
+      - uses: dtolnay/rust-toolchain@stable
+        with: { targets: "aarch64-linux-android,armv7-linux-androideabi,i686-linux-android,x86_64-linux-android" }
+      - run: cargo install tauri-cli --version "^2" --locked
+      - name: Build debug APK
+        working-directory: apps/desktop/src-tauri
+        env:
+          NDK_HOME: ${{ env.ANDROID_HOME }}/ndk/27.0.12077973
+        run: |
+          cargo tauri android init --ci
+          cargo tauri android build --debug --apk
+      - uses: actions/upload-artifact@v4
+        with: { name: genome-lab-debug-apk, path: "apps/desktop/src-tauri/gen/android/app/build/outputs/apk/**/*.apk" }
