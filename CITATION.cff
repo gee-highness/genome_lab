@@ -1,8 +1,12 @@
 cff-version: 1.2.0
 message: "If you use Genome Lab in research or teaching, please cite it."
 title: "Genome Lab"
+abstract: "An open-source, offline-first genome sandbox for learners from age 5 to lab scientists: change a letter, a gene or the environment and follow the effect from DNA to protein to cell to body to population."
 type: software
 license: Apache-2.0
+version: 0.0.1
+date-released: "2026-12-09"
 repository-code: "https://github.com/gee-highness/genome_lab"
+keywords: [genomics, education, biology, offline, open-source, evolution, genetics]
 authors:
   - name: "Genome Lab contributors"

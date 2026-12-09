@@ -12,13 +12,13 @@ Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs t
 
 ## A. Housekeeping and truth
 - [x] A1 Delete the stale root `data/offline/` duplicate (not referenced by code)
-- [ ] A2 Re-audit `docs/BUILD_STATUS.md`: some boxes were ticked in bulk; make every box match reality
-- [ ] A3 Update `README.md` (status, features, platforms, offline, evidence pack, how to run)
-- [ ] A4 Update `docs/DATA_MANIFEST.md`: ClinVar, cBioPortal, ChEMBL, ClinicalTrials.gov, PubMed references, Evidence pack, licences and fetch dates
-- [ ] A5 `CITATION.cff`: version, date, URL, keywords
-- [ ] A6 `PRIVACY.md`: nothing leaves the device unless the user fetches data; what is sent; progress stays local
-- [ ] A7 `CHANGELOG.md`
-- [ ] A8 `docs/TRANSLATING.md` (how to add a language, glossary rules, native-speaker review; no invented siSwati)
+- [x] A2 Re-audit `docs/BUILD_STATUS.md`: some boxes were ticked in bulk; make every box match reality
+- [x] A3 Update `README.md` (status, features, platforms, offline, evidence pack, how to run)
+- [x] A4 Update `docs/DATA_MANIFEST.md`: ClinVar, cBioPortal, ChEMBL, ClinicalTrials.gov, PubMed references, Evidence pack, licences and fetch dates
+- [x] A5 `CITATION.cff`: version, date, URL, keywords
+- [x] A6 `PRIVACY.md`: nothing leaves the device unless the user fetches data; what is sent; progress stays local
+- [x] A7 `CHANGELOG.md`
+- [x] A8 `docs/TRANSLATING.md` (how to add a language, glossary rules, native-speaker review; no invented siSwati)
 - [ ] A9 Make CI run on `build/**` pushes and on demand; check the GitHub run results on all three OS
 
 ## B. Web app and PWA (website gets everything, works offline)

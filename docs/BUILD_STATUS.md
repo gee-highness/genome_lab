@@ -38,13 +38,15 @@ Legend: [x] done and verified · [ ] to do · [owner] needs the owner's accounts
 - Not offline by design: new species genes (Ensembl) and ESMFold shape prediction of a changed protein, until fetched once
 
 ## Curriculum and schools (from docs/UPDATED_PLAN.md, sections 4.2 and 4.3)
-- [x] Cross lab: Punnett squares, sex inheritance, ABO codominance, sex linkage, chi-square (pedigree view still to do)
+- [x] Cross lab: Punnett squares, sex inheritance, ABO codominance, sex linkage, chi-square (pedigree view still to do, TODO C1)
 - [x] DNA builder and cell division (mitosis vs meiosis)
 - [x] Variation lab (continuous vs discontinuous)
 - [x] Population scenarios: sickle cell and malaria, MDR-TB and antibiotic courses, HIV adherence, artificial selection
 - [ ] Insulin / genetic engineering story and GMO card; lock-and-key and enzyme temperature/pH view
-- [x] Investigation planner (Paper 3/4 skills); lessons and exam-style questions per syllabus point; teacher pack
-- [x] Syllabus genes bundled: TYR, F8, OPN1LW, ABO (plus existing HBB, INS, CFTR)
+- [x] Lessons (26) and quiz questions per syllabus tag; NSC-style exam practice (11 questions); evidence references per lesson
+- [ ] Investigation planner (Paper 3/4 skills); teacher pack (TODO D5, D6, D7)
+- [ ] Syllabus genes TYR, F8, OPN1LW, ABO (not bundled; 10 genes today: HBB INS TP53 HBA1 KRAS CFTR BRCA1 MB GCG PTEN; any gene works online via Ensembl) (TODO C-list)
 - [ ] siSwati glossary and interface ([owner] native-speaker review)
 - [ ] Android build and APK; low-end mode; offline installers and USB bundle; PWA; classroom mode
-- [x] Learning Passport package ([owner] MoET contact); expanded offline snapshot
+- [ ] Learning Passport package (TODO E9) [owner] MoET contact
+- [x] Offline snapshot: 333 files, 2.6 MB (structures, cancer, drugs, ClinVar, species trees); Evidence pack 2026.12.3 (44 references, trials snapshot)

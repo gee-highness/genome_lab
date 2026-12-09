@@ -10,6 +10,16 @@ Every dataset used or planned, with version, licence and the credit to show. Upd
 | UniProt | Protein sequences used to verify every bundled CDS translates exactly; accession numbers | fetched 2026-12-04 | CC BY 4.0 | "UniProt" | same |
 | Mol* viewer (software) | 3D protein viewer | 5.13.1 | MIT | "Mol* (MIT)" | `apps/desktop/ui/vendor/molstar` |
 
+| cBioPortal (TCGA PanCancer Atlas studies) | Tumour mutation counts per position | bundled snapshot 2026-12 and live | ODbL-style open terms; see cBioPortal terms (public studies only) | "cBioPortal for Cancer Genomics" | `crates/genome-data/src/cbioportal.rs` |
+| ChEMBL | Known drugs and mechanisms per target (information only) | v34 via snapshot 2026-12 | CC BY-SA 3.0 | "ChEMBL, EMBL-EBI" | `crates/genome-data/src/chembl.rs` |
+| ClinVar (NCBI) | Clinical significance label for a variant | snapshot 2026-12 and live | Public domain (NCBI) | "ClinVar, NCBI" | `crates/genome-data/src/clinvar.rs` |
+| ClinicalTrials.gov (NIH/NLM) | Trials explorer: recruiting totals, South Africa/Eswatini counts, 12 recent studies per condition | Evidence pack 2026.12.3, fetched 2026-12 | Public domain (US government) | "ClinicalTrials.gov, U.S. National Library of Medicine" | `crates/genome-data/data/evidence/src/trials.json` |
+| PubMed (NCBI) | 44 lesson references (titles, authors, DOIs only, no abstracts) | Evidence pack 2026.12.3, fetched 2026-12 | Citation data public; each article keeps its own licence | "Based on articles retrieved from PubMed" | `crates/genome-data/data/evidence/src/refs.json` |
+| Species trees (Ensembl orthologues) | CYCS, TP53, INS, MB, HBB across species | snapshot 2026-12 | Ensembl terms | "Ensembl" | `examples/bundle.rs` |
+
+## Evidence pack
+One JSON file (`format 1`) of named sections with SHA-256 checks. The app uses an installed pack only if it is newer than the bundled one. Build: `node scripts/make_evidence_pack.mjs <version>`. Never put abstracts or full texts in it.
+
 ## Planned (not yet used)
 | Dataset | Planned use | Licence note (check before use) |
 |---|---|---|

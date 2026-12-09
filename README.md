@@ -2,11 +2,12 @@
 
 An open-source sandbox for genomes. Load real genomes, change a letter, a gene or the environment, and follow the effect from DNA to protein to cell to body to population. Built to be playable by a child and useful to a lab.
 
-**Status:** early development. No installers are released yet. Working today:
-- Rust core: one-letter edits, 11 mutation factor cards, a drift-and-selection evolution model
-- 10 bundled human genes checked against UniProt, plus any gene from any Ensembl species fetched live
-- Desktop app (Tauri): gene picker, cancer hotspot presets, factor lab, evolution chart, AlphaFold confidence and 3D viewer, predicted shape of the changed protein (ESMFold) with a shape-difference score
-- English and Spanish, command-line tool, WebAssembly build and a website with an in-browser demo
+**Status:** active development; no installers released yet (see `docs/RELEASING.md`). Working today in the desktop app:
+- 18 labs: genes and mutations, factor cards, evolution and populations, experiment designer, cross/inheritance, DNA builder, cell division, variation, species tree, cancer hotspots (cBioPortal), drugs (ChEMBL), variants (ClinVar), predicted shapes (AlphaFold, ESMFold) with a 3D viewer
+- Learn tab: 26 lessons and 78 quiz questions tagged by syllabus (Eswatini EGCSE, IGCSE, GCSE, IB, AP, NGSS, CBSE, South Africa CAPS/IEB, WAEC, A level, university), NSC-style exam practice with marking guidelines, progress export (CSV/JSON)
+- Evidence pack (44 PubMed references, ClinicalTrials.gov snapshot) and a Trials explorer in the Medicine tab; information only, never medical advice
+- **Offline first:** a bundled snapshot (333 files) and a disk cache make everything work without a network; online is for updates and extra downloads
+- English, Spanish, French and Portuguese tab labels; command-line tool and WebAssembly build
 
 ## Planned platforms
 Windows, macOS, Linux, Android, iOS and web (one shared Rust core, Tauri shell).
@@ -16,7 +17,9 @@ Windows, macOS, Linux, Android, iOS and web (one shared Rust core, Tauri shell).
 - [Cancer Lab plan](docs/CANCER_PLAN.md)
 - [Human build plan](docs/HUMAN_PLAN.md)
 - [Original idea](docs/VISION.md)
-- [Data manifest](docs/DATA_MANIFEST.md) and [accessibility audit](docs/ACCESSIBILITY.md)
+- [Data manifest](docs/DATA_MANIFEST.md), [accessibility audit](docs/ACCESSIBILITY.md), [privacy](PRIVACY.md), [changelog](CHANGELOG.md), [translating](docs/TRANSLATING.md)
+- [TODO.md](TODO.md): the master list of what is done and what is left
+- [South Africa plan](docs/SOUTH_AFRICA_PLAN.md), [science tools plan](docs/SCIENCE_TOOLS_PLAN.md)
 - Website: [`site/`](site/index.html), with an in-browser demo (WebAssembly) built by the Pages workflow
 
 ## Contributing
