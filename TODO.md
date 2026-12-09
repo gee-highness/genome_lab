@@ -40,13 +40,13 @@ Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs t
 
 ## D. Learning layer
 - [ ] D1 Gr 10 to 11 and primary/senior-phase content once CAPS documents are provided [blocked: needs official CAPS PDFs]
-- [ ] D2 Lesson references for the 5 newest lessons (kids, sexual reproduction, cells, first-year genetics, trials)
-- [ ] D3 Exam practice: timed mode and "build a paper" (random questions up to N marks)
-- [ ] D4 More NSC-style questions (target 25 questions): ecology-free scope, genetics/evolution heavy
+- [~] D2 Lesson references for the 5 newest lessons: PubMed keyword searches returned off-topic hits (textbook topics); needs hand-picked PMIDs, not guessed
+- [x] D3 Exam practice: timed mode and "build a paper" (random questions up to N marks)
+- [~] D4 More NSC-style questions: 17 of 25 written (123 marks)
 - [ ] D5 Investigation planner (Paper 3/4 and SBA skills): hypothesis, variables, table, graph, conclusion; saved locally
-- [ ] D6 Teacher tools: assignments by file (lesson set + due date), merge student result files into one gradebook CSV
-- [ ] D7 Printable worksheets and teacher guides (HTML to PDF) per lesson
-- [ ] D8 SCORM 1.2 package builder and xAPI statements for results (LMS import)
+- [x] D6 Teacher tools: assignments by file (lesson set + due date), merge student result files into one gradebook CSV
+- [x] D7 Printable worksheets and teacher guides (HTML to PDF) per lesson
+- [~] D8 xAPI statements done; SCORM 1.2 package builder still to do
 - [ ] D9 Translations: Learn and Labs strings in es/fr/pt; Afrikaans/isiZulu/isiXhosa/Sesotho/Setswana as community and native-speaker work [owner]
 - [ ] D10 siSwati glossary template and interface [owner: native-speaker review]
 

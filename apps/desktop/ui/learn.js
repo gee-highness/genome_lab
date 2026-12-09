@@ -14,6 +14,7 @@
     box.append(h('button', { text: '← All lessons', onclick: back }), h('h3', { text: l.title }), h('p', { class: 'hint', text: 'About ' + l.min + ' minutes. Syllabus links: ' + Object.entries(l.tags).map(([k, v]) => k + ' ' + v).join('; ') + ' (topic level; check your own syllabus).' }));
     const ol = h('ol'); for (const s of l.steps) ol.append(h('li', { text: s })); box.append(ol);
     box.append(h('button', { class: 'primary', text: 'Try it in the lab', onclick: () => { if (l.lab === 'gene') showTab('lab'); else if (l.lab === 'inherit') showTab('inherit'); else if (l.lab === 'med') showTab('med'); else openLab(l.lab); } }));
+    box.append(h('button', { text: 'Print worksheet', onclick: () => GL_TEACH.print(l, false) }), ' ', h('button', { text: 'Print teacher guide', onclick: () => GL_TEACH.print(l, true) }));
     const ev = h('div', { class: 'card' }); box.append(ev);
     window.__TAURI__.core.invoke('evidence_section', { name: 'refs' }).then(txt => {
       const d = JSON.parse(txt || '{}'), ids = (d.lessons || {})[l.id] || [], byId = Object.fromEntries((d.refs || []).map(r => [r.pmid, r]));
@@ -71,6 +72,25 @@
     box.append(tick); tick.textContent = 'Marks so far: 0 of ' + total;
   }
 
+  // ---------- Build a timed paper (about one minute per mark, as in the NSC) ----------
+  function paperView(box, qs, back) {
+    const total = qs.reduce((a, q) => a + q.parts.reduce((b, x) => b + x.m, 0), 0); let left = total * 60;
+    const clock = h('p', { role: 'timer', 'aria-live': 'off', class: 'hint' });
+    const fmt = n => Math.floor(n / 60) + ':' + String(n % 60).padStart(2, '0');
+    const tick = setInterval(() => { if (!document.body.contains(clock)) return clearInterval(tick); left = Math.max(0, left - 1); clock.textContent = left ? 'Time left: ' + fmt(left) : 'Time is up. Finish the question you are on, then compare with the guidelines.'; }, 1000);
+    box.replaceChildren(h('button', { text: '← Stop and go back', onclick: () => { clearInterval(tick); back(); } }), h('h3', { text: 'Your paper: ' + qs.length + ' questions, ' + total + ' marks' }), clock);
+    clock.textContent = 'Time left: ' + fmt(left);
+    qs.forEach(q => { const sub = h('div', { class: 'card' }); box.append(sub); examView(sub, q, () => {}); sub.firstChild.remove(); });
+  }
+  function paperCard(box, back) {
+    const n = h('input', { type: 'number', min: 5, max: 150, value: 30, 'aria-label': 'Marks for the paper' });
+    return h('div', { class: 'card' }, h('b', { text: 'Build a timed paper' }), h('br'), h('label', {}, 'Marks: ', n), ' ', h('button', { text: 'Start', onclick: () => {
+      const want = Math.max(5, +n.value || 30), pool = (window.GL_NSC || []).slice().sort(() => Math.random() - 0.5), pick = []; let sum = 0;
+      for (const q of pool) { const m = q.parts.reduce((a, x) => a + x.m, 0); if (sum + m <= want) { pick.push(q); sum += m; } }
+      if (!pick.length) return; paperView(box, pick, back);
+    } }), h('p', { class: 'hint', text: 'Random questions up to that many marks. About one minute per mark, like the real paper.' }));
+  }
+
   function summary(box) {
     const p = load(), rows = window.GL_LESSONS.filter(l => p[l.id]).concat((window.GL_NSC || []).filter(q => p['nsc:' + q.id]).map(q => ({ id: 'nsc:' + q.id, title: 'Exam practice: ' + q.title })));
     box.replaceChildren(h('h3', { text: 'My progress' }));
@@ -88,7 +108,7 @@
     const sel = h('select', { id: 'learn-syl', 'aria-label': 'Syllabus' }); for (const [v, t] of SYL) sel.append(new Option(t, v));
     try { sel.value = localStorage.getItem('gl-syl') || ''; } catch (e) { }
     const list = h('div'), exam = h('div'), prog = h('div');
-    const examList = () => { const p = load(); exam.replaceChildren(h('h3', { text: 'Exam practice (NSC style, Grade 12 Life Sciences)' }), h('p', { class: 'hint', text: 'Questions with marks and a marking guideline, written fresh for Genome Lab (not past papers). Answer, then compare with the guideline and tick the points you earned.' })); for (const q of window.GL_NSC || []) { const m = q.parts.reduce((a, x) => a + x.m, 0); exam.append(h('div', { class: 'card' }, h('b', { text: q.title }), ' ', h('span', { class: 'hint', text: q.topic + ' \u00b7 ' + m + ' marks' + (p['nsc:' + q.id] ? ' \u00b7 last ' + p['nsc:' + q.id].right + '/' + p['nsc:' + q.id].of : '') }), h('br'), h('button', { text: 'Practise', onclick: () => { list.hidden = true; prog.hidden = true; const box = h('div'); exam.replaceChildren(box); examView(box, q, () => { list.hidden = false; prog.hidden = false; home(); }); } }))); } };
+    const examList = () => { const p = load(); exam.replaceChildren(h('h3', { text: 'Exam practice (NSC style, Grade 12 Life Sciences)' }), h('p', { class: 'hint', text: 'Questions with marks and a marking guideline, written fresh for Genome Lab (not past papers). Answer, then compare with the guideline and tick the points you earned.' })); exam.append(paperCard(exam, examList)); for (const q of window.GL_NSC || []) { const m = q.parts.reduce((a, x) => a + x.m, 0); exam.append(h('div', { class: 'card' }, h('b', { text: q.title }), ' ', h('span', { class: 'hint', text: q.topic + ' \u00b7 ' + m + ' marks' + (p['nsc:' + q.id] ? ' \u00b7 last ' + p['nsc:' + q.id].right + '/' + p['nsc:' + q.id].of : '') }), h('br'), h('button', { text: 'Practise', onclick: () => { list.hidden = true; prog.hidden = true; const box = h('div'); exam.replaceChildren(box); examView(box, q, () => { list.hidden = false; prog.hidden = false; home(); }); } }))); } };
     const home = () => {
       const p = load(); list.replaceChildren(); try { localStorage.setItem('gl-syl', sel.value); } catch (e) { }
       const ls = window.GL_LESSONS.filter(l => !sel.value || tagOf(l));

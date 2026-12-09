@@ -64,6 +64,35 @@
       TERM('Is tongue rolling an example of continuous or discontinuous variation?', 'Discontinuous'),
       W('Give a reason for your answer.', ['There are two clear classes (can or cannot roll); no intermediate values'], 1),
       W('Suggest ONE way to make the results more reliable.', ['Test a larger sample (more learners)', 'Repeat the test with other classes / test each learner twice (accept)'], 1)] },
+    { id: 'n-gen5', topic: 'Genetics and inheritance', title: 'Two carriers (cystic fibrosis)', intro: 'Cystic fibrosis is caused by a recessive allele (c). A healthy couple are both carriers (Cc).', parts: [
+      W('Write down the genotypes of the gametes each parent can make.', ['C', 'c'], 2),
+      W('Use a Punnett square to find the probability that their child has cystic fibrosis.', ['Offspring genotypes CC, Cc, Cc, cc shown correctly', 'cc = 1 in 4 (25%)'], 2),
+      W('Give the phenotype ratio of healthy children to children with cystic fibrosis.', ['3 : 1'], 1),
+      MC('A healthy child of these parents is a carrier with probability:', ['1/4', '1/2', '2/3', '3/4'], 2, 'Of the healthy outcomes (CC, Cc, Cc), two of three are carriers.')] },
+    { id: 'n-mei2', topic: 'Meiosis', title: 'Mitosis and meiosis compared', intro: 'A human body cell has 46 chromosomes.', parts: [
+      TERM('How many chromosomes does a human sperm cell have?', '23'),
+      W('Give TWO differences between mitosis and meiosis.', ['Mitosis gives 2 cells, meiosis gives 4', 'Mitosis daughter cells are genetically identical, meiosis daughter cells are genetically different', 'Mitosis keeps the chromosome number (diploid), meiosis halves it (haploid)', 'Meiosis has crossing over, mitosis does not'], 2),
+      W('Explain how meiosis leads to genetic variation.', ['Crossing over exchanges genes between homologous chromosomes', 'Random arrangement (independent assortment) of homologous pairs at the equator', 'Random fertilisation combines different gametes'], 3),
+      MC('Crossing over takes place during:', ['prophase I', 'metaphase II', 'anaphase II', 'telophase II'], 0, 'Homologous chromosomes pair up and exchange parts in prophase I.')] },
+    { id: 'n-gen6', topic: 'Genetics and inheritance', title: 'Sickle cell mutation', intro: 'In sickle cell disease, one DNA base in the gene for haemoglobin is replaced by a different base. This changes one amino acid in the protein.', parts: [
+      TERM('Name the type of gene mutation in which one base is replaced by another.', 'Substitution (point mutation)'),
+      W('Explain how a change of one base can change the protein.', ['The base change alters the mRNA codon', 'A different amino acid is coded for, so the shape of the protein changes'], 2),
+      W('People with one sickle allele (HbA HbS) survive malaria better than people with two normal alleles. Explain why the sickle allele stays common in malaria regions.', ['Heterozygous people have an advantage in malaria areas', 'They survive and reproduce more and pass on the allele', 'Natural selection keeps the allele in the population'], 3),
+      MC('A person with genotype HbA HbS is called:', ['homozygous dominant', 'homozygous recessive', 'heterozygous', 'haploid'], 2, 'The two alleles are different.')] },
+    { id: 'n-evo3', topic: 'Evolution', title: 'Human origins: the evidence', intro: 'Fossils of early humans have mostly been found in Africa. DNA studies compare people living today.', parts: [
+      W('Name TWO kinds of evidence that scientists use to study human evolution.', ['Fossils', 'DNA comparison (genetic evidence)', 'Cultural evidence such as tools', 'Comparative anatomy'], 2),
+      W('Mitochondrial DNA is passed on only from mothers. Give ONE reason why this makes it useful for tracing ancestry.', ['It is not mixed by meiosis and fertilisation, so it changes only by mutation', 'Differences can be counted to show how closely related people are'], 1),
+      W('Explain why fossil evidence is incomplete.', ['Few organisms become fossils', 'Fossils may be destroyed or not yet found'], 2),
+      MC('Which feature is evidence of walking upright (bipedalism)?', ['Long arms', 'Foramen magnum under the skull', 'Large canine teeth', 'Narrow chest'], 1, 'The spinal cord enters the skull from below when the head is balanced on an upright spine.')] },
+    { id: 'n-dna4', topic: 'DNA: the code of life', title: 'Making human insulin in bacteria', intro: 'Bacteria can be given the human gene for insulin so that they make the hormone for people with diabetes.', parts: [
+      TERM('Name the type of enzyme that cuts DNA at a specific base sequence.', 'Restriction enzyme (endonuclease)'),
+      TERM('Name the enzyme that joins the human gene into the plasmid.', 'Ligase'),
+      W('Give TWO reasons bacteria are used to make insulin.', ['They reproduce quickly', 'Large amounts can be made cheaply', 'They can be grown in fermenters', 'They can be given the human gene (the code is universal)'], 2),
+      W('Give ONE concern some people have about genetically modified organisms.', ['Possible effects on other species or the environment', 'Safety for health is questioned', 'Ethical or cost concerns'], 1)] },
+    { id: 'n-mei3', topic: 'Meiosis', title: 'Down syndrome karyotype', intro: 'A karyotype of a baby shows three copies of chromosome 21 (47 chromosomes in total).', parts: [
+      TERM('Name the abnormal division in meiosis that causes extra or missing chromosomes.', 'Non-disjunction'),
+      W('Explain how non-disjunction can lead to a baby with Down syndrome.', ['Chromosome 21 pair fails to separate during meiosis', 'The gamete has 24 chromosomes (two of chromosome 21)', 'After fertilisation by a normal gamete the zygote has three copies of chromosome 21'], 3),
+      MC('The chance of non-disjunction increases with:', ['the mother’s age', 'the baby’s sex', 'the father’s height', 'the number of siblings'], 0, 'Older mothers have a higher chance of babies with trisomy 21.')] },
   ];
   // number the parts
   for (const q of window.GL_NSC) q.parts.forEach((p, i) => { p.n = (window.GL_NSC.indexOf(q) + 1) + '.' + (i + 1); p.m = p.m || 1; });

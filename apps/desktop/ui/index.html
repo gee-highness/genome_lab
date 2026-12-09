@@ -23,6 +23,7 @@ small{color:GrayText}
 .p-vh{background:#0053d6}.p-c{background:repeating-linear-gradient(45deg,#65cbf3 0 5px,#000 5px 6px)}.p-l{background:radial-gradient(#000 1px,#ffdb13 1.5px) 0 0/5px 5px}.p-vl{background:repeating-linear-gradient(45deg,#ff7d45 0 4px,#000 4px 5px),repeating-linear-gradient(-45deg,transparent 0 4px,#000 4px 5px)}
 .vh{position:absolute;left:-9999px}
 [hidden]{display:none!important}
+#print-area{display:none}@media print{body>*:not(#print-area){display:none!important}#print-area{display:block;color:#000;background:#fff;font:12pt serif}}
 #tabs{display:flex;flex-wrap:wrap;gap:4px;margin:12px 0;border-bottom:2px solid var(--line)}
 #tabs button{background:transparent;color:CanvasText;border:1px solid transparent;border-bottom:none;border-radius:8px 8px 0 0}
 #tabs button[aria-selected=true]{background:var(--accent);color:#fff}
@@ -229,6 +230,7 @@ table.t{border-collapse:collapse;margin:6px 0;font-size:.95rem}table.t td,table.
 <script src="lessons-data.js"></script>
 <script src="nsc-bank.js"></script>
 <script src="learn.js"></script>
+<script src="teacher.js"></script>
 <script src="trials.js"></script>
 <script src="inherit.js"></script>
 <script src="extra.js"></script>
@@ -377,7 +379,7 @@ async function init() {
   setupExtra();
   if (window.setupInherit) setupInherit();
   if (window.setupLabs) setupLabs();
-  if (window.setupLearn) setupLearn();
+  if (window.setupLearn) setupLearn(); if (window.setupTeacher) setupTeacher();
   if (window.setupTrials) setupTrials();
   $('go').onclick = mutate; $('runf').onclick = runFactor;
   $('evo-run').onclick = () => evolve(0); $('evo-many').onclick = () => evolve(200);
