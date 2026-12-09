@@ -22,11 +22,11 @@ Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs t
 - [ ] A9 Make CI run on `build/**` pushes and on demand; check the GitHub run results on all three OS
 
 ## B. Web app and PWA (website gets everything, works offline)
-- [ ] B1 Browser shim for the Tauri commands (`api` via WASM, evidence pack via fetch, offline stubs, clear message for desktop-only features)
-- [ ] B2 Build the full UI into `site/app/` (Learn, Labs, Cross, Trials, Exam practice, Evolution)
-- [ ] B3 Web manifest + service worker precache (installable, works with no network)
-- [ ] B4 Pages workflow builds WASM + app and runs a smoke test
-- [ ] B5 Website home page updated (features, screenshots, download, offline note)
+- [x] B1 Browser shim for the Tauri commands (`api` via WASM, evidence pack via fetch, offline stubs, clear message for desktop-only features)
+- [x] B2 Build the full UI into `site/app/` (Learn, Labs, Cross, Trials, Exam practice, Evolution)
+- [x] B3 Web manifest + service worker precache (installable, works with no network)
+- [x] B4 Pages workflow builds WASM + app and runs a smoke test
+- [x] B5 Website home page updated (features, screenshots, download, offline note)
 
 ## C. Science features still missing
 - [ ] C1 Pedigree view in the Cross lab (draw the family tree from a cross)

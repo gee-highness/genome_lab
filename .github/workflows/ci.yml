@@ -40,3 +40,14 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: node --experimental-vm-modules scripts/check_js.mjs
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with: { targets: wasm32-unknown-unknown }
+      - run: ./scripts/build_web.sh
+      - name: web app smoke check
+        run: |
+          for f in index.html sw.js manifest.webmanifest genome.wasm genes.json evidence-pack.json web-shim.js; do test -s site/app/$f || { echo "missing $f"; exit 1; }; done
+          grep -q 'serviceWorker' site/app/index.html && grep -q 'web-shim.js' site/app/index.html

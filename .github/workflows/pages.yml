@@ -2,7 +2,7 @@ name: Website
 on:
   push:
     branches: [main]
-    paths: ["site/**", "crates/**", ".github/workflows/pages.yml"]
+    paths: ["site/**", "crates/**", "apps/desktop/ui/**", "scripts/build_web.sh", ".github/workflows/pages.yml"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -18,8 +18,7 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
         with: { targets: wasm32-unknown-unknown }
       - run: |
-          cargo build -p genome-wasm --target wasm32-unknown-unknown --release
-          cp target/wasm32-unknown-unknown/release/genome_wasm.wasm site/genome.wasm
+          ./scripts/build_web.sh
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: { path: site }

@@ -4,3 +4,4 @@ dist/
 .DS_Store
 apps/desktop/src-tauri/gen/
 genome.wasm
+site/app/
