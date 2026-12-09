@@ -74,3 +74,4 @@ Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs t
 - [owner] siSwati and other language reviewers; South African teacher/subject adviser review
 - [owner] MoET contact and pilot schools; Zenodo DOI account
 - [owner] Official CAPS documents (Gr 4 to 12) to unblock D1
+- [x] Z-extra: 13 bundled genes (TYR, F8, OPN1LW added; ABO rejected by the UniProt check), snapshot rebuilt, all tests pass

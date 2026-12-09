@@ -6,7 +6,7 @@ Every dataset used or planned, with version, licence and the credit to show. Upd
 | Dataset | What we use it for | Version / date | Licence | Credit text | Where |
 |---|---|---|---|---|---|
 | AlphaFold Protein Structure Database (EMBL-EBI and Google DeepMind) | Predicted 3D structures and per-residue confidence (pLDDT), fetched live | model v6 (HBB entry, checked 2026-12-04) | CC BY 4.0 | "AlphaFold Protein Structure Database (EMBL-EBI and Google DeepMind), CC BY 4.0" | `crates/genome-data/src/alphafold.rs` |
-| Ensembl REST (GRCh38) | Coding sequences (CDS) of canonical transcripts for the bundled genes (HBB, INS, TP53, HBA1, KRAS, CFTR, BRCA1, MB, GCG, PTEN) | fetched 2026-12-04, see `genes.json` `fetched` | Ensembl data is freely available; see https://www.ensembl.org/info/about/legal/ | "Ensembl (GRCh38)" | `crates/genome-data/data/genes.json`, `scripts/fetch_genes.py` |
+| Ensembl REST (GRCh38) | Coding sequences (CDS) of canonical transcripts for the bundled genes (HBB, INS, TP53, HBA1, KRAS, CFTR, BRCA1, MB, GCG, PTEN, TYR, F8, OPN1LW) | fetched 2026-12-04, see `genes.json` `fetched` | Ensembl data is freely available; see https://www.ensembl.org/info/about/legal/ | "Ensembl (GRCh38)" | `crates/genome-data/data/genes.json`, `scripts/fetch_genes.py` |
 | UniProt | Protein sequences used to verify every bundled CDS translates exactly; accession numbers | fetched 2026-12-04 | CC BY 4.0 | "UniProt" | same |
 | Mol* viewer (software) | 3D protein viewer | 5.13.1 | MIT | "Mol* (MIT)" | `apps/desktop/ui/vendor/molstar` |
 
@@ -15,7 +15,7 @@ Every dataset used or planned, with version, licence and the credit to show. Upd
 | ClinVar (NCBI) | Clinical significance label for a variant | snapshot 2026-12 and live | Public domain (NCBI) | "ClinVar, NCBI" | `crates/genome-data/src/clinvar.rs` |
 | ClinicalTrials.gov (NIH/NLM) | Trials explorer: recruiting totals, South Africa/Eswatini counts, 12 recent studies per condition | Evidence pack 2026.12.3, fetched 2026-12 | Public domain (US government) | "ClinicalTrials.gov, U.S. National Library of Medicine" | `crates/genome-data/data/evidence/src/trials.json` |
 | PubMed (NCBI) | 44 lesson references (titles, authors, DOIs only, no abstracts) | Evidence pack 2026.12.3, fetched 2026-12 | Citation data public; each article keeps its own licence | "Based on articles retrieved from PubMed" | `crates/genome-data/data/evidence/src/refs.json` |
-| Ensembl REST (GRCh38.p14) loci | Chromosome lengths and the 10 bundled genes' positions for the Genome map lab | fetched 2026-12-09 (`scripts/fetch_loci.py`) | Ensembl terms | "Ensembl" | `apps/desktop/ui/loci.js` |
+| Ensembl REST (GRCh38.p14) loci | Chromosome lengths and the 13 bundled genes' positions for the Genome map lab | fetched 2026-12-09 (`scripts/fetch_loci.py`) | Ensembl terms | "Ensembl" | `apps/desktop/ui/loci.js` |
 | Species trees (Ensembl orthologues) | CYCS, TP53, INS, MB, HBB across species | snapshot 2026-12 | Ensembl terms | "Ensembl" | `examples/bundle.rs` |
 
 ## Evidence pack

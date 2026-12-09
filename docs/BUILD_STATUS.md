@@ -33,7 +33,7 @@ Legend: [x] done and verified · [ ] to do · [owner] needs the owner's accounts
 ## Offline (done on build/full)
 - [x] Disk cache for every online source; stale-cache fallback when the network fails
 - [x] Offline mode switch (desktop Data tab); clear message when something was never saved
-- [x] Bundled snapshot (1.1 MB gz): AlphaFold structures for 10 genes, 32 cancer studies x TP53/KRAS/PTEN/BRCA1, ChEMBL and ClinVar lookups (regenerate: `cargo run -p genome-data --example bundle --release`)
+- [x] Bundled snapshot (1.7 MB gz): AlphaFold structures for 10 genes, 32 cancer studies x TP53/KRAS/PTEN/BRCA1, ChEMBL and ClinVar lookups (regenerate: `cargo run -p genome-data --example bundle --release`)
 - [x] Test: all bundled genes load structures, cancer and drug data with the network off
 - Not offline by design: new species genes (Ensembl) and ESMFold shape prediction of a changed protein, until fetched once
 
@@ -45,7 +45,7 @@ Legend: [x] done and verified · [ ] to do · [owner] needs the owner's accounts
 - [x] Insulin / genetic engineering story and GMO card; lock-and-key and enzyme temperature/pH view
 - [x] Lessons (26) and quiz questions per syllabus tag; NSC-style exam practice (11 questions); evidence references per lesson
 - [x] Investigation planner lab; teacher tools, printable worksheets and guides (D5, D6, D7)
-- [ ] Syllabus genes TYR, F8, OPN1LW, ABO (not bundled; 10 genes today: HBB INS TP53 HBA1 KRAS CFTR BRCA1 MB GCG PTEN; any gene works online via Ensembl) (TODO C-list)
+- [x] Syllabus genes TYR, F8, OPN1LW bundled and UniProt-checked (ABO dropped: Ensembl canonical CDS does not match UniProt P16442; any gene still works online); snapshot regenerated (13 genes)
 - [ ] siSwati glossary and interface ([owner] native-speaker review)
 - [x] Low-end, classroom and kiosk modes; PWA; offline install guide. [ ] Android APK (workflow unverified); signed installers [owner]
 - [ ] Learning Passport package (TODO E9) [owner] MoET contact
