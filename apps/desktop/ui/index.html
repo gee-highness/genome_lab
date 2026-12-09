@@ -5,7 +5,7 @@
 <script src="vendor/molstar/molstar.js"></script>
 <style>
 :root{color-scheme:light dark;font:16px/1.55 system-ui,sans-serif;--line:#8886;--accent:#1f6fdb}
-body{max-width:780px;margin:0 auto;padding:16px 16px 48px}
+body{background:Canvas;color:CanvasText;max-width:780px;margin:0 auto;padding:16px 16px 48px}
 h1{margin:.2em 0}h2{margin:1.4em 0 .4em;font-size:1.2rem}
 label{display:inline-block;margin:6px 12px 6px 0}
 input,select,button{font:inherit;padding:8px 10px;min-height:40px;border:1px solid var(--line);border-radius:6px;background:Canvas;color:CanvasText}
@@ -14,7 +14,7 @@ button{cursor:pointer;background:var(--accent);color:#fff;border-color:var(--acc
 #cds{width:100%}
 .row{display:flex;flex-wrap:wrap;align-items:end;gap:4px 8px}
 .out div{margin:2px 0}.mono{font-family:ui-monospace,Menlo,monospace;word-break:break-all}
-small{color:GrayText}
+small{color:color-mix(in srgb,CanvasText 70%,Canvas)}
 #strip{width:100%;max-width:600px;display:block}
 #viewer{position:relative;width:100%;height:340px;margin:8px 0;border:1px solid #888}
 .legend{display:flex;flex-wrap:wrap;gap:4px 16px;margin:4px 0;font-size:.9rem}
@@ -31,14 +31,14 @@ small{color:GrayText}
 body.m-discover .explore-up,body.m-discover .lab-only,body.m-explore .lab-only{display:none!important}
 body.m-discover{font-size:20px}body.m-discover button{min-height:52px;font-size:1.1rem}
 canvas{max-width:100%;height:auto}
-table.punnett td,table.punnett th{min-width:90px;text-align:center;padding:8px}table.punnett th{background:var(--soft,#eef3fb)}table.punnett td small{display:block;color:#555}
+table.punnett td,table.punnett th{min-width:90px;text-align:center;padding:8px}table.punnett th{background:var(--soft,#eef3fb);color:#111}table.punnett td small{display:block;color:#555}
 #lab-body .row{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end}#lab-body canvas{max-width:100%;height:auto}.labsec{border-top:1px solid var(--line);margin-top:18px;padding-top:6px}
 .strand{display:flex;gap:2px;margin:6px 0;flex-wrap:wrap}.base{display:inline-block;width:1.6em;text-align:center;border:1px solid #999;border-radius:3px;padding:2px 0;font-family:ui-monospace,monospace}.base.ok{background:#d6efd8;border-color:#1a9850}.base.bad{background:#f8d7d4;border-color:#d4493f}
 .bA{background:#fde7c7}.bT{background:#d9e8ff}.bC{background:#e9ddf7}.bG{background:#d5efe8}
 .dnamol{display:inline-flex;flex-direction:column;gap:2px;margin:3px;width:46px}.dnamol i{display:block;height:7px;border-radius:3px}.dnamol .old{background:#0b2a6b}.dnamol .new{background:#9db7e8;border:1px solid #0b2a6b}
-.tube{position:relative;height:110px;width:260px;border:2px solid #666;border-radius:0 0 30px 30px;background:#f6f8fb;margin:6px 0}.tube .band{position:absolute;left:6px;right:6px;background:#0b2a6b;border-radius:3px}.tube .band span{position:absolute;left:105%;white-space:nowrap;font-size:12px;color:#222;top:-2px}
+.tube{position:relative;height:110px;width:260px;border:2px solid #666;border-radius:0 0 30px 30px;background:#f6f8fb;margin:6px 0}.tube .band{position:absolute;left:6px;right:6px;background:#0b2a6b;border-radius:3px}.tube .band span{position:absolute;left:105%;white-space:nowrap;font-size:12px;color:CanvasText;top:-2px}
 .timeline .tl{display:flex;gap:12px;padding:6px 0;border-bottom:1px solid var(--line)}.timeline .tl>b{min-width:160px}
-.align{overflow-x:auto;background:#f6f8fb;padding:8px;border-radius:6px}.err{color:#a11}
+.align{overflow-x:auto;color:#111;background:#f6f8fb;padding:8px;border-radius:6px}.err{color:#a11}
 table.t{border-collapse:collapse;margin:6px 0;font-size:.95rem}table.t td,table.t th{border:1px solid var(--line);padding:3px 8px;text-align:left}
 </style>
 <main>
@@ -86,7 +86,7 @@ table.t{border-collapse:collapse;margin:6px 0;font-size:.95rem}table.t td,table.
 <label><span id="l-acc"></span> <input id="acc" size="10" value="P68871"></label>
 <canvas id="strip" width="600" height="60" role="img"></canvas>
 <div class="legend" id="legend"></div>
-<div id="viewer" role="region"></div>
+<div id="viewer" tabindex="0" role="region"></div>
 <p><button id="foldbtn"></button> <small id="foldnote"></small></p>
 <div id="fold-out" class="out" aria-live="polite"></div>
 <p id="sinfo" aria-live="polite"></p>
@@ -156,7 +156,7 @@ table.t{border-collapse:collapse;margin:6px 0;font-size:.95rem}table.t td,table.
 </div>
 <p id="i-note"></p>
 <div id="i-grid" aria-live="polite"></div>
-<canvas id="i-chart" width="700" height="230" role="img"></canvas>
+<canvas id="i-chart" width="700" height="230" role="img" aria-label="Expected and counted children for each phenotype (run a cross to draw it)"></canvas>
 <div id="i-out" class="out" aria-live="polite"></div>
 </section>
 <section id="pane-learn" role="tabpanel" data-pane="learn" hidden>
@@ -231,6 +231,7 @@ table.t{border-collapse:collapse;margin:6px 0;font-size:.95rem}table.t td,table.
 <script src="nsc-bank.js"></script>
 <script src="learn.js"></script>
 <script src="teacher.js"></script>
+<script src="display.js"></script>
 <script src="trials.js"></script>
 <script src="inherit.js"></script>
 <script src="extra.js"></script>
@@ -379,7 +380,7 @@ async function init() {
   setupExtra();
   if (window.setupInherit) setupInherit();
   if (window.setupLabs) setupLabs();
-  if (window.setupLearn) setupLearn(); if (window.setupTeacher) setupTeacher();
+  if (window.setupLearn) setupLearn(); if (window.setupTeacher) setupTeacher(); if (window.setupDisplay) setupDisplay();
   if (window.setupTrials) setupTrials();
   $('go').onclick = mutate; $('runf').onclick = runFactor;
   $('evo-run').onclick = () => evolve(0); $('evo-many').onclick = () => evolve(200);
@@ -459,6 +460,7 @@ function getViewer() {
   return viewerPromise;
 }
 async function show3d(s, residue) {
+  if (window.GL_LOW) throw 'the 3D view is off in low-end mode (see the confidence strip and the text above)';
   window.lastPdb = s.pdb;
   const v = await getViewer();
   await v.plugin.clear();

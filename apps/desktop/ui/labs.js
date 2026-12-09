@@ -101,8 +101,8 @@
       h('div', { class: 'row' }, field('p-pre', 'Example family', 'select', 'recessive', { options: Object.entries(PEDS).map(([k, v]) => [k, v.name]) }), field('p-q', 'How common the changed allele is in the population', 'number', 0.01, { min: 0.0001, max: 0.5, step: 0.001 }), button('Load example', () => load(val('p-pre'))), button('Add person', () => addRow(['', 'M', 0])), button('Analyse', analyse)));
     const rows = h('table', { class: 't' }); const cv = canvas('p-chart', 700, 260, 'Family tree drawing'); const o = out(); body.append(rows, cv, o);
     function addRow(p) {
-      const r = rows.insertRow(); const sx = h('select', {}, new Option('Male', 'M'), new Option('Female', 'F')); sx.value = p[1];
-      const ck = h('input', { type: 'checkbox' }); ck.checked = !!p[2];
+      const r = rows.insertRow(); const sx = h('select', { 'aria-label': 'Sex of ' + p[0] }, new Option('Male', 'M'), new Option('Female', 'F')); sx.value = p[1];
+      const ck = h('input', { type: 'checkbox', 'aria-label': 'Affected: ' + p[0] }); ck.checked = !!p[2];
       r.append(h('td', {}, h('input', { value: p[0], size: 6, 'aria-label': 'id' })), h('td', {}, sx), h('td', {}, ck, ' affected'), h('td', {}, h('input', { value: p[3] || '', size: 6, 'aria-label': 'father id' })), h('td', {}, h('input', { value: p[4] || '', size: 6, 'aria-label': 'mother id' })), h('td', {}, button('×', () => r.remove())));
     }
     function load(k) { rows.replaceChildren(h('tr', {}, ...['Id', 'Sex', 'Status', 'Father id', 'Mother id', ''].map(t => h('th', { text: t })))); PEDS[k].people.forEach(addRow); setv('p-q', PEDS[k].q); analyse(); }

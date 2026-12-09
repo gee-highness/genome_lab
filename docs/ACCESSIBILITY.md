@@ -20,3 +20,6 @@ Target: WCAG 2.2 AA. This is a first self-audit by the author. It has not been c
 
 ## How to help
 Test with a screen reader and a keyboard only, then open an issue with the platform, steps and what you heard or could not reach.
+
+## Automated check (2026-12-09)
+`scripts/axe_check.cjs` runs axe-core (WCAG 2.0/2.1 A and AA rules) on all 8 tabs and all 22 labs of the web build, in light and dark colour schemes. Result after fixes: **0 violations** (fixed: grey small text contrast, unlabelled pedigree inputs, chart without a text alternative, dark-mode text on light chart backgrounds). Automated tools find only part of the problems: keyboard use, screen-reader reading order and the 3D viewer still need manual testing with real assistive technology (NVDA, VoiceOver, TalkBack). Display modes added: Classroom (large text, high contrast), Low-end (no 3D, no animation), Kiosk.

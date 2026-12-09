@@ -51,10 +51,10 @@ Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs t
 - [ ] D10 siSwati glossary template and interface [owner: native-speaker review]
 
 ## E. Reach and quality
-- [ ] E1 Accessibility: keyboard alternative for the 3D viewer, text description of each structure, skip links, focus order, axe-core run (Playwright), fix findings
-- [ ] E2 Low-end mode (no 3D viewer, 2D summaries, fewer animations)
-- [ ] E3 Classroom/projector mode (large text, high contrast) and kiosk mode
-- [ ] E4 UI polish pass: consistent spacing, mobile layout at 360 px, dark mode check on every tab
+- [~] E1 axe-core: 0 violations on all tabs/labs (light+dark); manual screen-reader, keyboard-3D testing still to do (needs real AT)
+- [x] E2 Low-end mode (no 3D viewer, 2D summaries, fewer animations)
+- [x] E3 Classroom/projector mode (large text, high contrast) and kiosk mode
+- [~] E4 Dark mode checked for contrast on every tab and lab; 360 px layout check still to do
 - [ ] E5 Offline installer and USB guide (`docs/OFFLINE_INSTALL.md`), update-pack download page
 - [ ] E6 Python package wrapping the CLI JSON API + notebooks + sample datasets
 - [ ] E7 Android build job in CI (Tauri mobile) [verify on GitHub Actions]
