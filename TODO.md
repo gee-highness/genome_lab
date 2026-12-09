@@ -29,7 +29,7 @@ Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs t
 - [x] B5 Website home page updated (features, screenshots, download, offline note)
 
 ## C. Science features still missing
-- [~] C1 Pedigree lab already draws family trees (labs.js); link a cross result into it still to do
+- [x] C1 Pedigree lab draws family trees; Cross lab now links to it (a cross is not auto-converted to a tree)
 - [x] C2 Genome map lab: real GRCh38.p14 chromosome lengths and gene loci from Ensembl (bundled), zoom, link to Gene lab (live region browsing still online-only: not built)
 - [x] C3 Variant-to-Fix: "what if this letter were corrected" (protein before, mutant, corrected; ClinVar significance)
 - [x] C4 Pharmacogenomics concept cards (gene-drug pairs; concept only, no dosing)
@@ -42,7 +42,7 @@ Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs t
 - [ ] D1 Gr 10 to 11 and primary/senior-phase content once CAPS documents are provided [blocked: needs official CAPS PDFs]
 - [~] D2 Lesson references for the 5 newest lessons: PubMed keyword searches returned off-topic hits (textbook topics); needs hand-picked PMIDs, not guessed
 - [x] D3 Exam practice: timed mode and "build a paper" (random questions up to N marks)
-- [~] D4 More NSC-style questions: 17 of 25 written (123 marks)
+- [x] D4 NSC-style bank: 25 questions, 162 marks (Gr 12 genetics, meiosis, evolution, DNA, skills)
 - [x] D5 Investigation planner (Paper 3/4 and SBA skills): hypothesis, variables, table, graph, conclusion; saved locally
 - [x] D6 Teacher tools: assignments by file (lesson set + due date), merge student result files into one gradebook CSV
 - [x] D7 Printable worksheets and teacher guides (HTML to PDF) per lesson

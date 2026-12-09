@@ -159,3 +159,10 @@
     body.append(note('Made-up families. Not medical advice.'));
   });
 })();
+
+// Cross lab -> Pedigree lab shortcut.
+window.addEventListener('DOMContentLoaded', () => {
+  const pane = document.getElementById('pane-inherit'); if (!pane) return;
+  const b = h('button', { type: 'button', text: 'Draw a family tree in the Pedigree lab', onclick: () => window.openLab('pedigree') });
+  pane.append(h('p', {}, b));
+});

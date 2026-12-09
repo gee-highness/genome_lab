@@ -93,6 +93,39 @@
       TERM('Name the abnormal division in meiosis that causes extra or missing chromosomes.', 'Non-disjunction'),
       W('Explain how non-disjunction can lead to a baby with Down syndrome.', ['Chromosome 21 pair fails to separate during meiosis', 'The gamete has 24 chromosomes (two of chromosome 21)', 'After fertilisation by a normal gamete the zygote has three copies of chromosome 21'], 3),
       MC('The chance of non-disjunction increases with:', ['the mother’s age', 'the baby’s sex', 'the father’s height', 'the number of siblings'], 0, 'Older mothers have a higher chance of babies with trisomy 21.')] },
+    { id: 'n-dna5', topic: 'DNA: the code of life', title: 'DNA and RNA compared', intro: 'DNA and RNA are both nucleic acids.', parts: [
+      W('Give TWO differences between DNA and mRNA.', ['DNA is double-stranded, mRNA is single-stranded', 'DNA has thymine, mRNA has uracil', 'DNA has deoxyribose sugar, mRNA has ribose sugar'], 2),
+      TERM('Name the organelle where translation takes place.', 'Ribosome'),
+      MC('The sequence of three bases on tRNA that matches an mRNA codon is the:', ['anticodon', 'gene', 'exon', 'allele'], 0, 'The anticodon pairs with the codon.'),
+      W('Explain why a change of one base in a gene does not always change the protein.', ['The genetic code is degenerate: several codons code for the same amino acid', 'The new codon may still code for the same amino acid (a silent mutation)'], 2)] },
+    { id: 'n-gen7', topic: 'Genetics and inheritance', title: 'Dihybrid cross (seed shape and colour)', intro: 'In peas, round seeds (R) are dominant to wrinkled (r) and yellow (Y) is dominant to green (y). Two plants with genotype RrYy are crossed.', parts: [
+      W('Write down the four different gametes each plant can make.', ['RY', 'Ry', 'rY', 'ry'], 4),
+      TERM('What is the expected phenotype ratio of the offspring (round yellow : round green : wrinkled yellow : wrinkled green)?', '9 : 3 : 3 : 1'),
+      MC('What fraction of the offspring is expected to be wrinkled and green?', ['1/16', '3/16', '1/4', '9/16'], 0, 'Only rryy is wrinkled and green: 1 in 16.')] },
+    { id: 'n-gen8', topic: 'Genetics and inheritance', title: 'Incomplete dominance (four o’clocks)', intro: 'When a red-flowered plant (RR) is crossed with a white-flowered plant (WW), all offspring have pink flowers (RW).', parts: [
+      W('Explain why the offspring are pink and neither red nor white.', ['Neither allele is completely dominant over the other', 'Both alleles influence the phenotype, giving an intermediate colour'], 2),
+      W('Two pink plants are crossed. Give the genotype and phenotype ratio of the offspring.', ['1 RR : 2 RW : 1 WW', '1 red : 2 pink : 1 white'], 2),
+      MC('Which term describes a heterozygote that shows both alleles equally, as in AB blood?', ['codominance', 'epistasis', 'linkage', 'mutation'], 0, 'Both alleles are fully expressed.')] },
+    { id: 'n-evo4', topic: 'Evolution', title: 'Speciation and isolation', intro: 'Two populations of a lizard species were separated by a new river. Over many generations they stopped interbreeding.', parts: [
+      TERM('Name the type of isolation caused by the river.', 'Geographical isolation'),
+      W('Explain how the two populations could become separate species.', ['No gene flow between the populations', 'Different environments select for different alleles (natural selection)', 'Mutations accumulate separately until they can no longer interbreed to give fertile offspring'], 3),
+      MC('A species is best defined as a group of organisms that can:', ['interbreed to produce fertile offspring', 'live in the same place', 'look alike', 'eat the same food'], 0, 'This is the biological species concept.')] },
+    { id: 'n-evo5', topic: 'Evolution', title: 'Variation and selection pressure', intro: 'A population of beetles is green or brown. Birds eat the beetles that are easiest to see on the brown soil.', parts: [
+      TERM('Name the process by which the better-adapted beetles survive and reproduce more.', 'Natural selection'),
+      W('Predict how the proportions of colour will change over many generations. Give a reason.', ['More brown beetles over time', 'Brown beetles are better camouflaged, survive and pass on the allele'], 2),
+      W('Give ONE reason why variation is important for a population when the environment changes.', ['Some individuals may have alleles that help them survive the change', 'Without variation all may be affected the same way and the population may die out'], 1)] },
+    { id: 'n-mei4', topic: 'Meiosis', title: 'Reading a meiosis diagram', intro: 'A cell with 4 chromosomes (2 homologous pairs) undergoes meiosis.', parts: [
+      TERM('How many chromosomes does each gamete have?', '2'),
+      W('State how meiosis I differs from meiosis II.', ['Meiosis I separates homologous chromosomes (reduction division)', 'Meiosis II separates sister chromatids'], 2),
+      MC('The number of gametes formed from one meiotic division of a cell is:', ['4', '2', '1', '8'], 0, 'Two divisions give four haploid cells.')] },
+    { id: 'n-gen9', topic: 'Genetics and inheritance', title: 'Genetic counselling', intro: 'A woman whose brother has haemophilia (X-linked recessive) is expecting a baby. Her parents are unaffected.', parts: [
+      W('What is the genotype of the woman’s mother? Explain.', ['XHXh (a carrier)', 'She has an affected son and is herself unaffected, so she carries the recessive allele'], 2),
+      W('What is the chance that the woman is a carrier, as far as the family history shows?', ['1/2 (50%)'], 1),
+      MC('Which of these should a genetic counsellor do?', ['Give information and support and let the family decide', 'Tell the couple what to do', 'Share the results with the employer', 'Keep the results secret from the couple'], 0, 'Counselling is non-directive and confidential.')] },
+    { id: 'n-skills2', topic: 'Investigations (skills)', title: 'Planning a fair test', intro: 'A learner wants to find out how temperature affects the activity of catalase in liver (measured by the height of foam in a test tube).', parts: [
+      W('Identify the independent and dependent variables.', ['Independent: temperature', 'Dependent: height of foam (activity of catalase)'], 2),
+      W('Give TWO variables that must be kept constant.', ['Mass or volume of liver', 'Concentration and volume of hydrogen peroxide', 'pH', 'Time allowed'], 2),
+      W('Suggest how the learner can make the results more reliable.', ['Repeat each temperature several times and calculate the mean', 'Use more temperatures'], 1)] },
   ];
   // number the parts
   for (const q of window.GL_NSC) q.parts.forEach((p, i) => { p.n = (window.GL_NSC.indexOf(q) + 1) + '.' + (i + 1); p.m = p.m || 1; });
