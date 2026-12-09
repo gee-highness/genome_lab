@@ -29,12 +29,12 @@ Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs t
 - [x] B5 Website home page updated (features, screenshots, download, offline note)
 
 ## C. Science features still missing
-- [ ] C1 Pedigree view in the Cross lab (draw the family tree from a cross)
+- [~] C1 Pedigree lab already draws family trees (labs.js); link a cross result into it still to do
 - [ ] C2 Genome browser: chromosome map with real GRCh38 lengths; genes in a region (Ensembl, cached; bundled for common regions)
-- [ ] C3 Variant-to-Fix: "what if this letter were corrected" (protein before, mutant, corrected; ClinVar significance)
-- [ ] C4 Pharmacogenomics concept cards (gene-drug pairs; concept only, no dosing)
-- [ ] C5 Clinical-genetics counselling cases (fictional families; links to Cross, Pedigree, Hardy-Weinberg labs)
-- [ ] C6 Karyotype view (normal and trisomy 21, 18, 13, Turner, Klinefelter) as a lab
+- [x] C3 Variant-to-Fix: "what if this letter were corrected" (protein before, mutant, corrected; ClinVar significance)
+- [x] C4 Pharmacogenomics concept cards (gene-drug pairs; concept only, no dosing)
+- [x] C5 Clinical-genetics counselling cases (fictional families; links to Cross, Pedigree, Hardy-Weinberg labs)
+- [x] C6 Karyotype view (normal and trisomy 21, 18, 13, Turner, Klinefelter) as a lab
 - [ ] C7 Ensembl Plants/other kingdoms in the species list (check REST host)
 - [~] C8 Keep factor cards' details for new labs; add evidence labels to each new lab output (RoughEstimate where teaching model)
 

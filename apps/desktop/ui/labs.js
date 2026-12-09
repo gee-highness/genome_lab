@@ -437,6 +437,7 @@
   // ---------- registry + tab ----------
   window.setupLabs = function () {
     const pick = $('lab-pick'), body = $('lab-body'), syl = $('lab-syl');
+    LABS.push(...(window.GL_EXTRA_LABS || []).filter(x => !LABS.some(y => y.id === x.id)));
     pick.replaceChildren(...LABS.map(l => new Option(l.title, l.id)));
     const open = id => { const l = LABS.find(x => x.id === id) || LABS[0]; body.replaceChildren(); syl.textContent = 'Syllabus links: ' + l.syl + ' (topic level; check your own syllabus).'; try { l.build(body); } catch (e) { body.append(h('div', { class: 'err', text: String(e) })); } try { localStorage.setItem('gl-lab', l.id); } catch (e) { } };
     pick.onchange = () => open(pick.value);
