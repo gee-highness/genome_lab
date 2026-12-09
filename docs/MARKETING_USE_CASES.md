@@ -23,7 +23,7 @@ Genome Lab lets you load real genes, change a letter, apply real-world causes of
 ## 3. Core use cases
 
 ### 3.1 "What does one letter change?" (education) [today]
-Pick a gene (10 bundled human genes, or any protein-coding gene from 13 species fetched live from Ensembl), change one DNA letter, and see: silent, missense (one amino acid swapped), nonsense (protein stops early) or stop-lost. The app marks the changed amino acid on the AlphaFold 3D structure and on a confidence strip.
+Pick a gene (13 bundled human genes, or any protein-coding gene from 14 species fetched live from Ensembl), change one DNA letter, and see: silent, missense (one amino acid swapped), nonsense (protein stops early) or stop-lost. The app marks the changed amino acid on the AlphaFold 3D structure and on a confidence strip.
 - *Classroom example:* sickle-cell disease. Change one letter in HBB (rs334), see Glu to Val at position 6 (7 counting the start Met).
 - *Why it lands:* students see cause and effect in under a minute, with real data rather than a cartoon.
 
@@ -84,7 +84,7 @@ Add a mutation process by implementing one small interface; tests and a guide ar
 - Not a diagnostic, medical-advice or personal-genome tool (public reference data only, no uploading a person's genome).
 - Not able to compute a whole organism or body from DNA (nobody can). Future body views use labelled reconstructions and templates, not predictions.
 - No "this will work as a drug" or "cure" statements. Drug and cancer modules are exploration of public data.
-- Do not state numbers of species or genes beyond what is shipped: today 10 bundled genes plus live Ensembl lookup in 13 species; 32 mutation cards; 32 cancer studies (data module).
+- Do not state numbers of species or genes beyond what is shipped: today 13 bundled genes plus live Ensembl lookup in 14 species; 32 mutation cards; 32 cancer studies (data module).
 - No lab protocols, synthesis-ready sequences or ordering exports will ever be offered (see SECURITY.md and the safety plan).
 
 ## 8. Proof points you can use today

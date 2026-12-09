@@ -74,7 +74,7 @@ Sources: [EGCSE Biology 6884 syllabus](https://www.examscouncil.org.sz/upload-ce
 ## 4. Product features
 
 ### 4.1 Done (verified in the real app with screenshots)
-- Gene lab: 10 bundled human genes plus a live fetch from 13 species; one-letter change; 32 factor cards with seeds and rates; hotspot presets (KRAS, TP53).
+- Gene lab: 13 bundled human genes plus a live fetch from 14 species; one-letter change; 32 factor cards with seeds and rates; hotspot presets (KRAS, TP53).
 - AlphaFold 3D structure with a confidence strip (patterns as well as colours); ESMFold prediction of the changed shape; RMSD reading.
 - Evolution: one-gene drift and selection, plus the population engine (many genes, two areas, migration, recombination, linkage, diversity).
 - Experiment designer with statistics checked against scipy.
