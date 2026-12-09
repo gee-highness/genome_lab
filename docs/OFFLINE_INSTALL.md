@@ -19,3 +19,6 @@ Assignment files, results files and the gradebook are plain files you can pass o
 
 ## What needs internet
 Live data (any gene from any species, AlphaFold and ESMFold shapes for new proteins, live cancer, drug and ClinVar lookups) and checking for updates. Anything fetched is saved on the device so it works offline next time.
+
+## For learning platforms (LMS)
+`python3 scripts/make_scorm.py` builds `genome-lab-scorm.zip`, a SCORM 1.2 package with one lesson per item and the quiz score reported to the platform (tested with a mock SCORM API; import it into your LMS and check the result there). Learners' results files can also be turned into xAPI statements (Learn tab, Teacher tools).

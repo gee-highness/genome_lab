@@ -36,7 +36,7 @@ Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs t
 - [x] C5 Clinical-genetics counselling cases (fictional families; links to Cross, Pedigree, Hardy-Weinberg labs)
 - [x] C6 Karyotype view (normal and trisomy 21, 18, 13, Turner, Klinefelter) as a lab
 - [ ] C7 Ensembl Plants/other kingdoms in the species list (check REST host)
-- [~] C8 Keep factor cards' details for new labs; add evidence labels to each new lab output (RoughEstimate where teaching model)
+- [x] C8 New labs carry evidence wording (illustrative picture, thought experiment, guideline-level evidence, fictional cases, reference data)
 
 ## D. Learning layer
 - [ ] D1 Gr 10 to 11 and primary/senior-phase content once CAPS documents are provided [blocked: needs official CAPS PDFs]
@@ -46,7 +46,7 @@ Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs t
 - [ ] D5 Investigation planner (Paper 3/4 and SBA skills): hypothesis, variables, table, graph, conclusion; saved locally
 - [x] D6 Teacher tools: assignments by file (lesson set + due date), merge student result files into one gradebook CSV
 - [x] D7 Printable worksheets and teacher guides (HTML to PDF) per lesson
-- [~] D8 xAPI statements done; SCORM 1.2 package builder still to do
+- [x] D8 xAPI statements and SCORM 1.2 package builder (scripts/make_scorm.py; tested with a mock LMS API, not yet with a real LMS)
 - [ ] D9 Translations: Learn and Labs strings in es/fr/pt; Afrikaans/isiZulu/isiXhosa/Sesotho/Setswana as community and native-speaker work [owner]
 - [ ] D10 siSwati glossary template and interface [owner: native-speaker review]
 
@@ -59,7 +59,7 @@ Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs t
 - [x] E6 Python package wrapping the CLI JSON API + notebooks + sample datasets
 - [~] E7 Android workflow added (manual run, experimental, unverified until run on GitHub; needs mobile Tauri setup)
 - [x] E8 Video/image export of charts (PNG)
-- [ ] E9 Learning Passport package (MoET) [owner: MoET contact; I can prepare the content bundle]
+- [~] E9 Content bundle ready as SCORM zip + offline web app + guides; [owner] Learning Passport submission needs the MoET contact
 
 ## F. Release gate (section Z)
 - [ ] Z1 Tests green on Windows, macOS, Linux CI; JS check; WASM; desktop check
