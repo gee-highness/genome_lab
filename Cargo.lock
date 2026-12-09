@@ -155,6 +155,7 @@ dependencies = [
 name = "genome-cli"
 version = "0.0.1"
 dependencies = [
+ "genome-api",
  "genome-core",
 ]
 

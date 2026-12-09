@@ -17,6 +17,9 @@ USAGE
   genome-cli evolve [--n 100] [--p0 0.1] [--s 0] [--gain 0] [--loss 0] [--gens 200] [--reps 0] [--seed 1]
       One population run (prints a frequency chart), or with --reps N a summary of N runs.
 
+  genome-cli api [FILE|-]
+      JSON in, JSON out: runs any teaching model (see crates/genome-api). Reads FILE or stdin.
+
 Results from teaching models are rough estimates. Rates are yours to choose.";
 
 fn parse_flags(args: &[String]) -> Result<HashMap<String, String>, String> {
@@ -136,6 +139,18 @@ fn run(args: &[String]) -> Result<(), String> {
                 card.name(),
                 card.evidence()
             );
+        }
+        "api" => {
+            let text = match rest.first().map(String::as_str) {
+                None | Some("-") => {
+                    let mut t = String::new();
+                    std::io::Read::read_to_string(&mut std::io::stdin(), &mut t)
+                        .map_err(|e| e.to_string())?;
+                    t
+                }
+                Some(f) => fs::read_to_string(f).map_err(|e| format!("{f}: {e}"))?,
+            };
+            println!("{}", genome_api::handle(text.trim()));
         }
         "translate" => {
             let f = parse_flags(rest)?;

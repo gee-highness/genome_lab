@@ -1,0 +1,11 @@
+gene,name,uniprot,chromosome,protein_length
+HBB,hemoglobin subunit beta,P68871,11,147
+INS,insulin,P01308,11,110
+TP53,tumor protein p53,P04637,17,393
+HBA1,hemoglobin subunit alpha 1,P69905,16,142
+KRAS,"KRAS proto-oncogene, GTPase",P01116,12,188
+CFTR,CF transmembrane conductance regulator,P13569,7,1480
+BRCA1,BRCA1 DNA repair associated,P38398,17,1863
+MB,myoglobin,P02144,22,154
+GCG,glucagon,P01275,2,180
+PTEN,phosphatase and tensin homolog,P60484,10,403

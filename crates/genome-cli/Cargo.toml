@@ -12,3 +12,4 @@ path = "src/main.rs"
 
 [dependencies]
 genome-core = { path = "../genome-core" }
+genome-api = { path = "../genome-api" }
