@@ -75,3 +75,14 @@ Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs t
 - [owner] MoET contact and pilot schools; Zenodo DOI account
 - [owner] Official CAPS documents (Gr 4 to 12) to unblock D1
 - [x] Z-extra: 13 bundled genes (TYR, F8, OPN1LW added; ABO rejected by the UniProt check), snapshot rebuilt, all tests pass
+
+## G. Comprehensive expansion (see docs/COMPREHENSIVE_PLAN.md)
+- [ ] G1 Gene library 300+ genes with teaching notes and offline structures (content packs)
+- [ ] G2 Content pack format (checksummed, USB/online) and a gene picker with search/categories
+- [ ] G3 Region genome browser and small complete genomes (E. coli, yeast, SARS-CoV-2, lambda, mtDNA)
+- [ ] G4 Comparative genomics for any gene across 100+ species
+- [ ] G5 Organism packs: crops, livestock, microbes, viruses, parasites
+- [ ] L1 Cell model (gene change alters a pathway) for flagship genes; L2 body/expression; L3 environment factors; L4 more population scenarios; L5 more medicine concepts
+- [ ] P1 Age bands (5-7 to researcher); P2 curricula verified with teachers; P3 games/challenges; P4 narration and languages
+- [ ] R1 Import own FASTA/VCF; R2 batch/scripting; R3 structure tools; R4 plugin system
+- [ ] Mobile app, signed installers, content-pack auto-update
