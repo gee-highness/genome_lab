@@ -87,4 +87,41 @@
       sel.value = D.genes.HBB ? 'HBB' : sel.options[0].value; show();
     }).catch(e => { o.textContent = 'The comparison data could not be loaded: ' + e; });
   });
+
+  // ---------- Your own DNA: FASTA and VCF import (public or synthetic data only) ----------
+  lab('yourdna', 'Your own sequences: open a FASTA or VCF file', 'University genomics and bioinformatics; A level 9700 (bioinformatics); IB D1; skills for research projects', body => {
+    const getGenes = () => window.__TAURI__ ? window.__TAURI__.core.invoke('list_genes') : fetch('genes.json').then(r => r.json()).then(j => j.genes);
+    body.append(h('p', {}, 'Open a FASTA file (DNA) or a VCF file (variants), or paste text. Everything is read on this device and nothing is uploaded. Use public or made-up data only: do not load a real person’s genome or medical data. This is for learning, not for health decisions.'));
+    const o = out(), ta = h('textarea', { id: 'yd-text', rows: 8, cols: 70, spellcheck: 'false', 'aria-label': 'FASTA or VCF text' }), file = h('input', { type: 'file', id: 'yd-file', accept: '.fa,.fasta,.fna,.txt,.vcf', 'aria-label': 'Choose a file' });
+    const ex = button('Load a made-up example', () => { ta.value = '>example made-up sequence\nGGATCCATGGTGCATCTGACTCCTGAGGAGAAGTCTGCCGTTACTGCCCTGTGGGGCAAGGTGAACGTGGATGAAGTTGGTGGTGAGGCCCTGGGCAGGCTGCTGGTGGTCTACCCTTGGACCCAGAGGTTCTTTGAGTCCTTTGGGGATCTGTCCACTCCTGATGCTGTTATGGGCAACCCTAAGGTGAAGGCTCATGGCAAGAAAGTGCTCGGTGCCTTTAGTGATGGCCTGGCTCACCTGGACAACCTCAAGGGCACCTTTGCCACACTGAGTGAGCTGCACTGTGACAAGCTGCACGTGGATCCTGAGAACTTCAGGCTCCTGGGCAACGTGCTGGTCTGTGTGCTGGCCCATCACTTTGGCAAAGAATTCACCCCACCAGTGCAGGCTGCCTATCAGAAAGTGGTGGCTGGTGTGGCTAATGCCCTGGCCCACAAGTATCACTAAGCTCGCTTTCTTGCTGTCC\n'; run(); });
+    const go = button('Analyse', run);
+    body.append(h('label', {}, 'File ', file), ta, h('div', {}, go, ex), o);
+    file.onchange = async () => { const f = file.files[0]; if (f) { ta.value = (await f.text()).slice(0, 5e6); run(); } };
+    const rc2 = s => s.split('').reverse().map(c => COMP[c] || 'N').join('');
+    function orfs(seq, min) { const out = []; for (const strand of [1, -1]) { const s = strand > 0 ? seq : rc2(seq); for (let f = 0; f < 3; f++) { let st = -1; for (let i = f; i + 2 < s.length; i += 3) { const c = s.slice(i, i + 3); if (st < 0 && c === 'ATG') st = i; if (st >= 0 && (c === 'TAA' || c === 'TAG' || c === 'TGA')) { if ((i - st) / 3 >= min) out.push({ strand, frame: f + 1, start: st, end: i + 3, dna: s.slice(st, i + 3) }); st = -1; } } } } return out.sort((a, b) => b.dna.length - a.dna.length); }
+    async function run() {
+      o.replaceChildren(); const text = ta.value.trim(); if (!text) return say(o, 'Paste text or choose a file first.');
+      if (/^##fileformat=VCF|^#CHROM/m.test(text)) return vcf(text);
+      const recs = []; let cur = null; text.split(/\r?\n/).forEach(l => { if (l.startsWith('>')) { cur = { id: l.slice(1).trim() || 'sequence', seq: '' }; recs.push(cur); } else if (cur) cur.seq += l.replace(/[^A-Za-z]/g, '').toUpperCase(); else { cur = { id: 'pasted sequence', seq: l.replace(/[^A-Za-z]/g, '').toUpperCase() }; recs.push(cur); } });
+      const genes = await getGenes().catch(() => []);
+      recs.slice(0, 20).forEach(r => {
+        const s = r.seq.replace(/U/g, 'T'), bad = s.replace(/[ACGTN]/g, '').length; if (!s) return;
+        o.append(h('h3', { text: r.id }), h('p', {}, s.length.toLocaleString() + ' letters. GC content ' + (gc(s) * 100).toFixed(1) + '%.' + (bad ? ' ' + bad + ' letters are not A, C, G, T or N (this may be a protein).' : '')));
+        if (bad > s.length * 0.2) return;
+        const O = orfs(s, 30).slice(0, 5);
+        if (O.length) o.append(table(['Strand', 'Frame', 'Start', 'End', 'Length (aa)', 'Protein (start)', 'Matches library gene'], O.map(f => { const p = translate(f.dna); const m = genes.find(g => g.protein && g.protein.length >= 30 && p.includes(g.protein.slice(0, 30))) || genes.find(g => g.protein && p.length >= 30 && g.protein.includes(p.slice(0, 30))); return [f.strand > 0 ? '+' : '−', f.frame, f.start + 1, f.end, p.length, p.slice(0, 30) + (p.length > 30 ? '…' : ''), m ? m.symbol + ' (' + m.name + ')' : 'no match']; })), note('An open reading frame (ORF) runs from a start codon ATG to a stop codon. Long ORFs are likely to be genes. Matching compares to the ' + genes.length + ' genes bundled in Genome Lab.'));
+        else o.append(note('No open reading frame of 30 or more amino acids was found.'));
+      });
+    }
+    function vcf(text) {
+      const rows = text.split(/\r?\n/).filter(l => l && !l.startsWith('#')).map(l => l.split('\t')); const tv = { A: 'G', G: 'A', C: 'T', T: 'C' }; let snv = 0, ind = 0, ts = 0, trv = 0; const chr = {}, hit = [];
+      getGenes().then(genes => {
+        rows.forEach(r => { const [c, pos, , ref, alt] = r; if (!ref || !alt) return; const ch = c.replace(/^chr/i, ''); chr[ch] = (chr[ch] || 0) + 1; ref.length === 1 && alt.split(',')[0].length === 1 ? (snv++, tv[ref] === alt[0] ? ts++ : trv++) : ind++;
+          genes.filter(g => g.start && g.chromosome === ch && +pos >= g.start && +pos <= g.end).forEach(g => hit.push([g.symbol, c, pos, ref + ' → ' + alt])); });
+        say(o, rows.length + ' variants: ' + snv + ' single-letter changes and ' + ind + ' insertions or deletions. Transitions to transversions: ' + (trv ? (ts / trv).toFixed(2) : 'n/a') + ' (about 2 is typical for real human data).');
+        o.append(table(['Chromosome', 'Variants'], Object.entries(chr).sort((a, b) => b[1] - a[1]).slice(0, 25)));
+        o.append(hit.length ? table(['Gene', 'Chromosome', 'Position', 'Change'], hit.slice(0, 50)) : note('No variant falls inside a gene bundled in Genome Lab (GRCh38 positions; if your file uses GRCh37 positions they will not match).'), note('Only the gene’s span is checked. Whether a change harms a protein needs the coding position and ClinVar evidence (see the Medicine tab). Information only.'));
+      });
+    }
+  });
 })();

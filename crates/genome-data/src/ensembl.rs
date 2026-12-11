@@ -122,6 +122,9 @@ pub fn fetch_gene(species: &str, symbol: &str) -> Result<Gene, DataError> {
         protein_source: None,
         categories: Vec::new(),
         function: None,
+        start: None,
+        end: None,
+        strand: None,
     })
 }
 

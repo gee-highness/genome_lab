@@ -84,5 +84,5 @@ Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs t
 - [ ] G5 Organism packs: crops, livestock, microbes, viruses, parasites
 - [ ] L1 Cell model (gene change alters a pathway) for flagship genes; L2 body/expression; L3 environment factors; L4 more population scenarios; L5 more medicine concepts
 - [ ] P1 Age bands (5-7 to researcher); P2 curricula verified with teachers; P3 games/challenges; P4 narration and languages
-- [ ] R1 Import own FASTA/VCF; R2 batch/scripting; R3 structure tools; R4 plugin system
+- [~] R1 Import own FASTA/VCF done (Your own sequences lab: ORFs, library matching, VCF summary and gene hits); R2 batch/scripting; R3 structure tools; R4 plugin system
 - [ ] Mobile app, signed installers, content-pack auto-update

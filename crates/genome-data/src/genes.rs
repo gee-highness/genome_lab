@@ -25,6 +25,13 @@ pub struct Gene {
     pub categories: Vec<String>,
     #[serde(default)]
     pub function: Option<String>,
+    /// GRCh38 gene span (1-based, inclusive) and strand (+1 or -1), library genes only.
+    #[serde(default)]
+    pub start: Option<u64>,
+    #[serde(default)]
+    pub end: Option<u64>,
+    #[serde(default)]
+    pub strand: Option<i8>,
 }
 
 #[derive(Deserialize)]
