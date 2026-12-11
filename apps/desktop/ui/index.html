@@ -53,6 +53,8 @@ table.t{border-collapse:collapse;margin:6px 0;font-size:.95rem}table.t td,table.
 <section id="pane-lab" role="tabpanel" data-pane="lab">
 
 <h2 id="h-gene"></h2>
+<div class="row" id="genefilter"><label><span>Group</span><br><select id="gcat"></select></label>
+<label><span>Search genes</span><br><input id="gsearch" type="search" size="14" placeholder="HBB, insulin, malaria" aria-controls="gene"></label><span id="gcount" aria-live="polite"></span></div>
 <div class="row"><label><span id="l-gene"></span><br><select id="gene"></select></label>
 <span id="geneinfo"></span></div>
 <div class="row"><label><span id="l-sp"></span><br><select id="species"></select></label>
@@ -228,6 +230,7 @@ table.t{border-collapse:collapse;margin:6px 0;font-size:.95rem}table.t td,table.
 <script src="labs.js"></script>
 <script src="loci.js"></script>
 <script src="labs2.js"></script>
+<script src="labs3.js"></script>
 <script src="lessons-data.js"></script>
 <script src="nsc-bank.js"></script>
 <script src="learn.js"></script>
@@ -355,7 +358,13 @@ function labels() {
   if (window.extraLabels) extraLabels();
 }
 function fillFactors() { const v = $('factor').value; $('factor').replaceChildren(...factors.map(f => new Option(facName(f), f.id))); if (v) $('factor').value = v; }
-function showGeneInfo() { const g = genes[$('gene').selectedIndex]; $('geneinfo').textContent = g ? t('geneinfo', g) : ''; }
+function showGeneInfo() { const g = genes[$('gene').selectedIndex]; $('geneinfo').textContent = g ? t('geneinfo', g) + (g.function ? ' · ' + g.function.slice(0, 220) + (g.function.length > 220 ? '…' : '') : '') : ''; }
+function filterGenes() {
+  const c = $('gcat').value, q = $('gsearch').value.trim().toLowerCase(); let n = 0, first = -1;
+  [...$('gene').options].forEach((o, i) => { const g = genes[i]; const ok = (!c || (g.categories || []).includes(c)) && (!q || (g.symbol + ' ' + g.name + ' ' + (g.uniprot || '') + ' ' + (g.categories || []).join(' ') + ' ' + (g.function || '')).toLowerCase().includes(q)); o.hidden = !ok; o.disabled = !ok; if (ok) { n++; if (first < 0) first = i; } });
+  $('gcount').textContent = n + ' of ' + genes.length + ' genes';
+  const cur = $('gene').selectedIndex; if (first >= 0 && (cur < 0 || $('gene').options[cur].hidden)) { $('gene').selectedIndex = first; $('gene').onchange(); }
+}
 function showFactorInfo() { const f = factors[$('factor').selectedIndex]; if (f) $('facinfo').firstChild.textContent = facSummary(f) + ' ' + t('ev'); }
 function line(parent, text) { const d = document.createElement('div'); d.textContent = text; parent.appendChild(d); }
 
@@ -366,11 +375,14 @@ async function init() {
     genes = await invoke('list_genes'); factors = await invoke('list_factors'); hotspots = await invoke('list_hotspots');
   } catch (e) { $('out').textContent = String(e); return; }
   $('gene').replaceChildren(...genes.map(g => new Option(`${g.symbol} · ${g.name}`, g.symbol)));
+  const cats = [...new Set(genes.flatMap(g => g.categories || []))].sort();
+  $('gcat').replaceChildren(new Option('All groups (' + genes.length + ')', ''), ...cats.map(c => new Option(c + ' (' + genes.filter(g => (g.categories || []).includes(c)).length + ')', c)));
+  $('gcat').onchange = $('gsearch').oninput = filterGenes; $('genefilter').hidden = cats.length === 0;
   fillFactors();
   $('gene').onchange = () => { const g = genes[$('gene').selectedIndex]; $('cds').value = g.cds; $('acc').value = g.uniprot; last = null; showGeneInfo(); };
   $('factor').onchange = showFactorInfo;
   $('gene').onchange();
-  $('gene').value = 'HBB'; $('gene').onchange();
+  $('gene').value = 'HBB'; $('gene').onchange(); filterGenes();
   $('hot').replaceChildren(...hotspots.map((h, i) => new Option(h.label, i)));
   const hn = () => { const h = hotspots[$('hot').value]; if (h) $('hotnote').firstChild.textContent = h.note + ' ' + t('hotsfoot'); };
   $('hot').onchange = hn; hn();
@@ -421,7 +433,7 @@ async function fetchGene() {
   try {
     const g = await invoke('fetch_gene', { species: $('species').value, symbol: $('symbol').value });
     const label = `${g.symbol} · ${g.name} (${$('species').selectedOptions[0].text})`;
-    genes.push(g); $('gene').append(new Option(label, g.symbol)); $('gene').selectedIndex = genes.length - 1; $('gene').onchange();
+    genes.push(g); $('gene').append(new Option(label, g.symbol)); $('gcat').value = ''; $('gsearch').value = ''; filterGenes(); $('gene').selectedIndex = genes.length - 1; $('gene').onchange();
     out.textContent = t('gok', g.symbol, g.protein.length) + (g.uniprot ? '' : t('gnouni'));
   } catch (e) { out.textContent = String(e); }
 }

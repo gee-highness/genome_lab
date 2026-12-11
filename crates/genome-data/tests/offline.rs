@@ -6,7 +6,7 @@ fn bundled_data_works_with_no_network() {
     http::set_cache_dir(None);
     http::set_offline(true);
     assert!(bundled_count() > 100);
-    for g in genes() {
+    for g in core_genes() {
         let p = fetch_prediction(&g.uniprot).unwrap_or_else(|e| panic!("{}: {e}", g.symbol));
         let pdb = fetch_pdb(&p.pdb_url).unwrap();
         assert!(!parse_plddt(&pdb).is_empty(), "{}", g.symbol);

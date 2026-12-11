@@ -13,7 +13,7 @@ fn main() {
     }
     http::set_cache_dir(Some(stage.to_path_buf()));
     if !reuse {
-        let g = genes();
+        let g = core_genes();
         for x in &g {
             match fetch_prediction(&x.uniprot).and_then(|p| fetch_pdb(&p.pdb_url).map(|_| ())) {
                 Ok(()) => println!("structure {}", x.symbol),

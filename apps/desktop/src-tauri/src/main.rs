@@ -34,6 +34,8 @@ struct GeneInfo {
     chromosome: String,
     cds: String,
     protein: String,
+    categories: Vec<String>,
+    function: Option<String>,
 }
 
 /// Bundled real genes (Ensembl GRCh38 coding sequences checked against UniProt).
@@ -48,6 +50,8 @@ fn list_genes() -> Vec<GeneInfo> {
             chromosome: g.chromosome,
             cds: g.cds,
             protein: g.protein,
+            categories: g.categories,
+            function: g.function,
         })
         .collect()
 }
@@ -168,6 +172,8 @@ async fn fetch_gene(species: String, symbol: String) -> Result<GeneInfo, String>
             chromosome: g.chromosome,
             cds: g.cds,
             protein: g.protein,
+            categories: g.categories,
+            function: g.function,
         })
     })
     .await

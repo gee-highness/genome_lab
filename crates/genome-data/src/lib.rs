@@ -23,7 +23,7 @@ pub use cbioportal::{
 pub use chembl::{known_drugs, KnownDrug, CHEMBL_CREDIT};
 pub use clinvar::{hgvs_protein, lookup as clinvar_lookup, ClinVarRecord, CLINVAR_CREDIT};
 pub use ensembl::{fetch_gene, SPECIES};
-pub use genes::{gene, genes, Gene};
+pub use genes::{core_genes, gene, genes, Gene, CORE_GENES};
 pub use hotspots::{dna_change, Hotspot, HOTSPOTS};
 pub use offline::bundled_count;
 pub use rmsd::ca_rmsd;

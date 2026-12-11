@@ -17,6 +17,14 @@ pub struct Gene {
     pub protein: String,
     /// Coding sequence from Ensembl, start codon to stop codon.
     pub cds: String,
+    /// "uniprot" when the CDS translates to the UniProt canonical protein, "ensembl" when the isoforms differ.
+    #[serde(default)]
+    pub protein_source: Option<String>,
+    /// Teaching categories (library genes only).
+    #[serde(default)]
+    pub categories: Vec<String>,
+    #[serde(default)]
+    pub function: Option<String>,
 }
 
 #[derive(Deserialize)]
@@ -34,4 +42,13 @@ pub fn gene(symbol: &str) -> Option<Gene> {
     genes()
         .into_iter()
         .find(|g| g.symbol.eq_ignore_ascii_case(symbol))
+}
+
+/// The first 10 genes in the file are the core set that ships with structures, cancer data and
+/// drugs inside the app. The rest of the library works offline for sequences and notes; their
+/// structures come from the structures content pack or a one-time download.
+pub const CORE_GENES: usize = 10;
+
+pub fn core_genes() -> Vec<Gene> {
+    genes().into_iter().take(CORE_GENES).collect()
 }
