@@ -77,10 +77,10 @@ Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs t
 - [x] Z-extra: 13 bundled genes (TYR, F8, OPN1LW added; ABO rejected by the UniProt check), snapshot rebuilt, all tests pass
 
 ## G. Comprehensive expansion (see docs/COMPREHENSIVE_PLAN.md)
-- [ ] G1 Gene library 300+ genes with teaching notes and offline structures (content packs)
-- [ ] G2 Content pack format (checksummed, USB/online) and a gene picker with search/categories
-- [ ] G3 Region genome browser and small complete genomes (E. coli, yeast, SARS-CoV-2, lambda, mtDNA)
-- [ ] G4 Comparative genomics for any gene across 100+ species
+- [x] G1 Gene library: 376 genes in 18 teaching groups (Ensembl GRCh38 + UniProt, CDS translated and checked), with function text, disease notes, PDB ids and source links. Structures stay online or in a later structures pack (AlphaFold files host is blocked in this build environment, so offline structures cover the 10 core genes only)
+- [~] G2 Gene picker with group filter and search is done (376 genes); the separate checksummed content-pack format for gene groups is still to do
+- [~] G3 Small complete genomes done (E. coli K-12, yeast chr I, SARS-CoV-2, lambda, human mtDNA, HIV-1, a chloroplast; labs3.js, offline). Region browser for any human region still to do
+- [~] G4 Offline comparison of 77 flagship genes across up to 39 species with conservation view (orthologs pack, Ensembl Compara); live any-gene tree remains the older species-tree lab
 - [ ] G5 Organism packs: crops, livestock, microbes, viruses, parasites
 - [ ] L1 Cell model (gene change alters a pathway) for flagship genes; L2 body/expression; L3 environment factors; L4 more population scenarios; L5 more medicine concepts
 - [ ] P1 Age bands (5-7 to researcher); P2 curricula verified with teachers; P3 games/challenges; P4 narration and languages

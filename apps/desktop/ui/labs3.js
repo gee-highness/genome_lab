@@ -57,4 +57,34 @@
       sel.onchange = () => { search.value = ''; showGenome(); }; search.oninput = renderList; showGenome();
     }).catch(e => { o.textContent = 'The genome file could not be loaded: ' + e; });
   });
+
+  // ---------- Comparative genomics: the same gene across species ----------
+  lab('conservation', 'Same gene, many species: what evolution keeps', 'EGCSE 2.5; IGCSE 16/17; IB D4.1; AP 7; CAPS Gr 12 evolution; university evolution and genomics', body => {
+    body.append(h('p', {}, 'Genes that do an important job change slowly. Here the human protein is lined up with the same protein from other animals (orthologues from Ensembl). Positions that are the same in almost every species are "conserved": a change there is much more likely to hurt. Positions that vary are tolerant.'));
+    const o = out(), sel = h('select', { id: 'cv-gene', 'aria-label': 'Gene' }), cv = canvas('cv-strip', 700, 90, 'Conservation along the human protein: tall bars are positions shared by most species'), posIn = h('input', { id: 'cv-pos', type: 'number', min: 1, value: 1, 'aria-label': 'Position in the human protein' }), det = h('div', { 'aria-live': 'polite' });
+    body.append(h('label', {}, 'Gene ', sel), o, cv, h('label', {}, 'Look at position ', posIn), note('Click the picture or type a number. Positions count the start methionine as 1, so the sickle-cell change in HBB (called E6V in older papers) is position 7 here.'), det);
+    let P = null;
+    fetch('orthologs.json').then(r => r.json()).then(D => {
+      P = D; Object.keys(D.genes).sort().forEach(k => sel.append(new Option(k, k)));
+      const cons = g => { const n = g.human.length, c = new Array(n).fill(0); g.orth.forEach(r => { for (let i = 0; i < n; i++) if (r.al[i] === g.human[i]) c[i]++; }); return c.map(v => v / Math.max(1, g.orth.length)); };
+      function show() {
+        const g = D.genes[sel.value], c = cons(g), n = g.human.length; g._c = c; o.replaceChildren();
+        const meanId = g.orth.reduce((a, r) => a + r.pid, 0) / Math.max(1, g.orth.length), hi = c.filter(v => v >= 0.9).length;
+        say(o, sel.value + ': human protein of ' + n + ' amino acids compared with ' + g.orth.length + ' species. Average identity with human: ' + meanId.toFixed(0) + '%. ' + Math.round(hi / n * 100) + '% of positions are the same in at least 90% of the species.');
+        const rows = [...g.orth].sort((a, b) => b.pid - a.pid).map(r => [D.species[r.sp] ? D.species[r.sp].common : r.sp, D.species[r.sp] ? D.species[r.sp].group : '', r.pid.toFixed(0) + '%']);
+        o.append(table(['Species', 'Group', 'Same as human'], rows), note('Distant animals share fewer positions than close relatives: the percentages roughly follow the tree of life. Source: Ensembl Compara orthologues (GRCh38 release at build time).'));
+        const x = GLH.prep(cv), W = cv.width, Hh = cv.height, bw = W / n; x.fillStyle = '#e8eefc'; x.fillRect(0, 0, W, Hh);
+        for (let i = 0; i < n; i++) { const v = c[i]; x.fillStyle = v >= 0.9 ? '#0053d6' : v >= 0.6 ? '#7aa0e8' : '#d4493f'; x.fillRect(i * bw, Hh - v * (Hh - 6), Math.max(1, bw), v * (Hh - 6)); }
+        posIn.max = n; posIn.value = Math.min(+posIn.value || 1, n); look();
+      }
+      function look() {
+        const g = D.genes[sel.value], i = Math.max(1, Math.min(g.human.length, +posIn.value || 1)) - 1, c = g._c ? g._c[i] : 0; det.replaceChildren();
+        det.append(h('p', {}, 'Position ' + (i + 1) + ' is ' + g.human[i] + ' in humans. ' + Math.round(c * 100) + '% of the other species have the same amino acid here' + (c >= 0.9 ? ': strongly conserved, so a change is likely to matter.' : c < 0.5 ? ': it varies a lot, so changes here are more likely to be tolerated.' : '.')));
+        const rows = g.orth.map(r => [D.species[r.sp] ? D.species[r.sp].common : r.sp, r.al[i] || '-']).slice(0, 60);
+        det.append(table(['Species', 'Amino acid here'], rows), note('A dash means the species has a gap (no matching amino acid) at this place.'));
+      }
+      sel.onchange = show; posIn.oninput = look; cv.onclick = ev => { const r = cv.getBoundingClientRect(), g = D.genes[sel.value]; posIn.value = Math.max(1, Math.min(g.human.length, Math.ceil((ev.clientX - r.left) / r.width * g.human.length))); look(); };
+      sel.value = D.genes.HBB ? 'HBB' : sel.options[0].value; show();
+    }).catch(e => { o.textContent = 'The comparison data could not be loaded: ' + e; });
+  });
 })();

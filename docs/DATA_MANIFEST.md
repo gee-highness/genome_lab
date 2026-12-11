@@ -43,3 +43,10 @@ One JSON file (`format 1`) of named sections with SHA-256 checks. The app uses a
 | Ensembl REST (live) | Any protein-coding gene in any Ensembl species: canonical CDS, protein translated locally, Swiss-Prot accession from Ensembl cross-references | Ensembl data is freely available | `crates/genome-data/src/ensembl.rs` |
 | ESMFold (Meta AI, ESM Metagenomic Atlas API) | Predicted shape of a changed protein (up to 400 amino acids); only the amino-acid sequence is sent | Public API; predictions are approximate | `crates/genome-data/src/alphafold.rs` (`fold_sequence`) |
 
+
+## Added with the gene library (2026-12)
+| Data | Use | Source and licence | Credit | Where |
+|---|---|---|---|---|
+| Human gene library (376 genes, 18 groups) | Gene picker, notes, positions, exons | Ensembl REST GRCh38; UniProt (CC BY 4.0) | "Ensembl", "UniProt" | `crates/genome-data/data/genes.json`, built by `scripts/merge_gene_library.py` |
+| Small complete genomes (7) | Small genomes lab | NCBI RefSeq (public domain): NC_000913.3, NC_001133.9, NC_045512.2, NC_001416.1, NC_012920.1, NC_001802.1, NC_000932.1 | "NCBI RefSeq" | `apps/desktop/ui/small_genomes.json` (2 bits per base) |
+| Orthologue alignments (77 genes, up to 39 species) | Conservation lab | Ensembl Compara via REST (open, attribution) | "Ensembl Compara" | `apps/desktop/ui/orthologs.json`, built by `scripts/make_ortholog_pack.py` |
