@@ -82,3 +82,14 @@ fn evolve_summary_runs() {
     assert!(o.status.success());
     assert!(String::from_utf8_lossy(&o.stdout).contains("50 runs"));
 }
+
+#[test]
+fn batch_answers_every_line_and_skips_comments() {
+    let f = tmp("b.jsonl", "# two requests\n{\"op\":\"factors\"}\n\n{\"op\":\"mutate_one\",\"cds\":\"ATGGTGCATCTGACTCCTGAGGAGAAGTCTGCC\",\"pos\":19,\"base\":\"T\"}\n");
+    let o = cli().arg("batch").arg(&f).output().unwrap();
+    assert!(o.status.success());
+    let s = String::from_utf8_lossy(&o.stdout);
+    let lines: Vec<&str> = s.lines().collect();
+    assert_eq!(lines.len(), 2);
+    assert!(lines[0].contains("uv-light") && lines[1].contains("ok"));
+}

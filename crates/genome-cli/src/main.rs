@@ -19,6 +19,8 @@ USAGE
 
   genome-cli api [FILE|-]
       JSON in, JSON out: runs any teaching model (see crates/genome-api). Reads FILE or stdin.
+  genome-cli batch [FILE|-]
+      Many JSON requests, one per line (blank lines and # comments skipped), one JSON answer per line.
 
 Results from teaching models are rough estimates. Rates are yours to choose.";
 
@@ -151,6 +153,25 @@ fn run(args: &[String]) -> Result<(), String> {
                 Some(f) => fs::read_to_string(f).map_err(|e| format!("{f}: {e}"))?,
             };
             println!("{}", genome_api::handle(text.trim()));
+        }
+        "batch" => {
+            // One JSON request per line in, one JSON response per line out (blank lines and # comments skipped).
+            let text = match rest.first().map(String::as_str) {
+                None | Some("-") => {
+                    let mut t = String::new();
+                    std::io::Read::read_to_string(&mut std::io::stdin(), &mut t)
+                        .map_err(|e| e.to_string())?;
+                    t
+                }
+                Some(f) => fs::read_to_string(f).map_err(|e| format!("{f}: {e}"))?,
+            };
+            for line in text
+                .lines()
+                .map(str::trim)
+                .filter(|l| !l.is_empty() && !l.starts_with('#'))
+            {
+                println!("{}", genome_api::handle(line));
+            }
         }
         "translate" => {
             let f = parse_flags(rest)?;

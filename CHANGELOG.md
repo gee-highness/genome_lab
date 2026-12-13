@@ -7,6 +7,7 @@
 - Installable offline web app, teacher tools, SCORM/xAPI, Python package, display modes, axe-core clean
 - Languages: English, Spanish, French, Portuguese labels
 - Cell model lab (PAH, LCT, HBB, CFTR: gene change to pathway, diet, oxygen, malaria selection, treatment idea) and "Where a gene works" lab
+- Organism packs, region finder, population scenarios, medicine concept cards, three challenge games, age-band filter, read-aloud, checksummed content packs (declarative plugins), `genome-cli batch`
 - Docs: TODO.md tracker, privacy, translating guide, data manifest refresh
 
 ## 0.0.1 (planned)

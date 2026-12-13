@@ -17,6 +17,7 @@ Every dataset used or planned, with version, licence and the credit to show. Upd
 | PubMed (NCBI) | 44 lesson references (titles, authors, DOIs only, no abstracts) | Evidence pack 2026.12.3, fetched 2026-12 | Citation data public; each article keeps its own licence | "Based on articles retrieved from PubMed" | `crates/genome-data/data/evidence/src/refs.json` |
 | Ensembl REST (GRCh38.p14) loci | Chromosome lengths and the 13 bundled genes' positions for the Genome map lab | fetched 2026-12-09 (`scripts/fetch_loci.py`) | Ensembl terms | "Ensembl" | `apps/desktop/ui/loci.js` |
 | Species trees (Ensembl orthologues) | CYCS, TP53, INS, MB, HBB across species | snapshot 2026-12 | Ensembl terms | "Ensembl" | `examples/bundle.rs` |
+| Organism reference sizes (Organism packs lab) | Genome size, chromosome number and approximate gene count for 26 crops, livestock, microbes, viruses and parasites | pack `organisms` 2026.12.1; rounded values compiled from NCBI Genome and Ensembl records, to be re-checked against each linked record | Facts are not copyrightable; links go to NCBI (public domain) | "NCBI, Ensembl" | `content/src/organisms.json`, `apps/desktop/ui/pack-organisms.json` |
 
 ## Evidence pack
 One JSON file (`format 1`) of named sections with SHA-256 checks. The app uses an installed pack only if it is newer than the bundled one. Build: `node scripts/make_evidence_pack.mjs <version>`. Never put abstracts or full texts in it.

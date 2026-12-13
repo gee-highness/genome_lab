@@ -78,12 +78,12 @@ Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs t
 
 ## G. Comprehensive expansion (see docs/COMPREHENSIVE_PLAN.md)
 - [x] G1 Gene library: 376 genes in 18 teaching groups (Ensembl GRCh38 + UniProt, CDS translated and checked), with function text, disease notes, PDB ids and source links. Structures stay online or in a later structures pack (AlphaFold files host is blocked in this build environment, so offline structures cover the 10 core genes only)
-- [~] G2 Gene picker with group filter and search is done (376 genes); the separate checksummed content-pack format for gene groups is still to do
-- [~] G3 Small complete genomes done (E. coli K-12, yeast chr I, SARS-CoV-2, lambda, human mtDNA, HIV-1, a chloroplast; labs3.js, offline). Region browser for any human region still to do
+- [x] G2 Gene picker (376 genes) and the checksummed content-pack format (`scripts/make_content_pack.mjs`, verified on load, declarative only); gene groups themselves still ship inside the app, not as separate packs
+- [x] G3 Region finder (any GRCh38 region, library genes only) added; small complete genomes done (E. coli K-12, yeast chr I, SARS-CoV-2, lambda, human mtDNA, HIV-1, a chloroplast; labs3.js, offline). Region browser for any human region still to do
 - [~] G4 Offline comparison of 77 flagship genes across up to 39 species with conservation view (orthologs pack, Ensembl Compara); live any-gene tree remains the older species-tree lab
-- [ ] G5 Organism packs: crops, livestock, microbes, viruses, parasites
+- [x] G5 Organism packs lab: 26 organisms in 5 groups (approximate sizes, linked to NCBI)
 - [x] L1 Cell model lab (PAH, LCT, HBB, CFTR), L2 where genes work (10 genes, textbook level), L3 environment factors (diet, milk, oxygen, malaria selection); tested by scripts/test_cell_model.mjs
-- [ ] L4 more population scenarios; L5 more medicine concepts
-- [ ] P1 Age bands (5-7 to researcher); P2 curricula verified with teachers; P3 games/challenges; P4 narration and languages
-- [~] R1 Import own FASTA/VCF done (Your own sequences lab: ORFs, library matching, VCF summary and gene hits); R2 batch/scripting; R3 structure tools; R4 plugin system
+- [x] L4 Population scenarios lab (moth, lactase, bottleneck, founder, migration, custom); L5 nine medicine concept cards
+- [~] P1 Age bands (5-7 to researcher) filter the labs, with plain-words intros for the youngest bands; P3 three challenge games done; P4 read-aloud (device voices) done, more languages need native speakers; [owner] P2 curricula verified with teachers
+- [~] R1 Import own FASTA/VCF done (Your own sequences lab: ORFs, library matching, VCF summary and gene hits); R2 `genome-cli batch` (JSON lines) done; R3 structure tools still to do; R4 plugins done as declarative content packs (never run code)
 - [ ] Mobile app, signed installers, content-pack auto-update
