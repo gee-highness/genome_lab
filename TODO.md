@@ -65,7 +65,7 @@ Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs t
 - [x] Z1 CI green on Windows, macOS, Linux, wasm, js, desktop-check and web (commit 1ad21ea; re-check at merge)
 - [~] Z2 Web build (35 labs plus Family tab) opened with the network cut at 400 px wide: no errors, no overflow, axe 0 violations light and dark. Still to do on the owner's machine: the Tauri desktop window itself
 - [x] Z3 Data and licence manifest lists every dataset incl. organism pack; new labs (cell model, where genes work, organisms, region, populations, medicine concepts, challenges, packs) carry concept-only wording, no dosing, no personal data, packs never run code
-- [ ] Z4 Merge `build/full` to `main` (only when Z1 to Z3 are ticked)
+- [x] Z4 `build/full` and all later work merged to `main` (2026-12-13, owner approved); tag `v0.0.1` is the owner's step (see docs/RELEASING.md)
 
 ## H. Family mode (parent view; see docs/PARENT_MODE_PLAN.md)
 - [x] H1 Activity tracker (active time per day and per lab, idle-aware) covering every lab and tab
