@@ -87,6 +87,19 @@
   ],
   "skills": [
    "36685452"
+  ],
+  "kids": [
+   "35817970",
+   "34674746"
+  ],
+  "cells": [
+   "29391153"
+  ],
+  "sexrepro": [
+   "11395771"
+  ],
+  "trials": [
+   "34363901"
   ]
  },
  "refs": [
@@ -502,6 +515,53 @@
    "journal": "Nature",
    "year": 2025,
    "review": false
+  },
+  {
+   "pmid": "35817970",
+   "doi": "10.1038/s41588-022-01109-9",
+   "title": "How did Mendel arrive at his discoveries?",
+   "authors": "van Dijk et al.",
+   "journal": "Nat Genet",
+   "year": 2022,
+   "review": true
+  },
+  {
+   "pmid": "34674746",
+   "doi": "10.1186/s13062-021-00308-4",
+   "pmc": "PMC8532317",
+   "title": "Principles and biological concepts of heredity before Mendel.",
+   "authors": "Poczai et al.",
+   "journal": "Biol Direct",
+   "year": 2021,
+   "review": true
+  },
+  {
+   "pmid": "29391153",
+   "doi": "10.1016/j.yexcr.2018.01.038",
+   "title": "An historical note on the cell theory.",
+   "authors": "Ribatti",
+   "journal": "Exp Cell Res",
+   "year": 2018,
+   "review": true
+  },
+  {
+   "pmid": "11395771",
+   "doi": "10.1038/35079590",
+   "title": "Sexual selection and the maintenance of sexual reproduction.",
+   "authors": "Agrawal",
+   "journal": "Nature",
+   "year": 2001,
+   "review": false
+  },
+  {
+   "pmid": "34363901",
+   "doi": "10.1016/j.ijrobp.2021.07.1700",
+   "pmc": "PMC8688307",
+   "title": "An Overview of Phase 2 Clinical Trial Designs.",
+   "authors": "Torres-Saavedra et al.",
+   "journal": "Int J Radiat Oncol Biol Phys",
+   "year": 2022,
+   "review": true
   }
  ]
 }

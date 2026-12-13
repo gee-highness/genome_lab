@@ -49,4 +49,4 @@ Legend: [x] done and verified · [ ] to do · [owner] needs the owner's accounts
 - [ ] siSwati glossary and interface ([owner] native-speaker review)
 - [x] Low-end, classroom and kiosk modes; PWA; offline install guide. [ ] Android APK (workflow unverified); signed installers [owner]
 - [ ] Learning Passport package (TODO E9) [owner] MoET contact
-- [x] Offline snapshot: 333 files, 2.6 MB (structures, cancer, drugs, ClinVar, species trees); Evidence pack 2026.12.3 (44 references, trials snapshot)
+- [x] Offline snapshot: 333 files, 2.6 MB (structures, cancer, drugs, ClinVar, species trees); Evidence pack 2026.12.4 (49 references, trials snapshot)

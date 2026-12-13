@@ -6,7 +6,7 @@ Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs t
 ## Audit summary (what exists today)
 - Rust workspace: genome-core (22 teaching modules), genome-data (7 live sources, offline cache and bundled snapshot, Evidence pack), genome-api (JSON gateway), genome-wasm, genome-cli. Tests, clippy and fmt pass locally.
 - Desktop app (Tauri v2): Gene lab, Learn (26 lessons, 75 questions, 11 NSC-style exam questions, syllabus picker incl. South Africa), Inheritance (Cross lab), Labs (18), Evolution, Cancer, Medicine (variants, drugs, trials explorer), Data (offline, evidence pack, export).
-- Offline: disk cache + bundled snapshot (333 files, 2.6 MB), Tree-lab sequences bundled, Evidence pack 2026.12.3 (44 PubMed refs for 21 lessons, trials for 13 conditions). Verified in the real app with the network cut.
+- Offline: disk cache + bundled snapshot (333 files, 2.6 MB), Tree-lab sequences bundled, Evidence pack 2026.12.4 (49 PubMed refs for 25 lessons, trials for 13 conditions). Verified in the real app with the network cut.
 - Website `site/` has the old demo only (no labs, lessons or trials). README, DATA_MANIFEST and BUILD_STATUS are out of date. A stale duplicate `data/offline/` sits at the repo root.
 - CI runs only on `main` pushes and pull requests, so `build/full` has never been run on Windows, macOS or Linux CI.
 
@@ -40,7 +40,7 @@ Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs t
 
 ## D. Learning layer
 - [ ] D1 Gr 10 to 11 and primary/senior-phase content once CAPS documents are provided [blocked: needs official CAPS PDFs]
-- [~] D2 Lesson references for the 5 newest lessons: PubMed keyword searches returned off-topic hits (textbook topics); needs hand-picked PMIDs, not guessed
+- [~] D2 Hand-picked, PubMed-verified references added for kids, cells, sexrepro and trials (pack 2026.12.4); the chi-square lesson (unigen) still has none, as no suitable article was found
 - [x] D3 Exam practice: timed mode and "build a paper" (random questions up to N marks)
 - [x] D4 NSC-style bank: 25 questions, 162 marks (Gr 12 genetics, meiosis, evolution, DNA, skills)
 - [x] D5 Investigation planner (Paper 3/4 and SBA skills): hypothesis, variables, table, graph, conclusion; saved locally
@@ -84,6 +84,6 @@ Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs t
 - [x] G5 Organism packs lab: 26 organisms in 5 groups (approximate sizes, linked to NCBI)
 - [x] L1 Cell model lab (PAH, LCT, HBB, CFTR), L2 where genes work (10 genes, textbook level), L3 environment factors (diet, milk, oxygen, malaria selection); tested by scripts/test_cell_model.mjs
 - [x] L4 Population scenarios lab (moth, lactase, bottleneck, founder, migration, custom); L5 nine medicine concept cards
-- [~] P1 Age bands (5-7 to researcher) filter the labs, with plain-words intros for the youngest bands; P3 three challenge games done; P4 read-aloud (device voices) done, more languages need native speakers; [owner] P2 curricula verified with teachers
+- [~] P1 Age bands (5-7 to researcher) filter the labs, with plain-words intros for 13 labs for the youngest bands; P3 three challenge games done; P4 read-aloud (device voices) done, more languages need native speakers; [owner] P2 curricula verified with teachers
 - [~] R1 Import own FASTA/VCF done (Your own sequences lab: ORFs, library matching, VCF summary and gene hits); R2 `genome-cli batch` (JSON lines) done; R3 structure tools still to do; R4 plugins done as declarative content packs (never run code)
 - [ ] Mobile app, signed installers, content-pack auto-update

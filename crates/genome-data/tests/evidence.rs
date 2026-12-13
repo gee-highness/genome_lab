@@ -14,7 +14,7 @@ fn bundled_pack_verifies_and_has_refs() {
         .iter()
         .map(|r| r["pmid"].as_str().unwrap())
         .collect();
-    assert_eq!(refs["lessons"].as_object().unwrap().len(), 21);
+    assert_eq!(refs["lessons"].as_object().unwrap().len(), 25);
     for (lesson, list) in refs["lessons"].as_object().unwrap() {
         assert!(
             !list.as_array().unwrap().is_empty(),
