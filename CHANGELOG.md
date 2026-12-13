@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+- Protein changes lab (R3): scores an amino-acid swap offline; optional online ESMFold contact-map comparison.
+- Gene family tree for any gene (G4): online, from Ensembl gene trees.
+- Content packs: optional update check against `pack-index.json`.
+- Desktop app CSP now also allows rest.ensembl.org, api.esmatlas.com and gee-highness.github.io (used only by these optional online steps).
+
 ## Unreleased (branch build/full)
 - Offline first: disk cache, 333-file bundled snapshot, offline switch, Evidence pack (44 references, trials snapshot)
 - 24 labs (karyotype, genome map, Variant to Fix, pharmacogenomics, counselling cases, investigation planner added), Learn tab with 26 lessons / 78 questions across syllabuses incl. South Africa CAPS/IEB/NSC practice

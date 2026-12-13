@@ -14,6 +14,15 @@ cp crates/genome-data/data/genes.json "$OUT/genes.json"
 cp crates/genome-data/data/evidence/pack.json "$OUT/evidence-pack.json"
 cp apps/desktop/src-tauri/icons/128x128.png "$OUT/icon-128.png"
 cp apps/desktop/src-tauri/icons/512x512.png "$OUT/icon-512.png"
+# list of downloadable content packs (the optional update check in the Content packs lab reads this)
+python3 - "$OUT" <<'P'
+import sys,json,glob,os
+out=sys.argv[1]; packs=[]
+for f in sorted(glob.glob(out+'/pack-*.json')):
+    d=json.load(open(f,encoding='utf-8'))
+    if d.get('format')==1: packs.append({'name':d.get('name'),'version':d.get('version'),'file':os.path.basename(f),'bytes':os.path.getsize(f)})
+json.dump({'format':1,'packs':packs},open(out+'/pack-index.json','w'),indent=1)
+P
 # shim first, then manifest link
 python3 - "$OUT/index.html" <<'P'
 import sys,re

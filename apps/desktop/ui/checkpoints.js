@@ -35,7 +35,9 @@
     popscenarios: [['Migration between populations tends to', ['make allele frequencies more alike', 'make them more different', 'stop evolution', 'delete genes']], ['A population bottleneck', ['cuts population size and increases drift', 'adds new alleles', 'increases diversity', 'is the same as selection']]],
     medconcepts: [['A positive screening result usually means', ['a higher chance, so more testing is needed', 'a certain diagnosis', 'nothing at all', 'a treatment']], ['A polygenic score', ['shifts a chance but does not decide the outcome', 'is a diagnosis', 'predicts everything', 'is one gene']]],
     challenges: [['Which of these is a stop codon?', ['UAA', 'AUG', 'GCU', 'UUU']], ['The start codon AUG codes for', ['methionine', 'valine', 'stop', 'glycine']]],
-    packs: [['A checksum on a content pack helps detect', ['a damaged or changed file', 'a wrong answer', 'a slow computer', 'a gene change']], ['A Genome Lab content pack can add', ['reading labs (text), never code', 'any program', 'new viruses', 'device settings']]]
+    packs: [['A checksum on a content pack helps detect', ['a damaged or changed file', 'a wrong answer', 'a slow computer', 'a gene change']], ['A Genome Lab content pack can add', ['reading labs (text), never code', 'any program', 'new viruses', 'device settings']]],
+    proteinchange: [['Swapping a small amino acid for a much bigger one in a tightly packed place is', ['more likely to matter', 'never a problem', 'always harmless', 'the same as no change']], ['If almost every species has the same amino acid at a position, the position is', ['conserved, so a change is more likely to matter', 'unimportant', 'always mutated', 'only found in humans']]],
+    genetree: [['Genes with the same job in different species that come from a common ancestor are called', ['orthologues', 'paralogues only', 'viruses', 'chromosomes']], ['A gene copied inside one species creates', ['paralogues', 'orthologues only', 'a new species', 'a protein']]]
   };
   root.GL_CHECKPOINTS = Q; if (typeof module !== 'undefined') module.exports = Q;
 })(typeof window !== 'undefined' ? window : globalThis);

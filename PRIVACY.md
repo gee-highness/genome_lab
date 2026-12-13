@@ -10,3 +10,5 @@ Genome Lab collects nothing about you. There are no accounts, no analytics, no a
 - **Not medical advice.** Genome Lab never analyses your own DNA and gives no diagnosis.
 
 Questions: open an issue on the repository.
+
+- **Optional online steps (all off until you press a button):** the gene family tree sends the gene symbol and ticked species to rest.ensembl.org; the protein structure step sends a protein sequence (at most 400 amino acids) to api.esmatlas.com; the pack update check fetches a public list from the address shown. Nothing identifies you, and nothing is sent without a button press. Do not paste a real person's sequence.
