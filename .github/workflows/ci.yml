@@ -40,6 +40,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: node --experimental-vm-modules scripts/check_js.mjs
+      - run: node scripts/test_cell_model.mjs
   web:
     runs-on: ubuntu-latest
     steps:

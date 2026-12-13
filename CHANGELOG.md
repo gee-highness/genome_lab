@@ -6,6 +6,7 @@
 - Trials explorer (ClinicalTrials.gov snapshot), references per lesson (PubMed)
 - Installable offline web app, teacher tools, SCORM/xAPI, Python package, display modes, axe-core clean
 - Languages: English, Spanish, French, Portuguese labels
+- Cell model lab (PAH, LCT, HBB, CFTR: gene change to pathway, diet, oxygen, malaria selection, treatment idea) and "Where a gene works" lab
 - Docs: TODO.md tracker, privacy, translating guide, data manifest refresh
 
 ## 0.0.1 (planned)
