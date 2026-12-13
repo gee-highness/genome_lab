@@ -5,6 +5,7 @@ Genome Lab collects nothing about you. There are no accounts, no analytics, no a
 - **Stays on your device:** your settings, lesson progress and exam scores (browser/app local storage) and the cache of downloaded public data. Nothing is uploaded. Export or delete them from the app (Data tab, Learn tab).
 - **When online (optional):** the app fetches public reference data (Ensembl, UniProt, AlphaFold, ESMFold, cBioPortal, ChEMBL, ClinVar) only when you ask. The request contains the gene or sequence you chose, and your IP address is visible to that service as for any web request. Turn on **Offline mode** to send nothing.
 - **Sequences:** only amino-acid sequences you choose to fold are sent to ESMFold (Meta). Do not enter anything about a real person: the app is for public data and fictional profiles.
+- **Family mode:** the app records, on the device only, the active minutes per lab, how often a lab is opened, and marks from lessons, exams, lab checkpoints and games, so a learner and a parent can see progress. Learners see the same report. A parent on another device sees it only if someone exports a report file and sends it. Pause or delete it any time (Family tab, Parent view, Settings). Nothing typed or loaded into a lab is recorded.
 - **Children:** no personal data is asked for. Teachers: progress files are created by the learner and shared by the learner.
 - **Not medical advice.** Genome Lab never analyses your own DNA and gives no diagnosis.
 
