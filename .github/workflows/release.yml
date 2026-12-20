@@ -29,5 +29,5 @@ jobs:
           projectPath: apps/desktop
           tagName: ${{ github.ref_name }}
           releaseName: "Genome Lab ${{ github.ref_name }}"
-          releaseDraft: true
+          releaseDraft: false
           args: ${{ matrix.args }}

@@ -90,6 +90,7 @@
     const lb = button('My progress', () => { view = 'learner'; draw(); }), pb = button('Parent view', () => { view = 'parent'; draw(); });
     lb.setAttribute('aria-pressed', String(view === 'learner')); pb.setAttribute('aria-pressed', String(view === 'parent'));
     const body = h('div'); pane.append(h('div', { class: 'row fam-tabs', role: 'group', 'aria-label': 'View' }, lb, pb), body); (view === 'learner' ? learner : parent)(body);
+    if (window.GL_PROMO) body.append(GL_PROMO.card(view));
   }
   window.GL_FAMILY_UI = { draw };
 })();

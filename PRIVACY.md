@@ -12,3 +12,6 @@ Genome Lab collects nothing about you. There are no accounts, no analytics, no a
 Questions: open an issue on the repository.
 
 - **Optional online steps (all off until you press a button):** the gene family tree sends the gene symbol and ticked species to rest.ensembl.org; the protein structure step sends a protein sequence (at most 400 amino acids) to api.esmatlas.com; the pack update check fetches a public list from the address shown. Nothing identifies you, and nothing is sent without a button press. Do not paste a real person's sequence.
+
+## GSS LMS note and downloads
+A small footer line and a Family-tab card mention GSS LMS (https://gss-lms.vercel.app/demo). They are plain links: nothing is sent unless you tap one, and the app records nothing about it. The link carries only a source tag (`src=genomelab`) and a role. Inside an LMS (`?scorm=1`) the note is hidden. The website download table asks the public GitHub API for the latest release when the page opens.

@@ -222,7 +222,7 @@ footer{padding:36px 0 56px;border-top:1px solid var(--line);color:var(--muted);f
     <div class="row" data-os="ios"><span class="os">iPhone &amp; iPad</span><span class="fmt">App Store · TestFlight</span><span class="badge">Planned</span></div>
     <div class="row" data-os="web"><span class="os">Web</span><span class="fmt">Installable app, works offline</span><span class="badge">Planned</span></div>
   </div>
-  <p class="note">First release is "Genome Lite": explore, plus a one-gene playground, on desktop and web. More platforms and labs follow.</p>
+  <p class="note">All release files are listed here as soon as a version is published. First release is "Genome Lite": explore, plus a one-gene playground, on desktop and web. More platforms and labs follow.</p>
 </section>
 
 <section id="contribute">
@@ -419,6 +419,25 @@ if(row){row.classList.add('you');var s=row.querySelector('.os');s.insertAdjacent
   btn.onclick = function(){ setLang(lang === 'es' ? 'en' : 'es'); };
   var saved = null; try { saved = localStorage.getItem('gl-lang'); } catch (e) {}
   if (saved === 'es') setLang('es');
+})();
+</script>
+<script>
+/* Fills the download rows from the latest published GitHub release. Until one exists the rows stay "Planned". */
+(function(){
+  var R='gee-highness/genome_lab', map=[['win',/\.(msi|exe)$/i],['mac',/\.(dmg|app\.tar\.gz)$/i],['linux',/\.(appimage|deb|rpm)$/i],['android',/\.apk$/i]];
+  fetch('https://api.github.com/repos/'+R+'/releases/latest',{headers:{Accept:'application/vnd.github+json'}}).then(function(r){return r.ok?r.json():null}).then(function(rel){
+    if(!rel||!rel.assets||!rel.assets.length)return;
+    map.forEach(function(m){
+      var row=document.querySelector('#dl .row[data-os="'+m[0]+'"]'); if(!row)return;
+      var as=rel.assets.filter(function(a){return m[1].test(a.name)}); if(!as.length)return;
+      var fmt=row.querySelector('.fmt'); fmt.textContent='';
+      as.forEach(function(a,i){var l=document.createElement('a');l.href=a.browser_download_url;l.textContent=a.name+' ('+(a.size/1048576).toFixed(1)+' MB)';l.rel='noopener';if(i)fmt.append(' \u00b7 ');fmt.append(l)});
+      var b=row.querySelector('.badge'); b.textContent=rel.tag_name;
+    });
+    var n=document.querySelector('#download .note'); if(n){n.textContent='';var l=document.createElement('a');l.href=rel.html_url;l.textContent='All files for '+rel.tag_name+' (checksums and notes)';n.append(l)}
+  }).catch(function(){});
+  var web=document.querySelector('#dl .row[data-os="web"]');
+  if(web){web.querySelector('.fmt').innerHTML='<a href="app/index.html">Open the app</a> \u00b7 installable from your browser menu';web.querySelector('.badge').textContent='Available'}
 })();
 </script>
 </body>
