@@ -6,7 +6,7 @@ type: software
 license: Apache-2.0
 version: 0.0.1
 date-released: "2026-12-09"
-repository-code: "https://github.com/gee-highness/genome_lab"
+repository-code: "https://github.com/gee-highness/gss-labs"
 keywords: [genomics, education, biology, offline, open-source, evolution, genetics]
 authors:
   - name: "Genome Lab contributors"

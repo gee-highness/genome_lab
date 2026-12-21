@@ -16,5 +16,5 @@ apps:
 parts:
   genome-lab:
     plugin: dump
-    source: https://github.com/gee-highness/genome_lab/releases/download/v0.1.0/genome-lab_0.1.0_amd64.deb
+    source: https://github.com/gee-highness/gss-labs/releases/download/v0.1.0/genome-lab_0.1.0_amd64.deb
     source-type: deb

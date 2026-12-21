@@ -118,12 +118,12 @@ footer{padding:36px 0 56px;border-top:1px solid var(--line);color:var(--muted);f
 
 <header class="hero" id="top">
   <div>
-    <p class="eyebrow">Open-source genome sandbox</p>
+    <p class="eyebrow">GSS Labs · Open-source genome sandbox</p>
     <h1 style="margin-top:12px">Change a genome. Watch what happens.</h1>
     <p class="lead">Load real genomes, edit a single letter or a whole environment, and follow the effect from DNA to protein to cell to body to population. Easy enough for a five-year-old to poke at. Deep enough for a lab to export results from.</p>
     <div class="cta">
       <a class="btn primary" href="#download" id="heroDl">Download Genome Lab</a>
-      <a class="btn" href="https://github.com/gee-highness/genome_lab">View the code on GitHub</a>
+      <a class="btn" href="https://github.com/gee-highness/gss-labs">View the code on GitHub</a>
     </div>
     <p class="note">Free and open source under Apache-2.0. Windows, macOS, Linux, Android, iOS and the web. Early development: installers are not released yet.</p>
   </div>
@@ -244,9 +244,9 @@ footer{padding:36px 0 56px;border-top:1px solid var(--line);color:var(--muted);f
     <div class="card"><h3>Review the science</h3><p>Biologists and clinicians are invited to check wording and evidence labels.</p></div>
     <div class="card"><h3>Translate and test</h3><p>Help make it work in more languages, on more devices, for more people.</p></div>
   </div>
-  <div class="code">git clone https://github.com/gee-highness/genome_lab
-cd genome_lab</div>
-  <div class="cta"><a class="btn primary" href="https://github.com/gee-highness/genome_lab">Open the repository</a><a class="btn" href="https://github.com/gee-highness/genome_lab/blob/main/LICENSE">Apache-2.0 licence</a></div>
+  <div class="code">git clone https://github.com/gee-highness/gss-labs
+cd gss-labs</div>
+  <div class="cta"><a class="btn primary" href="https://github.com/gee-highness/gss-labs">Open the repository</a><a class="btn" href="https://github.com/gee-highness/gss-labs/blob/main/LICENSE">Apache-2.0 licence</a></div>
 </section>
 
 <section id="roadmap">
@@ -267,7 +267,7 @@ cd genome_lab</div>
 </section>
 
 <footer>
-  <span>Genome Lab · Apache-2.0</span>
+  <span>Genome Lab is part of <a href="https://gee-highness.github.io/gss-labs/">GSS Labs</a> by G Solutions Squared · Apache-2.0</span>
   <span>Data credited from NCBI, Ensembl, UniProt, AlphaFold DB, gnomAD, ClinVar, GTEx, Human Protein Atlas and others. Full list in the repository.</span>
 </footer>
 </div>
@@ -433,7 +433,7 @@ if(row){row.classList.add('you');var s=row.querySelector('.os');s.insertAdjacent
 <script>
 /* Fills the download rows from the latest published GitHub release. Until one exists the rows stay "Planned". */
 (function(){
-  var R='gee-highness/genome_lab', map=[['win',/\.(msi|exe)$/i],['mac',/\.(dmg|app\.tar\.gz)$/i],['linux',/\.(appimage|deb|rpm)$/i],['android',/\.apk$/i]];
+  var R='gee-highness/gss-labs', map=[['win',/\.(msi|exe)$/i],['mac',/\.(dmg|app\.tar\.gz)$/i],['linux',/\.(appimage|deb|rpm)$/i],['android',/\.apk$/i]];
   function fill(tag,url,files,root){root=root||'#dl';
     map.forEach(function(m){
       var row=document.querySelector(root+' .row[data-os="'+m[0]+'"]'); if(!row)return;

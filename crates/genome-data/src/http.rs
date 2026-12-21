@@ -126,7 +126,7 @@ fn cached(
 fn agent(timeout: Duration) -> ureq::Agent {
     ureq::Agent::config_builder()
         .timeout_global(Some(timeout))
-        .user_agent("genome-lab (https://github.com/gee-highness/genome_lab)")
+        .user_agent("genome-lab (https://github.com/gee-highness/gss-labs)")
         .http_status_as_error(false)
         .build()
         .into()

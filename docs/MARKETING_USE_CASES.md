@@ -88,8 +88,8 @@ Add a mutation process by implementing one small interface; tests and a guide ar
 - No lab protocols, synthesis-ready sequences or ordering exports will ever be offered (see SECURITY.md and the safety plan).
 
 ## 8. Proof points you can use today
-- Website with in-browser demo: https://gee-highness.github.io/genome_lab/
-- Public code: https://github.com/gee-highness/genome_lab (Apache-2.0)
+- Website with in-browser demo: https://gee-highness.github.io/gss-labs/
+- Public code: https://github.com/gee-highness/gss-labs (Apache-2.0)
 - Tests on Windows, macOS and Linux in CI; every bundled gene verified against UniProt.
 
 ## 9. Data credits to show wherever data appears

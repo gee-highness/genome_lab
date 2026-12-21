@@ -13,3 +13,6 @@ The desktop shell's Content-Security-Policy allows `unsafe-eval` because the bun
 ## Linux store manifests
 Drafts live in `packaging/flatpak/` and `packaging/snap/`. Both consume the `.deb` from the first tagged release:
 fill in the URL and sha256, then submit to Flathub / the Snap Store. They are untested until a release exists.
+
+## Repository name
+This repository is `gss-labs` (renamed from `genome_lab`). It is the public home for GSS Labs: the Genome Lab source, and the downloads for both Genome Lab (tags `v*`) and Geography Lab (tags `geo-v*`, copied from the private gss-lms build). The website is https://gee-highness.github.io/gss-labs/. After renaming, anyone who installed the web app from the old address must reinstall it from the new one.

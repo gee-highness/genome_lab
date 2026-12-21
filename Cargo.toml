@@ -7,7 +7,7 @@ members = ["crates/genome-core", "crates/genome-data", "crates/genome-cli", "cra
 version = "0.0.1"
 edition = "2021"
 license = "Apache-2.0"
-repository = "https://github.com/gee-highness/genome_lab"
+repository = "https://github.com/gee-highness/gss-labs"
 
 [profile.release]
 opt-level = "s"
