@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 concurrency: { group: pages, cancel-in-progress: true }
@@ -19,6 +20,18 @@ jobs:
         with: { targets: wasm32-unknown-unknown }
       - run: |
           ./scripts/build_web.sh
+      - name: Put the latest release files on the site
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          mkdir -p site/downloads
+          if gh release download --latest -D site/downloads -R "$GITHUB_REPOSITORY" 2>/dev/null; then
+            python3 - <<'P'
+          import json,os,subprocess
+          tag=subprocess.run(['gh','release','view','-R','gee-highness/genome_lab','--json','tagName','-q','.tagName'],capture_output=True,text=True).stdout.strip()
+          fs=[{'name':f,'size':os.path.getsize('site/downloads/'+f)} for f in sorted(os.listdir('site/downloads')) if f!='manifest.json']
+          json.dump({'tag':tag,'files':fs},open('site/downloads/manifest.json','w'))
+          P
+          fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: { path: site }

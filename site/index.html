@@ -6,6 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="Genome Lab is an open-source sandbox for genomes: change DNA, apply real-world mutation processes and watch the effect on proteins and populations.">
 <title>Genome Lab</title>
+<link rel="icon" href="img/icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 /* Concept: a lab bench at night. The four DNA bases (A C G T) are the only accent colours, used as data marks. */
@@ -425,17 +426,24 @@ if(row){row.classList.add('you');var s=row.querySelector('.os');s.insertAdjacent
 /* Fills the download rows from the latest published GitHub release. Until one exists the rows stay "Planned". */
 (function(){
   var R='gee-highness/genome_lab', map=[['win',/\.(msi|exe)$/i],['mac',/\.(dmg|app\.tar\.gz)$/i],['linux',/\.(appimage|deb|rpm)$/i],['android',/\.apk$/i]];
-  fetch('https://api.github.com/repos/'+R+'/releases/latest',{headers:{Accept:'application/vnd.github+json'}}).then(function(r){return r.ok?r.json():null}).then(function(rel){
-    if(!rel||!rel.assets||!rel.assets.length)return;
+  function fill(tag,url,files){
     map.forEach(function(m){
       var row=document.querySelector('#dl .row[data-os="'+m[0]+'"]'); if(!row)return;
-      var as=rel.assets.filter(function(a){return m[1].test(a.name)}); if(!as.length)return;
+      var as=files.filter(function(a){return m[1].test(a.name)}); if(!as.length)return;
       var fmt=row.querySelector('.fmt'); fmt.textContent='';
-      as.forEach(function(a,i){var l=document.createElement('a');l.href=a.browser_download_url;l.textContent=a.name+' ('+(a.size/1048576).toFixed(1)+' MB)';l.rel='noopener';if(i)fmt.append(' \u00b7 ');fmt.append(l)});
-      var b=row.querySelector('.badge'); b.textContent=rel.tag_name;
+      as.forEach(function(a,i){var l=document.createElement('a');l.href=a.url;l.textContent=a.name+' ('+(a.size/1048576).toFixed(1)+' MB)';l.rel='noopener';if(i)fmt.append(' \u00b7 ');fmt.append(l)});
+      row.querySelector('.badge').textContent=tag;
     });
-    var n=document.querySelector('#download .note'); if(n){n.textContent='';var l=document.createElement('a');l.href=rel.html_url;l.textContent='All files for '+rel.tag_name+' (checksums and notes)';n.append(l)}
-  }).catch(function(){});
+    var n=document.querySelector('#download .note'); if(n){n.textContent='';var l=document.createElement('a');l.href=url;l.textContent='All files for '+tag+' (notes and checksums)';n.append(l)}
+  }
+  /* Files hosted on this site first (downloads/manifest.json), then the GitHub release as a fallback. */
+  fetch('downloads/manifest.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(m){
+    fill(m.tag,'https://github.com/'+R+'/releases/tag/'+m.tag,m.files.map(function(f){return{name:f.name,size:f.size,url:'downloads/'+encodeURIComponent(f.name)}}));
+  }).catch(function(){
+    fetch('https://api.github.com/repos/'+R+'/releases/latest').then(function(r){return r.ok?r.json():null}).then(function(rel){
+      if(rel&&rel.assets&&rel.assets.length)fill(rel.tag_name,rel.html_url,rel.assets.map(function(a){return{name:a.name,size:a.size,url:a.browser_download_url}}));
+    }).catch(function(){});
+  });
   var web=document.querySelector('#dl .row[data-os="web"]');
   if(web){web.querySelector('.fmt').innerHTML='<a href="app/index.html">Open the app</a> \u00b7 installable from your browser menu';web.querySelector('.badge').textContent='Available'}
 })();
