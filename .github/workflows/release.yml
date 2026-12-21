@@ -61,6 +61,7 @@ jobs:
           releaseDraft: false
           args: ${{ matrix.args }} ${{ env.TAURI_SIGN_ARGS }}
       - uses: actions/upload-artifact@v4
+        continue-on-error: true # artifact storage can be full; tag builds publish to the release anyway
         with:
           name: genome-lab-${{ runner.os }}
           path: |
@@ -80,6 +81,7 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
       - uses: android-actions/setup-android@v3
+        with: { cmdline-tools-version: 11076708, packages: "" }
       - run: sdkmanager "ndk;27.0.12077973" "platforms;android-34" "build-tools;34.0.0"
       - uses: dtolnay/rust-toolchain@stable
         with: { targets: "aarch64-linux-android,armv7-linux-androideabi,i686-linux-android,x86_64-linux-android" }
@@ -106,6 +108,7 @@ jobs:
             cp "$(find gen/android -name '*.apk' | head -1)" "$GITHUB_WORKSPACE/Genome-Lab-android.apk"
           fi
       - uses: actions/upload-artifact@v4
+        continue-on-error: true # artifact storage can be full; tag builds publish to the release anyway
         with: { name: genome-lab-android, path: Genome-Lab-android.apk }
       - if: startsWith(github.ref, 'refs/tags/')
         run: gh release upload "${{ github.ref_name }}" Genome-Lab-android.apk --clobber
