@@ -214,7 +214,7 @@ footer{padding:36px 0 56px;border-top:1px solid var(--line);color:var(--muted);f
 <section id="download">
   <p class="eyebrow">Download</p>
   <h2>One app, every platform</h2>
-  <p class="sub">Built from one shared core. Installers are signed and update themselves. Your system is highlighted below.</p>
+  <p class="sub">Built from one shared core. Installers are free to download. They are not code-signed yet, so Windows and macOS may warn about an unknown publisher.</p>
   <div class="dl" id="dl">
     <div class="row" data-os="win"><span class="os">Windows</span><span class="fmt">.msi · .exe · portable .zip · Microsoft Store · winget</span><span class="badge">Planned</span></div>
     <div class="row" data-os="mac"><span class="os">macOS</span><span class="fmt">.dmg (Apple Silicon + Intel) · Mac App Store · Homebrew</span><span class="badge">Planned</span></div>
@@ -222,6 +222,14 @@ footer{padding:36px 0 56px;border-top:1px solid var(--line);color:var(--muted);f
     <div class="row" data-os="android"><span class="os">Android</span><span class="fmt">Google Play · direct .apk</span><span class="badge">Planned</span></div>
     <div class="row" data-os="ios"><span class="os">iPhone &amp; iPad</span><span class="fmt">App Store · TestFlight</span><span class="badge">Planned</span></div>
     <div class="row" data-os="web"><span class="os">Web</span><span class="fmt">Installable app, works offline</span><span class="badge">Planned</span></div>
+  </div>
+  <h3 style="margin-top:34px">Geography Lab</h3>
+  <p class="sub">Our geography companion: 36 offline labs for Eswatini EGCSE/IGCSE and South Africa CAPS. Same platforms.</p>
+  <div class="dl" id="dlgeo">
+    <div class="row" data-os="win"><span class="os">Windows</span><span class="fmt">.msi · .exe</span><span class="badge">Planned</span></div>
+    <div class="row" data-os="mac"><span class="os">macOS</span><span class="fmt">.dmg</span><span class="badge">Planned</span></div>
+    <div class="row" data-os="linux"><span class="os">Linux</span><span class="fmt">.AppImage · .deb · .rpm</span><span class="badge">Planned</span></div>
+    <div class="row" data-os="android"><span class="os">Android</span><span class="fmt">.apk</span><span class="badge">Planned</span></div>
   </div>
   <p class="note">All release files are listed here as soon as a version is published. First release is "Genome Lite": explore, plus a one-gene playground, on desktop and web. More platforms and labs follow.</p>
 </section>
@@ -426,16 +434,19 @@ if(row){row.classList.add('you');var s=row.querySelector('.os');s.insertAdjacent
 /* Fills the download rows from the latest published GitHub release. Until one exists the rows stay "Planned". */
 (function(){
   var R='gee-highness/genome_lab', map=[['win',/\.(msi|exe)$/i],['mac',/\.(dmg|app\.tar\.gz)$/i],['linux',/\.(appimage|deb|rpm)$/i],['android',/\.apk$/i]];
-  function fill(tag,url,files){
+  function fill(tag,url,files,root){root=root||'#dl';
     map.forEach(function(m){
-      var row=document.querySelector('#dl .row[data-os="'+m[0]+'"]'); if(!row)return;
+      var row=document.querySelector(root+' .row[data-os="'+m[0]+'"]'); if(!row)return;
       var as=files.filter(function(a){return m[1].test(a.name)}); if(!as.length)return;
       var fmt=row.querySelector('.fmt'); fmt.textContent='';
       as.forEach(function(a,i){var l=document.createElement('a');l.href=a.url;l.textContent=a.name+' ('+(a.size/1048576).toFixed(1)+' MB)';l.rel='noopener';if(i)fmt.append(' \u00b7 ');fmt.append(l)});
       row.querySelector('.badge').textContent=tag;
     });
-    var n=document.querySelector('#download .note'); if(n){n.textContent='';var l=document.createElement('a');l.href=url;l.textContent='All files for '+tag+' (notes and checksums)';n.append(l)}
+    var n=document.querySelector('#download .note'); if(n&&url){n.textContent='';var l=document.createElement('a');l.href=url;l.textContent='All files for '+tag+' (notes and checksums)';n.append(l)}
   }
+  fetch('downloads/geo/manifest.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(m){
+    fill(m.tag,'',m.files.map(function(f){return{name:f.name,size:f.size,url:'downloads/geo/'+encodeURIComponent(f.name)}}),'#dlgeo');
+  }).catch(function(){});
   /* Files hosted on this site first (downloads/manifest.json), then the GitHub release as a fallback. */
   fetch('downloads/manifest.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(m){
     fill(m.tag,'https://github.com/'+R+'/releases/tag/'+m.tag,m.files.map(function(f){return{name:f.name,size:f.size,url:'downloads/'+encodeURIComponent(f.name)}}));

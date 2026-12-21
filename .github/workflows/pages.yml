@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
     paths: ["site/**", "crates/**", "apps/desktop/ui/**", "scripts/build_web.sh", ".github/workflows/pages.yml"]
+  release:
+    types: [published]
   workflow_dispatch:
 permissions:
   contents: read
@@ -23,15 +25,21 @@ jobs:
       - name: Put the latest release files on the site
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
+          # Genome Lab releases are tagged v*, Geography Lab releases geo-v*. Both are published in this public repository.
           mkdir -p site/downloads
-          if gh release download --latest -D site/downloads -R "$GITHUB_REPOSITORY" 2>/dev/null; then
-            python3 - <<'P'
-          import json,os,subprocess
-          tag=subprocess.run(['gh','release','view','-R','gee-highness/genome_lab','--json','tagName','-q','.tagName'],capture_output=True,text=True).stdout.strip()
-          fs=[{'name':f,'size':os.path.getsize('site/downloads/'+f)} for f in sorted(os.listdir('site/downloads')) if f!='manifest.json']
-          json.dump({'tag':tag,'files':fs},open('site/downloads/manifest.json','w'))
+          fetch() { # prefix, folder
+            TAG=$(gh release list -R "$GITHUB_REPOSITORY" --limit 50 --json tagName,isDraft -q "[.[]|select(.isDraft|not)|select(.tagName|startswith(\"$1\"))][0].tagName" || true)
+            [ -z "$TAG" ] && return 0
+            mkdir -p "$2"; gh release download "$TAG" -D "$2" -R "$GITHUB_REPOSITORY"
+            python3 - "$TAG" "$2" <<'P'
+          import json,os,sys
+          tag,d=sys.argv[1],sys.argv[2]
+          fs=[{'name':f,'size':os.path.getsize(d+'/'+f)} for f in sorted(os.listdir(d)) if os.path.isfile(d+'/'+f) and f!='manifest.json']
+          json.dump({'tag':tag,'files':fs},open(d+'/manifest.json','w'))
           P
-          fi
+          }
+          fetch "v" site/downloads
+          fetch "geo-v" site/downloads/geo
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: { path: site }
