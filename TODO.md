@@ -37,6 +37,8 @@ Plan and topic-by-topic list: `docs/COVERAGE_PLAN.md`. Update this section whene
 - [ ] A biology and a geography teacher check the topic ratings [owner]
 
 ### Waiting on the owner
+- [x] Self-review of biology and geography questions, lessons and biology lab text (not a teacher review)
+- [x] Design check of the 39 new biology labs: 320px dark, 1280px light, blank and extreme values
 - [ ] Confirm the report address `gssolutions@gmail.com` is ours
 - [ ] Say yes to merging the working branch into main
 - [ ] Sync the `gsolutionssquared/gss-lms` fork so the live site updates
