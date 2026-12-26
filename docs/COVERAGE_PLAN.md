@@ -78,7 +78,7 @@ In EGCSE Biology, half the teaching time is Section II (how the body and plants 
 
 ### Faults found on the way
 
-Since the figures below: magnification, movement in and out of cells and photosynthesis labs were added.
+Since the figures below: EGCSE biology is complete at topic level (52 labs, a lesson for every topic), not yet checked by a teacher. CAPS ratings have not been re-judged.
 
 Faults 1 to 4 are fixed: syllabus and grade replaced the age levels, and the site wording is corrected.
 

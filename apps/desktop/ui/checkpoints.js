@@ -43,7 +43,16 @@
     photosynthesis: [['In dim light, adding more carbon dioxide will mostly', ['change little, because light is limiting', 'double the rate', 'stop photosynthesis', 'break down chlorophyll']], ['The products of photosynthesis are', ['glucose and oxygen', 'carbon dioxide and water', 'protein and nitrogen', 'oxygen and water']]],
     transpiration: [['Water uptake is fastest when the air is', ['warm, dry and moving', 'cold and still', 'humid and dark', 'full of water vapour']], ['Water travels up a plant in the', ['xylem', 'phloem', 'stomata', 'cuticle']]],
     diet: [['The test for starch uses', ['iodine solution', 'Benedict’s solution', 'biuret reagent', 'ethanol']], ['Most digested food is absorbed in the', ['small intestine', 'stomach', 'mouth', 'large intestine']]],
-    respiration: [['Anaerobic respiration in muscles makes', ['lactic acid', 'alcohol', 'oxygen', 'starch']], ['Gas exchange happens in the', ['alveoli', 'trachea', 'diaphragm', 'ribs']]]
+    respiration: [['Anaerobic respiration in muscles makes', ['lactic acid', 'alcohol', 'oxygen', 'starch']], ['Gas exchange happens in the', ['alveoli', 'trachea', 'diaphragm', 'ribs']]],
+    cellbasics: [['Which is in a plant cell but not an animal cell?', ['cell wall', 'nucleus', 'mitochondria', 'cell membrane']], ['A group of similar cells working together is', ['a tissue', 'an organ', 'a system', 'an organism']]],
+    classify: [['A key that offers two choices at each step is called', ['dichotomous', 'binomial', 'genetic', 'random']], ['In Panthera leo, the first word is the', ['genus', 'species', 'kingdom', 'family']]],
+    heart: [['Which side of the heart pumps blood round the body?', ['left', 'right', 'both equally', 'neither']], ['Which vessel is one cell thick?', ['capillary', 'artery', 'vein', 'aorta']]],
+    kidney: [['In a healthy person the urine contains', ['urea but no glucose', 'glucose and protein', 'only water', 'blood cells']], ['On a hot day with little to drink, urine is', ['less and darker', 'more and paler', 'unchanged', 'full of glucose']]],
+    control: [['Which hormone lowers blood glucose?', ['insulin', 'glucagon', 'adrenaline', 'oestrogen']], ['In a reflex arc the message goes from the receptor along the', ['sensory neurone', 'motor neurone', 'muscle', 'effector']]],
+    tropism: [['A shoot bends to light because auxin gathers on the', ['shaded side', 'lit side', 'roots only', 'leaves']], ['Roots growing downwards show', ['positive gravitropism', 'positive phototropism', 'transpiration', 'negative gravitropism']]],
+    reproduction: [['Ovulation in a 28-day cycle is usually about day', ['14', '1', '5', '27']], ['Which method lowers the risk of HIV?', ['condom', 'the pill', 'implant', 'coil']]],
+    foodweb: [['Energy enters most food chains through', ['producers', 'decomposers', 'top predators', 'soil']], ['Nitrates are taken into plants by the', ['roots', 'stomata', 'flowers', 'phloem']]],
+    pollution: [['In eutrophication, fish die mainly because of', ['low oxygen', 'too much light', 'cold water', 'too much oxygen']], ['Quadrats should be placed', ['at random', 'where plants are thickest', 'only in shade', 'on the path']]]
   };
   root.GL_CHECKPOINTS = Q; if (typeof module !== 'undefined') module.exports = Q;
 })(typeof window !== 'undefined' ? window : globalThis);

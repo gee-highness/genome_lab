@@ -3,6 +3,7 @@
 ## Unreleased
 - New EGCSE labs: magnification, diffusion and osmosis, photosynthesis, each with a lesson and questions (40 labs).
 - New EGCSE labs: transpiration, diet and digestion, respiration (43 labs).
+- New labs: cells, classification, heart, kidneys, coordination, plant responses, reproduction, food chains, pollution (52 labs). Every EGCSE biology topic now has a lab.
 - Choose your syllabus and grade (CAPS, IEB or EGCSE): see your topics, which the app covers, and progress by topic in Family.
 - Age levels are replaced by the grade choice.
 - New design for both labs (`docs/DESIGN.md`): searchable lab catalogue, progress strip, bottom navigation on phones, readable self-hosted fonts, light and dark themes.
