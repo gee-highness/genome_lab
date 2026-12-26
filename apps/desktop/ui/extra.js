@@ -18,27 +18,27 @@ const nums = str => String(str).split(/[,\s]+/).filter(Boolean).map(Number);
 
 function showTab(name) {
   for (const p of document.querySelectorAll('[data-pane]')) p.hidden = p.dataset.pane !== name;
-  for (const b of document.querySelectorAll('#tabs button')) b.setAttribute('aria-selected', String(b.dataset.tab === name));
+  for (const b of document.querySelectorAll('[role=tab][data-tab]')) b.setAttribute('aria-selected', String(b.dataset.tab === name));
   if (name === 'cancer') loadStudies();
   if (name === 'med') { const g = genes[$('gene').selectedIndex]; if (g) { $('v-gene').value = g.symbol; if (g.uniprot) $('d-acc').value = g.uniprot; } }
 }
 function setMode(m) {
-  document.body.className = 'm-' + m; $('mode').value = m;
+  document.body.classList.remove('m-discover', 'm-explore', 'm-lab'); document.body.classList.add('m-' + m); $('mode').value = m;
   try { localStorage.setItem('gl-mode', m); } catch (e) {}
   $('modeinfo').firstChild.textContent = t('mi-' + m);
   const cur = document.querySelector('[data-pane]:not([hidden])');
   const bad = cur && ((m === 'discover' && !['lab', 'inherit', 'learn', 'family'].includes(cur.dataset.pane)) || (m === 'explore' && cur.dataset.pane === 'data'));
-  if (bad) showTab('lab');
+  if (bad) showTab('labs');
 }
 
 function popParams() {
-  const loci = Math.max(1, +$('p-loci').value), areas = +$('p-areas').value;
+  const loci = Math.max(1, KIT.num('p-loci')), areas = +$('p-areas').value;
   const fit = s => { const v = nums(s); while (v.length < loci) v.push(0); return v.slice(0, loci); };
   return {
-    size_per_area: +$('p-size').value, areas, loci, initial_freq: +$('p-p0').value,
+    size_per_area: KIT.num('p-size'), areas, loci, initial_freq: KIT.num('p-p0'),
     selection: areas === 1 ? [fit($('p-sel1').value)] : [fit($('p-sel1').value), fit($('p-sel2').value)],
-    recombination: +$('p-rec').value, mutation: +$('p-mut').value, migration: areas === 1 ? 0 : +$('p-mig').value,
-    generations: +$('p-gens').value, seed: +$('p-seed').value,
+    recombination: KIT.num('p-rec'), mutation: KIT.num('p-mut'), migration: areas === 1 ? 0 : KIT.num('p-mig'),
+    generations: KIT.num('p-gens'), seed: KIT.num('p-seed'),
   };
 }
 
@@ -53,7 +53,7 @@ async function runPop() {
   const out = $('p-out'); out.replaceChildren();
   try {
     const p = popParams(); const r = await invoke('population', { p }); lastPop = { params: p, result: r };
-    const c = $('p-chart'), x = c.getContext('2d'), W = c.width - 40, H = c.height - 34; axes(c, x, W, H, 1, t('p-gen'));
+    const c = $('p-chart'), x = KIT.ctx(c), W = c.width - 40, H = c.height - 34; axes(c, x, W, H, 1, t('p-gen'));
     const n = r.freq.length, legend = [];
     for (let a = 0; a < p.areas; a++) for (let j = 0; j < p.loci; j++) {
       x.strokeStyle = COLS[j % COLS.length]; x.lineWidth = 2; x.setLineDash(a ? [6, 4] : []); x.beginPath();
@@ -75,12 +75,12 @@ async function runPop() {
 async function runExp() {
   const out = $('x-out'); out.replaceChildren();
   try {
-    const control = popParams(), treatment = JSON.parse(JSON.stringify(control)), v = +$('x-val').value, k = $('x-vary').value;
+    const control = popParams(), treatment = JSON.parse(JSON.stringify(control)), v = KIT.num('x-val'), k = $('x-vary').value;
     if (k === 'sel1') treatment.selection[0][0] = v; else if (k === 'mig') treatment.migration = control.areas === 1 ? 0 : v;
     else if (k === 'size') treatment.size_per_area = Math.round(v); else if (k === 'rec') treatment.recombination = v; else treatment.mutation = v;
-    const req = { control, treatment, replicates: +$('x-reps').value, measure: $('x-measure').value, locus: 0, area: 0 };
+    const req = { control, treatment, replicates: KIT.num('x-reps'), measure: $('x-measure').value, locus: 0, area: 0 };
     const r = await invoke('experiment', { req }); lastExp = { request: req, result: r };
-    const c = $('x-chart'), x = c.getContext('2d'), W = c.width - 40, H = c.height - 34;
+    const c = $('x-chart'), x = KIT.ctx(c), W = c.width - 40, H = c.height - 34;
     const all = [...r.control.values, ...r.treatment.values], ymax = r.measure === 'fitness' ? Math.max(1.1, ...all) * 1.05 : r.measure === 'diversity' ? Math.max(0.5, ...all) : 1;
     axes(c, x, W, H, ymax, '');
     [[r.control, 0, COLS[0], t('x-control')], [r.treatment, 1, COLS[1], t('x-treat')]].forEach(([g, i, col, name]) => {
@@ -111,7 +111,7 @@ async function runCancer() {
   try {
     const gene = $('c-gene').value.trim().toUpperCase(), r = await invoke('gene_mutations', { gene, study: $('c-study').value }); lastCancer = r; out.replaceChildren();
     const g = genes.find(x => x.symbol.toUpperCase() === gene), maxPos = Math.max(g ? g.protein.length : 0, ...r.positions.map(p => p.position), 10);
-    const c = $('c-chart'), x = c.getContext('2d'), W = c.width - 40, H = c.height - 34, ymax = Math.max(5, ...r.positions.map(p => p.count));
+    const c = $('c-chart'), x = KIT.ctx(c), W = c.width - 40, H = c.height - 34, ymax = Math.max(5, ...r.positions.map(p => p.count));
     axes(c, x, W, H, ymax, t('c-pos'));
     x.font = '11px sans-serif';
     for (const p of r.positions) {
@@ -137,7 +137,7 @@ async function runVar(fromLast) {
       if (!last || last.kind !== 'Missense') { out.textContent = t('v-none'); return; }
       const g = genes[$('gene').selectedIndex]; $('v-gene').value = g.symbol; $('v-from').value = last.from; $('v-pos').value = last.residue; $('v-to').value = last.to;
     }
-    const r = await invoke('clinvar', { gene: $('v-gene').value, from: $('v-from').value.toUpperCase(), pos: +$('v-pos').value, to: $('v-to').value.toUpperCase() });
+    const r = await invoke('clinvar', { gene: $('v-gene').value, from: $('v-from').value.toUpperCase(), pos: KIT.num('v-pos'), to: $('v-to').value.toUpperCase() });
     out.replaceChildren(); line(out, r.hgvs);
     if (!r.records.length) line(out, t('v-empty'));
     for (const x of r.records) { line(out, `${x.title}: ${x.germline || '–'}${x.review_status ? ' (' + x.review_status + ')' : ''}${x.oncogenicity ? ' · ' + t('v-onc') + ': ' + x.oncogenicity : ''}`); line(out, x.url); if (x.note) line(out, x.note); }
@@ -161,7 +161,7 @@ async function runDrugs() {
   } catch (e) { out.textContent = String(e); }
 }
 
-function settingsObject() { return { app: 'genome-lab', version: 1, population: popParams(), experiment: { vary: $('x-vary').value, value: +$('x-val').value, measure: $('x-measure').value, replicates: +$('x-reps').value }, gene: genes[$('gene').selectedIndex]?.symbol || '' }; }
+function settingsObject() { return { app: 'genome-lab', version: 1, population: popParams(), experiment: { vary: $('x-vary').value, value: KIT.num('x-val'), measure: $('x-measure').value, replicates: KIT.num('x-reps') }, gene: genes[$('gene').selectedIndex]?.symbol || '' }; }
 function loadSettings(o) {
   if (o.app !== 'genome-lab' || !o.population) throw new Error(t('s-bad'));
   const p = o.population; $('p-size').value = p.size_per_area; $('p-areas').value = String(p.areas); $('p-loci').value = p.loci; $('p-p0').value = p.initial_freq;
@@ -172,13 +172,13 @@ function loadSettings(o) {
 function extraLabels() {
   for (const el of document.querySelectorAll('[data-t]')) el.textContent = t(el.dataset.t);
   $('evo-chart').setAttribute('aria-label', t('echart')); $('p-chart').setAttribute('aria-label', t('p-chartlabel')); $('x-chart').setAttribute('aria-label', t('x-chartlabel')); $('c-chart').setAttribute('aria-label', t('c-chartlabel'));
-  if ($('modeinfo')) $('modeinfo').firstChild.textContent = t('mi-' + document.body.className.slice(2));
+  if ($('modeinfo')) $('modeinfo').firstChild.textContent = t('mi-' + $('mode').value);
 }
 
 function setupExtra() {
-  for (const b of document.querySelectorAll('#tabs button')) b.onclick = () => showTab(b.dataset.tab);
+  for (const b of document.querySelectorAll('[role=tab][data-tab]')) b.onclick = () => showTab(b.dataset.tab);
   let m = 'explore'; try { m = localStorage.getItem('gl-mode') || 'explore'; } catch (e) {}
-  $('mode').onchange = e => setMode(e.target.value); setMode(m); showTab('lab');
+  $('mode').onchange = e => setMode(e.target.value); setMode(m); showTab('labs');
   $('p-areas').onchange = () => { $('p-sel2-wrap').hidden = $('p-areas').value === '1'; }; $('p-areas').onchange();
   $('p-run').onclick = runPop; $('x-run').onclick = runExp; $('c-go').onclick = runCancer; $('v-go').onclick = () => runVar(false); $('v-last').onclick = () => runVar(true); $('d-go').onclick = runDrugs;
   $('e-prot').onclick = () => { const g = genes[$('gene').selectedIndex]; let f = fasta(`${g.symbol}|reference protein|UniProt ${g.uniprot}`, g.protein); if (last && last.protein_after) f += fasta(`${g.symbol}|changed protein|Genome Lab`, last.protein_after); download(`${g.symbol}_protein.fasta`, f); };

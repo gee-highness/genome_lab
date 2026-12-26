@@ -29,7 +29,7 @@
       MB.forEach((mb, i) => { const n = k.extra[i + 1] || 2; for (let c = 0; c < n; c++) items.push({ lab: String(i + 1), mb, col: n === 3 && c === 2 ? '#d4493f' : '#0053d6' }); });
       for (const s of k.sex) items.push({ lab: s, mb: s === 'X' ? X_MB : Y_MB, col: '#1a9850' });
       const W = cv.width - 20, step = W / items.length; const scale = 200 / 248;
-      items.forEach((c, i) => { const px = 10 + i * step + step / 2, hgt = c.mb * scale; x.fillStyle = c.col; x.fillRect(px - 3, 20, 6, hgt); x.fillStyle = '#444'; x.font = '9px sans-serif'; x.textAlign = 'center'; x.fillText(c.lab, px, 20 + hgt + 12); });
+      items.forEach((c, i) => { const px = 10 + i * step + step / 2, hgt = c.mb * scale; x.fillStyle = c.col; x.fillRect(px - 3, 20, 6, hgt); x.fillStyle = '#444'; x.font = '9px sans-serif'; x.textAlign = 'center'; const n = items.filter(q => q.lab === c.lab).length; if (i === 0 || items[i - 1].lab !== c.lab) x.fillText(c.lab, px + (n - 1) * step / 2, 20 + hgt + 12); });
       x.fillStyle = '#222'; x.font = '14px sans-serif'; x.textAlign = 'left'; x.fillText(items.length + ' chromosomes (' + k.code + ')', 12, cv.height - 14);
       cv.setAttribute('aria-label', 'Karyotype ' + k.code + ' with ' + items.length + ' chromosomes. ' + k.txt);
       o.replaceChildren(); say(o, k.name + ': ' + k.code + '. ' + items.length + ' chromosomes. ' + k.txt); o.append(note('Red marks the extra chromosome. Numbers are approximate and vary between studies. Genome Lab gives information, not diagnosis.'));

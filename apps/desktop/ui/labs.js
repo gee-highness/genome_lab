@@ -9,7 +9,7 @@
 
   // ---------- 1. DNA builder, transcription and translation ----------
   lab('dna', 'DNA builder: base pairing, mRNA and protein', 'EGCSE 2.1; IGCSE 6; IB A1.2, D1.2; AP 6', body => {
-    const strand = 'ATGGTGCACCTGACTCCTGAG';
+    const strand = 'ATGGTGCATCTGACTCCTGAG';
     const top = h('div', { class: 'strand mono' });
     body.append(h('p', {}, 'DNA has two strands. A pairs with T (2 hydrogen bonds) and C pairs with G (3 hydrogen bonds). Type the matching bottom strand, then check it.'),
       field('d-top', 'Top (coding) strand', 'text', strand, { size: 34 }), top,
@@ -292,8 +292,8 @@
 
   // ---------- 13. Gel, PCR and DNA profiles ----------
   function drawGel(cv, ladder, lanes, o) {
-    o = o || {}; const x = GLH.prep(cv), all = [ladder].concat(lanes), lw = cv.width / (all.length + 1), top = 24, hh = cv.height - 40;
-    x.fillStyle = '#111'; x.fillRect(0, top - 8, cv.width, hh + 16);
+    o = o || {}; const x = GLH.prep(cv), all = [ladder].concat(lanes), lw = cv.width / (all.length + 1), top = 24, hh = cv.height - 56;
+    x.fillStyle = '#111'; x.fillRect(0, 0, cv.width, cv.height);
     all.forEach((l, i) => { const cx = lw * (i + 1); x.fillStyle = '#333'; x.fillRect(cx - lw * 0.32, top - 8, lw * 0.64, 6); x.fillStyle = '#ddd'; x.fillText(l.label.slice(0, 14), cx - lw * 0.4, cv.height - 6);
       l.bands.forEach(b => { x.fillStyle = i === 0 ? '#8ab4ff' : '#f2f2f2'; x.fillRect(cx - lw * 0.3, top + b.position * hh, lw * 0.6, 3); if (i === 0) { x.fillStyle = '#8ab4ff'; x.font = '10px sans-serif'; x.fillText(String(b.length), cx - lw * 0.3 - 28, top + b.position * hh + 4); x.font = '12px sans-serif'; } }); });
     cv.setAttribute('aria-label', o.label || 'Gel with lanes: ' + all.map(l => l.label + ' (' + l.bands.map(b => b.length).join(', ') + ' letters)').join('; '));
@@ -349,7 +349,7 @@
       x.fillStyle = '#222'; x.fillText('enzyme (active site is the notch)', 70, 30);
       const fits = !wrong && warp < 8; const ky = fits ? 78 : 40; x.fillStyle = wrong ? C.orange : C.green; x.beginPath();
       if (wrong) { x.moveTo(190, ky); x.lineTo(225, ky); x.lineTo(207, ky + 36); x.closePath(); } else { x.rect(168, ky, 64, 42); } x.fill(); x.stroke();
-      x.fillStyle = '#222'; x.fillText(fits ? 'substrate fits: reaction happens' : (wrong ? 'wrong shape: does not fit' : 'site changed shape: substrate cannot fit'), 330, 100);
+      x.fillStyle = '#222'; x.fillText(fits ? 'substrate fits: reaction happens' : (wrong ? 'wrong shape: does not fit' : 'site changed shape: substrate cannot fit'), 60, 150);
       const gc = (c, f, v, xl) => { const g = GLH.prep(c); g.strokeStyle = '#999'; g.strokeRect(34, 10, c.width - 44, c.height - 40); g.strokeStyle = C.blue; g.lineWidth = 2; g.beginPath(); for (let i = 0; i <= 100; i++) { const xv = xl[0] + (xl[1] - xl[0]) * i / 100, yy = 10 + (c.height - 40) * (1 - Math.min(1, f(xv))); const X = 34 + (c.width - 44) * i / 100; i ? g.lineTo(X, yy) : g.moveTo(X, yy); } g.stroke(); const vx = 34 + (c.width - 44) * (v - xl[0]) / (xl[1] - xl[0]); g.strokeStyle = C.red; g.beginPath(); g.moveTo(vx, 10); g.lineTo(vx, c.height - 30); g.stroke(); g.fillStyle = '#444'; g.fillText(xl[0] + '', 34, c.height - 16); g.fillText(xl[1] + '', c.width - 30, c.height - 16); g.fillText('activity', 4, 24); };
       gc(c2, t => aT(t, To) / norm, T, [0, 90]); gc(c3, p => aP(p, Po), P, [1, 13]);
       o.replaceChildren(h('div', { text: `Activity now: ${pct(act, 0)} of the best possible.` }), h('div', { text: fits ? 'The key fits the lock.' : 'No fit means no reaction, however much substrate there is.' }), note('Drugs often work the same way: a molecule shaped to fit an enzyme’s or receptor’s pocket and block it. Real drug design needs laboratory proof; this app does not design drugs.'));
@@ -361,10 +361,10 @@
   lab('lac', 'Gene switch: the lac operon', 'A level 9700; IB D1.2; AP 6; CBSE 12 (gene regulation)', body => {
     body.append(h('p', {}, 'Bacteria only make lactose-digesting enzymes when lactose is present and glucose (an easier food) is not. Tick the conditions to see the switch.'),
       h('div', { class: 'row' }, field('l-lac', 'Lactose present', 'check', true), field('l-glu', 'Glucose present', 'check', false)));
-    const box = h('div'); body.append(box);
+    const box = h('div', { style: 'overflow-x:auto', tabindex: '0', role: 'group', 'aria-label': 'Lac operon diagram and explanation' }); body.append(box);
     function run() {
       const lac = val('l-lac'), glu = val('l-glu'); const repOn = !lac, cap = !glu; const level = repOn ? 'none (repressor blocks the operator)' : cap ? 'HIGH' : 'low (no help from CAP, as glucose is present)'; const lvl = repOn ? 0 : cap ? 1 : 0.15;
-      const s = svg('svg', { viewBox: '0 0 640 150', role: 'img', 'aria-label': 'Lac operon diagram: ' + level, width: '100%' });
+      const s = svg('svg', { viewBox: '0 0 640 150', role: 'img', 'aria-label': 'Lac operon diagram: ' + level, width: '100%', style: 'min-width:520px' });
       const rect = (x, w, c, t) => [svg('rect', { x, y: 70, width: w, height: 34, fill: c, stroke: '#333' }), svg('text', { x: x + 4, y: 92, 'font-size': 12 }, t)];
       s.append(...rect(20, 70, '#e6e6e6', 'CAP site'), ...rect(95, 70, '#cfe3ff', 'promoter'), ...rect(170, 70, repOn ? '#f4a6a0' : '#d6efd8', 'operator'), ...rect(245, 100, '#ffe9b8', 'lacZ'), ...rect(350, 100, '#ffe9b8', 'lacY'), ...rect(455, 100, '#ffe9b8', 'lacA'));
       if (repOn) s.append(svg('ellipse', { cx: 205, cy: 50, rx: 40, ry: 16, fill: '#d4493f' }), svg('text', { x: 172, y: 54, fill: '#fff', 'font-size': 12 }, 'repressor'));
@@ -391,13 +391,13 @@
   ];
   lab('zoom', 'Zoom journey: from DNA to a body', 'IGCSE 2, 17; CAPS; primary and secondary outreach', body => {
     body.append(h('p', {}, 'Slide through real sizes, from a DNA base pair to a whole body. Each step is about the size shown (approximate, from textbook values). These are labelled pictures, not predictions.'),
-      h('div', { class: 'row' }, button('◀ Smaller', () => step(-1)), field('zm-i', 'Scale', 'number', 1, { min: 0, max: ZOOM.length - 1 }), button('Bigger ▶', () => step(1))));
+      h('div', { class: 'row' }, button('Smaller', () => step(-1)), field('zm-i', 'Scale', 'number', 1, { min: 0, max: ZOOM.length - 1 }), button('Bigger', () => step(1))));
     const cv = canvas('zm-c', 700, 190, 'Ruler of sizes from 0.1 nanometre to 10 metres'); const o = out(); body.append(cv, o);
     const step = d => { setv('zm-i', Math.max(0, Math.min(ZOOM.length - 1, num('zm-i') + d))); run(); };
     function run() {
       const i = num('zm-i') | 0, [sz, name, txt] = ZOOM[i]; const x = GLH.prep(cv), lo = -10, hi = 1, W = cv.width - 60, X = e => 30 + (e - lo) / (hi - lo) * W;
       x.strokeStyle = '#999'; x.beginPath(); x.moveTo(30, 100); x.lineTo(cv.width - 30, 100); x.stroke(); x.fillStyle = '#444';
-      [['0.1 nm', -10], ['1 nm', -9], ['1 µm', -6], ['1 mm', -3], ['1 m', 0]].forEach(([l, e]) => { x.beginPath(); x.moveTo(X(e), 94); x.lineTo(X(e), 106); x.stroke(); x.fillText(l, X(e) - 14, 122); });
+      [['0.1 nm', -10], ['1 nm', -9], ['1 µm', -6], ['1 mm', -3], ['1 m', 0]].forEach(([l, e], i, all) => { x.beginPath(); x.moveTo(X(e), 94); x.lineTo(X(e), 106); x.stroke(); if (!i) window.KIT.ticks(x, all.map(([l, e]) => [l, X(e)]), 122); });
       ZOOM.forEach((z, j) => { x.fillStyle = j === i ? C.red : '#9db7e8'; x.beginPath(); x.arc(X(Math.log10(z[0])), 100, j === i ? 8 : 4, 0, 7); x.fill(); });
       x.fillStyle = '#111'; x.font = '14px sans-serif'; x.fillText(name, 30, 40); x.font = '12px sans-serif'; x.fillText('size about ' + (sz >= 1 ? sz + ' m' : sz >= 1e-3 ? (sz * 1e3) + ' mm' : sz >= 1e-6 ? (sz * 1e6).toPrecision(2) + ' µm' : (sz * 1e9).toPrecision(2) + ' nm'), 30, 60);
       o.replaceChildren(h('div', { text: `${name}: ${txt}` }), h('div', { text: `Step ${i + 1} of ${ZOOM.length}.` }));
@@ -442,7 +442,7 @@
     const open = id => { const l = LABS.find(x => x.id === id) || LABS[0]; body.replaceChildren(); syl.textContent = 'Syllabus links: ' + l.syl + ' (topic level; check your own syllabus).'; try { l.build(body); } catch (e) { body.append(h('div', { class: 'err', text: String(e) })); } try { localStorage.setItem('gl-lab', l.id); } catch (e) { } };
     pick.onchange = () => open(pick.value);
     let first = LABS[0].id; try { first = localStorage.getItem('gl-lab') || first; } catch (e) { }
-    pick.value = LABS.some(l => l.id === first) ? first : LABS[0].id; open(pick.value);
+    pick.value = LABS.some(l => l.id === first) ? first : LABS[0].id; // the catalogue comes first, so nothing is opened yet
     window.openLab = id => { showTab('labs'); pick.value = id; open(id); };
   };
 })();

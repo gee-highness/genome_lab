@@ -81,7 +81,7 @@
     el('i-note').textContent = tr.note + ' ' + t('i-syl', tr.syllabus);
   }
   function chart(r) {
-    const c = el('i-chart'), x = c.getContext('2d'), n = r.offspring, W = c.width, H = c.height - 40;
+    const c = el('i-chart'), x = KIT.ctx(c), n = r.offspring, W = c.width, H = c.height - 40;
     x.clearRect(0, 0, W, c.height); x.font = '12px sans-serif';
     const k = r.outcomes.length, bw = Math.min(60, (W - 40) / (k * 3)), top = Math.max(...r.outcomes.map(o => Math.max(o.expected_fraction, o.observed / n))) || 1;
     r.outcomes.forEach((o, i) => {

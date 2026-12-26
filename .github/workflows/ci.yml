@@ -54,3 +54,7 @@ jobs:
         run: |
           for f in index.html sw.js manifest.webmanifest genome.wasm genes.json evidence-pack.json web-shim.js; do test -s site/app/$f || { echo "missing $f"; exit 1; }; done
           grep -q 'serviceWorker' site/app/index.html && grep -q 'web-shim.js' site/app/index.html
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm i --no-save playwright axe-core && npx playwright install --with-deps chromium
+      - run: node scripts/test_ui.cjs

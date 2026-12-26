@@ -52,7 +52,7 @@
           if (dna.length % 3) detail.append(note('This gene is made of more than one piece, so only the first piece is shown and it is not translated here.'));
           else { const p = translate(dna, mito); detail.append(h('p', { text: 'Protein made from it (' + p.length + ' amino acids' + (mito ? ', using the mitochondrial code' : '') + '):' }), h('pre', { class: 'seq', tabindex: 0, 'aria-label': 'Protein sequence' }, p.length > 600 ? p.slice(0, 600) + '…' : p), h('p', { text: 'The first three letters ' + dna.slice(0, 3) + ' are the start codon.' })); }
         }
-        detail.append(button('Copy as FASTA', () => { const t = '>' + (f[1] || f[0]) + ' ' + g.accession + ':' + f[3] + '-' + f[4] + (f[5] < 0 ? ' (reverse)' : '') + '\n' + dna.match(/.{1,70}/g).join('\n') + '\n'; if (navigator.clipboard) navigator.clipboard.writeText(t); }));
+        detail.append(button('Copy as FASTA', () => { const t = '>' + (f[1] || f[0]) + ' ' + g.accession + ':' + f[3] + '-' + f[4] + (f[5] < 0 ? ' (reverse)' : '') + '\n' + dna.match(/.{1,70}/g).join('\n') + '\n'; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => say(detail, 'Copied.')).catch(() => detail.append(h('pre', { class: 'mono', text: t }))); }));
       }
       sel.onchange = () => { search.value = ''; showGenome(); }; search.oninput = renderList; showGenome();
     }).catch(e => { o.textContent = 'The genome file could not be loaded: ' + e; });

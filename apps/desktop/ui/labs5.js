@@ -38,9 +38,9 @@
         const rows = D.organisms.filter(r => sel.value === 'All' || r.group === sel.value), x = GLH.prep(cv), W = cv.width, H = cv.height, l = 70, b = H - 34, t = 14, r = W - 30;
         const lx = v => l + (Math.log10(v) + 3) / 7.4 * (r - l), ly = v => b - (Math.log10(v) - 0.7) / 5.2 * (b - t); // genome Mb 0.001..10,000 ; genes 5..1e5
         x.strokeStyle = '#999'; x.strokeRect(l, t, r - l, b - t); x.fillStyle = '#444';
-        for (let e = -3; e <= 4; e++) { x.fillText(e < 0 ? String(10 ** e) : String(10 ** e), lx(10 ** e) - 8, b + 14); }
-        for (let e = 1; e <= 5; e++) x.fillText(String(10 ** e), 26, ly(10 ** e) + 4);
-        x.fillText('Genome size (millions of letters, log scale)', l + 160, H - 4); x.save(); x.translate(14, t + 130); x.rotate(-Math.PI / 2); x.fillText('Genes (log scale)', 0, 0); x.restore();
+        window.KIT.ticks(x, [-3, -2, -1, 0, 1, 2, 3, 4].map(e => [String(10 ** e), lx(10 ** e)]), b + 14);
+        for (let e = 1; e <= 5; e++) { x.textAlign = 'right'; x.fillText((10 ** e).toLocaleString('en'), l - 6, ly(10 ** e) + 4); x.textAlign = 'left'; }
+        x.fillText('Genome size (millions of letters, log scale)', l, H - 4); x.save(); x.translate(12, t + 130); x.rotate(-Math.PI / 2); x.fillText('Genes (log scale)', 0, 0); x.restore();
         rows.forEach(q => { x.fillStyle = COL[q.group]; x.beginPath(); x.arc(lx(q.genome_mb), ly(q.genes), 6, 0, 7); x.fill(); });
         let k = 0; Object.entries(COL).forEach(([g, c]) => { x.fillStyle = c; x.fillRect(l + 8, t + 6 + k * 15, 10, 10); x.fillStyle = '#222'; x.fillText(g, l + 24, t + 15 + k * 15); k++; });
         tbl.replaceChildren(table(['Organism', 'Chromosomes', 'Genome (Mb)', 'Genes (about)', 'What is interesting', 'Record'], rows.map(q => [q.name, q.chromosomes, q.genome_mb, q.genes.toLocaleString(), q.note, h('a', { href: q.link, target: '_blank', rel: 'noopener', text: 'NCBI' })])));
@@ -146,7 +146,7 @@
       if (pickEl.selectedOptions[0] && pickEl.selectedOptions[0].hidden) { const f = all.find(op => !op.hidden); if (f) { pickEl.value = f.value; pickEl.onchange(); } }
       hint.textContent = b <= 1 && PLAIN[pickEl.value] ? 'In plain words: ' + PLAIN[pickEl.value] : ''; };
     bsel.onchange = apply; const oc = pickEl.onchange; pickEl.onchange = function () { oc.call(this); apply(); };
-    const say = button('Read this lab aloud', () => { if (!window.speechSynthesis) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance($('lab-body').innerText.slice(0, 6000)); u.lang = (document.documentElement.lang || 'en'); speechSynthesis.speak(u); }), stop = button('Stop', () => window.speechSynthesis && speechSynthesis.cancel());
+    const say = button('Read this lab aloud', () => { if (!window.speechSynthesis) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance($('lab-body').innerText.slice(0, 6000)); u.lang = (document.documentElement.lang || 'en'); stop.hidden = false; u.onend = u.onerror = () => { stop.hidden = true; }; speechSynthesis.speak(u); }), stop = button('Stop reading', () => { if (window.speechSynthesis) speechSynthesis.cancel(); stop.hidden = true; }); stop.hidden = true;
     if (!window.speechSynthesis) { say.disabled = stop.disabled = true; say.title = 'This device has no speech voices.'; }
     syl.parentNode.parentNode.insertBefore(h('div', { class: 'row' }, h('label', {}, 'Level ', bsel), ' ', say, ' ', stop, hint), syl.parentNode); apply();
   };

@@ -1,6 +1,6 @@
 # Translating Genome Lab
 
-Strings live in `apps/desktop/ui/i18n-*.js` (and `site/i18n-es.js` for the website). Each file maps a key to text per language code (`en`, `es`, `fr`, `pt`).
+Strings live in `apps/desktop/ui/i18n-*.js`. Each file maps a key to text per language code (`en`, `es`, `fr`, `pt`).
 
 1. Copy an existing language block and translate the values, never the keys.
 2. Keep placeholders (`{n}`) and keep scientific terms accurate; use the school term for your syllabus.

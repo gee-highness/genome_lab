@@ -1,6 +1,14 @@
 # Changelog
 
 ## Unreleased
+- New design for both labs (`docs/DESIGN.md`): searchable lab catalogue, progress strip, bottom navigation on phones, readable self-hosted fonts, light and dark themes.
+- Charts: round axis numbers, legends clear of the data, labels that fit on a phone, bars below zero.
+- Number fields correct empty or out-of-range values and say so, instead of showing NaN or an engine error.
+- A lab counts as tried as soon as the learner uses it.
+- New landing page that opens with a working piece of the lab.
+- `scripts/test_ui.cjs`: drives the whole app like a learner, parent and teacher, with an accessibility scan of every lab. Runs in CI.
+- The web app no longer clears another GSS lab's offline files when it updates.
+- The app opens on the lab list.
 - Protein changes lab (R3): scores an amino-acid swap offline; optional online ESMFold contact-map comparison.
 - Gene family tree for any gene (G4): online, from Ensembl gene trees.
 - Content packs: optional update check against `pack-index.json`.

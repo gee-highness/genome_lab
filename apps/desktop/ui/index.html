@@ -1,57 +1,40 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Genome Lab</title>
 <link rel="stylesheet" href="vendor/molstar/molstar.css">
 <script src="vendor/molstar/molstar.js"></script>
+<link rel="stylesheet" href="kit.css">
 <style>
-:root{color-scheme:light dark;font:16px/1.55 system-ui,sans-serif;--line:#8886;--accent:#1f6fdb}
-body{background:Canvas;color:CanvasText;max-width:780px;margin:0 auto;padding:16px 16px 48px}
-h1{margin:.2em 0}h2{margin:1.4em 0 .4em;font-size:1.2rem}
-label{display:inline-block;margin:6px 12px 6px 0;max-width:100%}select,input,textarea{max-width:100%;box-sizing:border-box}
-input,select,button{font:inherit;padding:8px 10px;min-height:40px;border:1px solid var(--line);border-radius:6px;background:Canvas;color:CanvasText}
-button{cursor:pointer;background:var(--accent);color:#fff;border-color:var(--accent)}
-:focus-visible{outline:3px solid #ffb000;outline-offset:2px}
-#cds{width:100%}
-.row{display:flex;flex-wrap:wrap;align-items:end;gap:4px 8px}
-.out div{margin:2px 0}.mono{font-family:ui-monospace,Menlo,monospace;word-break:break-all}
-small{color:color-mix(in srgb,CanvasText 70%,Canvas)}
-#strip{width:100%;max-width:600px;display:block}
-#viewer{position:relative;width:100%;height:340px;margin:8px 0;border:1px solid #888}
-.legend{display:flex;flex-wrap:wrap;gap:4px 16px;margin:4px 0;font-size:.9rem}
-.sw{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:6px;border:1px solid #0006}
-.top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+/* Genome Lab theme: blue-black ink with the four base colours (A C G T) kept for data. */
+:root{--bg:#f4f6fa;--surface:#fff;--ink:#13212d;--muted:#4c5c6b;--line:#ccd5df;--edge:#74859a;--accent:#1c5fc4;--on:#fff;--soft:#e0eaf9;--focus:#b35c00;--bar:#12304f;--bar-ink:#eef4fb;--logo:url(img/icon.png)}
+@media (prefers-color-scheme:dark){:root{--bg:#0c141c;--surface:#14202b;--ink:#e5edf4;--muted:#a3b3c2;--line:#283a49;--edge:#678099;--accent:#86b6ff;--on:#07131f;--soft:#1b3049;--focus:#ffc04d;--bar:#0f2740}}
+.k-dna{background:#7fd0ab}.k-family{background:linear-gradient(90deg,#9cc0f5 50%,#f2a196 50%)}.k-cells{background:#f2c766}.k-evo{background:#9cc0f5}.k-health{background:#f2a196}.k-tools{background:#fff}
+#cds{width:100%}#strip{width:100%;max-width:600px}
+#viewer{position:relative;width:100%;max-width:760px;height:340px;margin:12px 0;border:1px solid var(--edge);border-radius:8px}
 .p-vh{background:#0053d6}.p-c{background:repeating-linear-gradient(45deg,#65cbf3 0 5px,#000 5px 6px)}.p-l{background:radial-gradient(#000 1px,#ffdb13 1.5px) 0 0/5px 5px}.p-vl{background:repeating-linear-gradient(45deg,#ff7d45 0 4px,#000 4px 5px),repeating-linear-gradient(-45deg,transparent 0 4px,#000 4px 5px)}
-.vh{position:absolute;left:-9999px}
-[hidden]{display:none!important}
-#print-area{display:none}@media print{body>*:not(#print-area){display:none!important}#print-area{display:block;color:#000;background:#fff;font:12pt serif}}
-#tabs{display:flex;flex-wrap:wrap;gap:4px;margin:12px 0;border-bottom:2px solid var(--line)}
-#tabs button{background:transparent;color:CanvasText;border:1px solid transparent;border-bottom:none;border-radius:8px 8px 0 0}
-#tabs button[aria-selected=true]{background:var(--accent);color:#fff}
-.opt{display:block;width:100%;text-align:left;margin:.25rem 0;background:#f3f4f6;color:#111;border:1px solid #bbb}.opt.ok{background:#d6f5df;border-color:#1a9850;color:#111}.opt.bad{background:#fde0dd;border-color:#d4493f;color:#111}
 body.m-discover .explore-up,body.m-discover .lab-only,body.m-explore .lab-only{display:none!important}
-body.m-discover{font-size:20px}body.m-discover button{min-height:52px;font-size:1.1rem}
-canvas{max-width:100%;height:auto}table{display:block;max-width:100%;overflow-x:auto}#lab-body textarea{width:100%}
-table.punnett td,table.punnett th{min-width:90px;text-align:center;padding:8px}table.punnett th{background:var(--soft,#eef3fb);color:#111}table.punnett td small{display:block;color:#555}
-#lab-body .row{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end}#lab-body canvas{max-width:100%;height:auto}.labsec{border-top:1px solid var(--line);margin-top:18px;padding-top:6px}
-.strand{display:flex;gap:2px;margin:6px 0;flex-wrap:wrap}.base{display:inline-block;width:1.6em;text-align:center;border:1px solid #999;border-radius:3px;padding:2px 0;font-family:ui-monospace,monospace}.base.ok{background:#d6efd8;border-color:#1a9850}.base.bad{background:#f8d7d4;border-color:#d4493f}
-.bA{background:#fde7c7}.bT{background:#d9e8ff}.bC{background:#e9ddf7}.bG{background:#d5efe8}
-.dnamol{display:inline-flex;flex-direction:column;gap:2px;margin:3px;width:46px}.dnamol i{display:block;height:7px;border-radius:3px}.dnamol .old{background:#0b2a6b}.dnamol .new{background:#9db7e8;border:1px solid #0b2a6b}
-.tube{position:relative;height:110px;width:min(260px,45vw);border:2px solid #666;border-radius:0 0 30px 30px;background:#f6f8fb;margin:6px 0}.tube .band{position:absolute;left:6px;right:6px;background:#0b2a6b;border-radius:3px}.tube .band span{position:absolute;left:105%;white-space:nowrap;font-size:12px;color:CanvasText;top:-2px}
-.timeline .tl{display:flex;gap:12px;padding:6px 0;border-bottom:1px solid var(--line)}.timeline .tl>b{min-width:160px}
-.align{overflow-x:auto;color:#111;background:#f6f8fb;padding:8px;border-radius:6px}.err{color:#a11}
-table.t{border-collapse:collapse;margin:6px 0;font-size:.95rem}table.t td,table.t th{border:1px solid var(--line);padding:3px 8px;text-align:left}
-.hide{display:none}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+body.m-discover main{font-size:20px}body.m-discover main button{min-height:52px;font-size:1.1rem}
+table.punnett td,table.punnett th{min-width:90px;text-align:center;padding:10px;border:1px solid var(--line)}table.punnett th{background:var(--soft)}table.punnett td small{display:block}
+.strand{display:flex;gap:2px;margin:6px 0;flex-wrap:wrap}.base{display:inline-block;width:1.7em;text-align:center;border:1px solid #6b7c8c;border-radius:3px;padding:2px 0;font-family:ui-monospace,monospace;color:#13212d;background:#fff}.base.ok{background:#d6efd8;border-color:#125c2b}.base.bad{background:#f8d7d4;border-color:#96261b}
+.bA{background:#7fd0ab}.bT{background:#f2a196}.bG{background:#f2c766}.bC{background:#9cc0f5}
+.dnamol{display:inline-flex;flex-direction:column;gap:2px;margin:3px;width:46px}.dnamol i{display:block;height:7px;border-radius:3px;border:1px solid var(--accent)}.dnamol .old{background:var(--accent)}.dnamol .new{background:var(--soft)}
+.tube{position:relative;height:110px;width:min(260px,45vw);border:2px solid var(--edge);border-radius:0 0 30px 30px;background:var(--surface);margin:6px 0}.tube .band{position:absolute;left:6px;right:6px;background:var(--accent);border-radius:3px}.tube .band span{position:absolute;left:105%;white-space:nowrap;font-size:.85rem;color:var(--ink);top:-4px;padding-left:4px}
+.timeline .tl{display:flex;gap:4px 16px;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}.timeline .tl>b{flex:0 0 170px}.timeline .tl>div{flex:1 1 260px}
+.align{overflow-x:auto;background:var(--surface);border:1px solid var(--line);padding:10px;border-radius:8px}
 </style>
-<main>
-<div class="top"><h1 id="title">Genome Lab</h1>
-<label>Language / Idioma <select id="lang"><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option></select></label></div>
-<p id="intro"></p>
-<div class="row"><label><span data-t="mode"></span><br><select id="mode"><option value="discover" data-t="m-discover"></option><option value="explore" data-t="m-explore"></option><option value="lab" data-t="m-lab"></option></select></label>
-<span id="modeinfo"><small></small></span></div>
-<div role="tablist" id="tabs">
+</head>
+<body>
+<header class="bar"><div class="bar-in"><h1 id="title">Genome Lab</h1>
+<nav aria-label="Main"><div role="tablist" id="tabs" aria-label="Sections">
 <button role="tab" data-tab="lab" data-t="tab-lab"></button><button role="tab" data-tab="learn" data-t="tab-learn"></button><button role="tab" data-tab="inherit" data-t="tab-inh"></button><button role="tab" data-tab="labs" class="explore-up" data-t="tab-labs"></button><button role="tab" data-tab="evo" class="explore-up" data-t="tab-evo"></button><button role="tab" data-tab="cancer" class="explore-up" data-t="tab-cancer"></button><button role="tab" data-tab="med" class="explore-up" data-t="tab-med"></button><button role="tab" data-tab="data" class="lab-only" data-t="tab-data"></button>
-</div>
+</div><details class="more" id="more"><summary>More</summary><div class="pop"><div role="tablist" id="tabs2" aria-label="More tools" aria-orientation="vertical"></div></div></details></nav>
+<details class="prefs"><summary>Settings</summary><div class="pop top"><label><span data-t="mode"></span><br><select id="mode"><option value="discover" data-t="m-discover"></option><option value="explore" data-t="m-explore"></option><option value="lab" data-t="m-lab"></option></select><span id="modeinfo"><small></small></span></label>
+<label id="lang-wrap"><span>Language</span><br><select id="lang"><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option></select></label></div></details></div></header>
+<main>
 <section id="pane-lab" role="tabpanel" data-pane="lab">
+<p id="intro"></p>
 
 <h2 id="h-gene"></h2>
 <div class="row" id="genefilter"><label><span>Group</span><br><select id="gcat"></select></label>
@@ -69,8 +52,8 @@ table.t{border-collapse:collapse;margin:6px 0;font-size:.95rem}table.t td,table.
 <div class="row">
 <label><span id="l-pos"></span><br><input id="pos" type="number" min="0" value="19"></label>
 <label><span id="l-base"></span><br><select id="base"><option>A</option><option>C</option><option>G</option><option selected>T</option></select></label>
-<button id="go"></button></div>
-<div class="row"><label><span id="l-hot"></span><br><select id="hot"></select></label><button id="hotgo"></button></div>
+<button id="go" class="primary"></button></div>
+<div class="row" id="hotrow"><label><span id="l-hot"></span><br><select id="hot"></select></label><button id="hotgo"></button></div>
 <p id="hotnote"><small></small></p>
 <div id="out" class="out" aria-live="polite"></div>
 
@@ -80,7 +63,7 @@ table.t{border-collapse:collapse;margin:6px 0;font-size:.95rem}table.t td,table.
 <label><span id="l-fac"></span><br><select id="factor"></select></label>
 <label><span id="l-rate"></span><br><input id="rate" type="number" min="0" max="1" step="0.001" value="0.01"></label>
 <label><span id="l-seed"></span><br><input id="seed" type="number" min="0" value="1"></label>
-<button id="runf"></button></div>
+<button id="runf" class="primary"></button></div>
 <p id="facinfo"><small></small></p>
 <div id="fout" class="out" aria-live="polite"></div>
 </div>
@@ -104,7 +87,7 @@ table.t{border-collapse:collapse;margin:6px 0;font-size:.95rem}table.t td,table.
 <label><span id="l-s"></span><br><input id="evo-s" type="number" min="-1" max="1" step="0.01" value="0.05"></label>
 <label><span id="l-gens"></span><br><input id="evo-gens" type="number" min="1" max="10000" value="200"></label>
 <label><span id="l-eseed"></span><br><input id="evo-seed" type="number" min="0" value="1"></label>
-<button id="evo-run"></button> <button id="evo-many"></button></div>
+<button id="evo-run" class="primary"></button> <button id="evo-many"></button></div>
 <canvas id="evo-chart" width="600" height="160" role="img"></canvas>
 <div id="evo-out" class="out" aria-live="polite"></div>
 
@@ -127,7 +110,7 @@ table.t{border-collapse:collapse;margin:6px 0;font-size:.95rem}table.t td,table.
 <label><span data-t="p-mut"></span><br><input id="p-mut" type="number" min="0" max="1" step="0.0005" value="0"></label>
 <label><span data-t="p-mig"></span><br><input id="p-mig" type="number" min="0" max="1" step="0.01" value="0.01"></label>
 <label><span data-t="p-seed"></span><br><input id="p-seed" type="number" min="0" value="1"></label>
-<button id="p-run" data-t="p-run"></button></div>
+<button id="p-run" class="primary" data-t="p-run"></button></div>
 <canvas id="p-chart" width="700" height="220" role="img"></canvas>
 <div class="legend" id="p-legend"></div>
 <div id="p-out" class="out" aria-live="polite"></div>
@@ -140,7 +123,7 @@ table.t{border-collapse:collapse;margin:6px 0;font-size:.95rem}table.t td,table.
 <label><span data-t="x-val"></span><br><input id="x-val" type="number" step="any" value="0.15"></label>
 <label><span data-t="x-measure"></span><br><select id="x-measure"><option value="freq" data-t="x-freq"></option><option value="fitness" data-t="x-fit"></option><option value="diversity" data-t="x-div"></option></select></label>
 <label><span data-t="x-reps"></span><br><input id="x-reps" type="number" min="2" max="200" value="20"></label>
-<button id="x-run" data-t="x-run"></button></div>
+<button id="x-run" class="primary" data-t="x-run"></button></div>
 <canvas id="x-chart" width="700" height="180" role="img"></canvas>
 <div id="x-out" class="out" aria-live="polite"></div>
 </div>
@@ -155,7 +138,7 @@ table.t{border-collapse:collapse;margin:6px 0;font-size:.95rem}table.t td,table.
 <label><span data-t="i-father"></span><br><select id="i-father"></select></label>
 <label class="explore-up"><span data-t="i-n"></span><br><input id="i-n" type="number" min="1" max="100000" value="100"></label>
 <label class="lab-only"><span data-t="i-seed"></span><br><input id="i-seed" type="number" min="0" value="1"></label>
-<button id="i-run" data-t="i-run"></button>
+<button id="i-run" class="primary" data-t="i-run"></button>
 </div>
 <p id="i-note"></p>
 <div id="i-grid" aria-live="polite"></div>
@@ -167,7 +150,6 @@ table.t{border-collapse:collapse;margin:6px 0;font-size:.95rem}table.t td,table.
 <div id="learn-body"></div>
 </section>
 <section id="pane-labs" role="tabpanel" data-pane="labs" hidden>
-<h2 data-t="h-labs"></h2>
 <div class="row"><label><span data-t="lab-choose"></span><br><select id="lab-pick"></select></label></div>
 <p><small id="lab-syl"></small></p>
 <div id="lab-body"></div>
@@ -178,7 +160,7 @@ table.t{border-collapse:collapse;margin:6px 0;font-size:.95rem}table.t td,table.
 <div class="row">
 <label><span data-t="c-type"></span><br><select id="c-study"></select></label>
 <label><span data-t="c-gene"></span><br><input id="c-gene" size="10" value="TP53"></label>
-<button id="c-go" data-t="c-go"></button></div>
+<button id="c-go" class="primary" data-t="c-go"></button></div>
 <canvas id="c-chart" width="700" height="240" role="img"></canvas>
 <div id="c-out" class="out" aria-live="polite"></div>
 </section>
@@ -195,12 +177,12 @@ table.t{border-collapse:collapse;margin:6px 0;font-size:.95rem}table.t td,table.
 <label><span data-t="v-from"></span><br><input id="v-from" size="2" maxlength="1" value="E"></label>
 <label><span data-t="v-pos"></span><br><input id="v-pos" type="number" min="1" value="7"></label>
 <label><span data-t="v-to"></span><br><input id="v-to" size="2" maxlength="1" value="V"></label>
-<button id="v-go" data-t="v-go"></button> <button id="v-last" data-t="v-last"></button></div>
+<button id="v-go" class="primary" data-t="v-go"></button> <button id="v-last" data-t="v-last"></button></div>
 <div id="v-out" class="out" aria-live="polite"></div>
 <h2 data-t="h-drug"></h2>
 <p><small data-t="drug-intro"></small></p>
 <div class="row"><label><span data-t="d-acc"></span><br><input id="d-acc" size="10" value="P00533"></label>
-<button id="d-go" data-t="d-go"></button></div>
+<button id="d-go" class="primary" data-t="d-go"></button></div>
 <div id="d-out" class="out" aria-live="polite"></div>
 </section>
 
@@ -225,6 +207,7 @@ table.t{border-collapse:collapse;margin:6px 0;font-size:.95rem}table.t td,table.
 </section>
 <p><small id="foot"></small></p>
 </main>
+<script src="kit.js"></script>
 <script src="i18n-extra.js"></script>
 <script src="i18n-offline.js"></script>
 <script src="labs-core.js"></script>
@@ -397,6 +380,7 @@ async function init() {
   $('hot').replaceChildren(...hotspots.map((h, i) => new Option(h.label, i)));
   const hn = () => { const h = hotspots[$('hot').value]; if (h) $('hotnote').firstChild.textContent = h.note + ' ' + t('hotsfoot'); };
   $('hot').onchange = hn; hn();
+  if (!hotspots.length) $('hotrow').hidden = $('hotnote').hidden = true;
   $('hotgo').onclick = () => { const h = hotspots[$('hot').value]; $('gene').value = h.gene; $('gene').onchange(); $('pos').value = h.pos; $('base').value = h.base; mutate(); };
   try { $('species').replaceChildren(...(await invoke('list_species')).map(([id, n]) => new Option(n, id))); } catch (e) {}
   $('fetchg').onclick = fetchGene;
@@ -405,6 +389,10 @@ async function init() {
   if (window.setupInherit) setupInherit();
   if (window.setupLabs) setupLabs();
   if (window.setupLearn) setupLearn(); if (window.setupTeacher) setupTeacher(); if (window.setupDisplay) setupDisplay();
+  window.KIT_CFG = { key: 'gl', strip: 'dna', nav: ['labs', 'lab', 'learn', 'family'], find: 'Try “cancer” or “family tree”', start: 'Each lab you try adds the partner of one more letter of the HBB gene.',
+    needs: Object.assign({ genetree: 'Needs internet', proteinchange: 'Needs internet' }, window.GL_WEB ? { tree: 'Desktop app' } : {}),
+    topics: [['dna', 'DNA, genes and proteins', ['dna', 'zoom', 'lac', 'browser', 'region', 'smallgenomes', 'whereexpressed', 'proteinchange', 'align']], ['family', 'Families and inheritance', ['dihybrid', 'pedigree', 'cases', 'karyotype', 'variation']], ['cells', 'Cells, enzymes and lab methods', ['meiosis', 'cellmodel', 'enzyme', 'gel', 'biotech', 'planner']], ['evo', 'Evolution and populations', ['selection', 'drift', 'popscenarios', 'hw', 'breeding', 'timeline', 'conservation', 'tree', 'genetree', 'organisms']], ['health', 'Health and medicine', ['fix', 'course', 'pgx', 'medconcepts']], ['tools', 'Challenges and your own data', ['challenges', 'yourdna', 'packs']]] };
+  KIT.nav(); KIT.catalogue();
   if (window.setupTrials) setupTrials();
   $('go').onclick = mutate; $('runf').onclick = runFactor;
   $('evo-run').onclick = () => evolve(0); $('evo-many').onclick = () => evolve(200);
@@ -413,7 +401,7 @@ async function init() {
 async function mutate() {
   const out = $('out'); out.replaceChildren();
   try {
-    const r = await invoke('mutate_one', { cds: $('cds').value, pos: +$('pos').value, base: $('base').value });
+    const r = await invoke('mutate_one', { cds: $('cds').value, pos: KIT.num('pos'), base: $('base').value });
     last = r;
     line(out, r.kind === 'Synonymous' ? t('silent') : r.kind === 'Missense' ? t('miss', r.residue, r.from, r.to) : r.kind === 'Nonsense' ? t('nons', r.residue) : r.kind === 'StopLoss' ? t('loss', r.residue) : t('invalid'));
     line(out, t('before') + ': ' + r.protein_before.slice(0, 60) + (r.protein_before.length > 60 ? '…' : ''));
@@ -423,12 +411,12 @@ async function mutate() {
 }
 
 
-function evoReq(reps) { return { n: +$('evo-n').value, p0: +$('evo-p0').value, s: +$('evo-s').value, gain: 0, loss: 0, gens: +$('evo-gens').value, seed: +$('evo-seed').value, reps }; }
+function evoReq(reps) { return { n: KIT.num('evo-n'), p0: KIT.num('evo-p0'), s: KIT.num('evo-s'), gain: 0, loss: 0, gens: KIT.num('evo-gens'), seed: KIT.num('evo-seed'), reps }; }
 async function evolve(reps) {
   const out = $('evo-out'); out.replaceChildren();
   try {
     const r = await invoke('evolve', { req: evoReq(reps) });
-    const c = $('evo-chart'), x = c.getContext('2d'); x.clearRect(0, 0, c.width, c.height);
+    const c = $('evo-chart'), x = KIT.ctx(c); x.clearRect(0, 0, c.width, c.height);
     x.strokeStyle = '#888'; x.strokeRect(0.5, 0.5, c.width - 1, c.height - 1);
     if (reps === 0) {
       x.strokeStyle = '#0053d6'; x.lineWidth = 2; x.beginPath();
@@ -466,7 +454,7 @@ async function foldMutant() {
 async function runFactor() {
   const out = $('fout'); out.replaceChildren();
   try {
-    const r = await invoke('run_factor', { cds: $('cds').value, factor: $('factor').value, rate: +$('rate').value, seed: +$('seed').value });
+    const r = await invoke('run_factor', { cds: $('cds').value, factor: $('factor').value, rate: KIT.num('rate'), seed: KIT.num('seed') });
     line(out, t('fres', r.changes, r.length_before, r.length_after, r.evidence));
     line(out, r.first_protein_difference ? t('fdiff', r.first_protein_difference) : t('fsame'));
     last = { protein_before: r.protein_before, protein_after: r.protein_after };
