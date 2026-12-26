@@ -1,7 +1,7 @@
 // "Report a mistake" under every learning page (shared by Genome Lab and Geography Lab). It only writes an email
 // in the learner's own mail app: nothing is sent or stored by the app.
 (function () {
-  const TO = 'gssolutions@gmail.com';
+  const TO = 'g.solutions.squared@gmail.com';
   const el = (t, a, ...k) => { const e = document.createElement(t); for (const n in a) n === 'text' ? e.textContent = a[n] : n.startsWith('on') ? e[n] = a[n] : e.setAttribute(n, a[n]); e.append(...k); return e; };
   const SKIP = ['family', 'settings', 'about'];
   function pageName(pane) {

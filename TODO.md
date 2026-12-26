@@ -39,7 +39,7 @@ Plan and topic-by-topic list: `docs/COVERAGE_PLAN.md`. Update this section whene
 ### Waiting on the owner
 - [x] Self-review of biology and geography questions, lessons and biology lab text (not a teacher review)
 - [x] Design check of the 39 new biology labs: 320px dark, 1280px light, blank and extreme values
-- [ ] Confirm the report address `gssolutions@gmail.com` is ours
+- [x] Report address confirmed: `g.solutions.squared@gmail.com`
 - [ ] Say yes to merging the working branch into main
 - [ ] Sync the `gsolutionssquared/gss-lms` fork so the live site updates
 - [ ] Publish Geography Lab installers (tag `geo-v0.0.2`), then re-tag `v0.0.2`
