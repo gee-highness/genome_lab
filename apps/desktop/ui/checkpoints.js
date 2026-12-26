@@ -40,7 +40,10 @@
     genetree: [['Genes with the same job in different species that come from a common ancestor are called', ['orthologues', 'paralogues only', 'viruses', 'chromosomes']], ['A gene copied inside one species creates', ['paralogues', 'orthologues only', 'a new species', 'a protein']]],
     magnify: [['A drawing is 30 mm long at 100 times magnification. The real length is', ['0.3 mm', '3 mm', '3000 mm', '30 mm']], ['How many micrometres are in 1 mm?', ['1000', '100', '10', '1 000 000']]],
     osmosis: [['A plant cell in a very concentrated sugar solution will', ['lose water and become flaccid or plasmolysed', 'gain water and burst', 'stay turgid', 'start active transport of water']], ['Which needs energy from respiration?', ['active transport', 'diffusion', 'osmosis', 'none of them']]],
-    photosynthesis: [['In dim light, adding more carbon dioxide will mostly', ['change little, because light is limiting', 'double the rate', 'stop photosynthesis', 'break down chlorophyll']], ['The products of photosynthesis are', ['glucose and oxygen', 'carbon dioxide and water', 'protein and nitrogen', 'oxygen and water']]]
+    photosynthesis: [['In dim light, adding more carbon dioxide will mostly', ['change little, because light is limiting', 'double the rate', 'stop photosynthesis', 'break down chlorophyll']], ['The products of photosynthesis are', ['glucose and oxygen', 'carbon dioxide and water', 'protein and nitrogen', 'oxygen and water']]],
+    transpiration: [['Water uptake is fastest when the air is', ['warm, dry and moving', 'cold and still', 'humid and dark', 'full of water vapour']], ['Water travels up a plant in the', ['xylem', 'phloem', 'stomata', 'cuticle']]],
+    diet: [['The test for starch uses', ['iodine solution', 'Benedict’s solution', 'biuret reagent', 'ethanol']], ['Most digested food is absorbed in the', ['small intestine', 'stomach', 'mouth', 'large intestine']]],
+    respiration: [['Anaerobic respiration in muscles makes', ['lactic acid', 'alcohol', 'oxygen', 'starch']], ['Gas exchange happens in the', ['alveoli', 'trachea', 'diaphragm', 'ribs']]]
   };
   root.GL_CHECKPOINTS = Q; if (typeof module !== 'undefined') module.exports = Q;
 })(typeof window !== 'undefined' ? window : globalThis);

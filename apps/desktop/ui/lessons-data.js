@@ -2,6 +2,21 @@
 // `tags` give topic-level links to syllabi; check exact statement numbers against your own syllabus.
 // lab: the lab to open ("inherit", "gene" or a Labs id).
 window.GL_LESSONS = [
+{ id: 'transpiration', title: 'Transport in plants', min: 15, lab: 'transpiration', tags: { EGCSE: '7.1', IGCSE: '8', CAPS: 'Gr 10 plants' },
+  steps: ['Xylem carries water and mineral ions up; phloem carries sucrose and amino acids.', 'Transpiration is the loss of water vapour from leaves, mostly through stomata.', 'It speeds up in warm, dry, windy and bright conditions.'],
+  qs: [{ q: 'Which tissue carries sucrose?', o: ['Xylem', 'Phloem', 'Cuticle', 'Root hair'], a: 1, why: 'Phloem carries dissolved food.' },
+       { q: 'A potometer mostly measures…', o: ['water uptake', 'oxygen release', 'starch made', 'leaf area'], a: 0, why: 'Uptake is close to, but not exactly, the water lost.' },
+       { q: 'Explain why a plant may wilt on a hot, windy day even in moist soil.', t: 'short', model: 'Water is lost by transpiration faster than roots can take it up, so cells lose turgor.', points: ['loss faster than uptake', 'cells lose turgor'] }] },
+{ id: 'diet', title: 'Diet and digestion', min: 15, lab: 'diet', tags: { EGCSE: '6.1, 6.3', IGCSE: '7', CAPS: 'Gr 9 life and living' },
+  steps: ['A balanced diet contains carbohydrates, fats, proteins, vitamins, minerals, fibre and water.', 'Digestion breaks large insoluble molecules into small soluble ones using enzymes.', 'Villi in the small intestine give a large surface for absorption.'],
+  qs: [{ q: 'Which deficiency causes anaemia?', o: ['Iron', 'Calcium', 'Iodine', 'Vitamin D'], a: 0, why: 'Iron is needed to make haemoglobin.' },
+       { q: 'Lipase breaks fats into…', o: ['amino acids', 'simple sugars', 'fatty acids and glycerol', 'starch'], a: 2, why: 'Lipase acts on fats and oils.' },
+       { q: 'Describe two ways the small intestine is adapted for absorption.', t: 'short', model: 'It is very long and has villi (and microvilli) giving a large surface area; villi have thin walls and a good blood supply.', points: ['large surface area', 'thin walls', 'good blood supply'] }] },
+{ id: 'respiration', title: 'Respiration and gas exchange', min: 15, lab: 'respiration', tags: { EGCSE: '9.0', IGCSE: '11, 12', CAPS: 'Gr 9 life and living' },
+  steps: ['Aerobic respiration uses oxygen and releases much energy, giving carbon dioxide and water.', 'Anaerobic respiration releases less energy: lactic acid in muscles, alcohol and carbon dioxide in yeast.', 'Alveoli are thin, moist, many and surrounded by capillaries.'],
+  qs: [{ q: 'Which gas is there more of in breathed-out air than breathed-in air?', o: ['Oxygen', 'Carbon dioxide', 'Nitrogen', 'Argon'], a: 1, why: 'Respiration produces carbon dioxide.' },
+       { q: 'When you breathe in, the diaphragm…', o: ['relaxes and domes up', 'contracts and flattens', 'does not move', 'closes the trachea'], a: 1, why: 'This makes the chest volume bigger and lowers the pressure.' },
+       { q: 'Explain what an oxygen debt is.', t: 'short', model: 'The extra oxygen needed after exercise to break down the lactic acid made by anaerobic respiration.', points: ['lactic acid built up', 'extra oxygen after exercise to remove it'] }] },
 { id: 'magnify', title: 'Size of specimens', min: 10, lab: 'magnify', tags: { EGCSE: '3.0', IGCSE: '2', CAPS: 'Gr 10 cells' },
   steps: ['Magnification = image size ÷ actual size.', 'So actual size = image size ÷ magnification. Measure in millimetres.', '1 mm = 1000 µm. Cells are usually measured in micrometres.'],
   qs: [{ q: 'A drawing is 50 mm long and the magnification is 500. What is the real length?', o: ['0.1 mm', '10 mm', '25 000 mm', '0.01 mm'], a: 0, why: '50 ÷ 500 = 0.1 mm.' },

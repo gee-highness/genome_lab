@@ -15,8 +15,9 @@ Plan and topic-by-topic list: `docs/COVERAGE_PLAN.md`. Update this section whene
 - [ ] Separate Cambridge IGCSE 2027 topics from EGCSE
 
 ### Stage 1: finish EGCSE
-- [x] Biology: magnification, movement in and out of cells, photosynthesis (lab, lesson, 3 questions each)
-- [ ] Biology: classification, plant transport, diet and digestion, heart, breathing and respiration, kidney, nerves, hormones, plant responses, reproduction and HIV, food webs, pollution
+- [x] Biology: magnification, movement in and out of cells, photosynthesis, diet, respiration (lab, lesson, 3 questions each)
+- [ ] Biology: heart and blood circulation (transpiration done)
+- [ ] Biology: classification, kidney, nerves, hormones, plant responses, reproduction and HIV, food webs, pollution
 - [ ] A lesson and 3 exam-style questions for every topic
 
 ### Stage 2: finish CAPS and IEB Grades 10 to 12
