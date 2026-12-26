@@ -90,6 +90,12 @@ test('course: the plain-words note matches the lab that is open', async p => {
   await p.evaluate(() => { GSS_COURSE.set({ s: 'caps', g: '4' }); openLab('skeleton'); }); await p.waitForTimeout(400); assert.match(await p.innerText('#lab-plain'), /bones/);
   await p.evaluate(() => openLab('living')); await p.waitForTimeout(400); assert.equal(await p.innerText('#lab-plain'), '');
 });
+test('course: lessons and exam questions follow the grade', async p => {
+  if (GEO) return;
+  await p.evaluate(() => GSS_COURSE.set({ s: 'caps', g: '10' })); await tab(p, 'learn'); await p.waitForTimeout(400); const t = await p.innerText('#pane-learn');
+  assert.match(t, /lessons for your grade/); assert.match(t, /Grade 10: /); assert.match(t, /Grade 10 · Cells/); assert.doesNotMatch(t, /Grade 12 · /);
+  await p.uncheck('#learn-mine'); await p.waitForTimeout(200); assert.match(await p.innerText('#pane-learn'), /Grade 12 · /);
+});
 if (axe) for (const scheme of ['light', 'dark']) test('axe (WCAG 2.1 A and AA): every tab and lab, ' + scheme, async p => {
   if (!GEO) await setSel(p, '#mode', 'lab'); await p.evaluate(axe); const bad = {}; const run = async w => { for (const v of await p.evaluate(() => axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa'], resultTypes: ['violations'] }).then(r => r.violations.map(v => [v.id, v.nodes.length, v.nodes[0].html.slice(0, 160)])))) (bad[v[0]] = bad[v[0]] || { ex: v[2], where: [] }).where.push(w); };
   await run('home'); await p.evaluate(() => { GSS_COURSE.set({ s: 'caps', g: '12' }); KIT.home(); document.querySelector('.course').open = true; }); await run('home with topics'); for (const t of await p.$$eval('[role=tab]', b => b.map(x => x.dataset.tab))) { await tab(p, t); await p.waitForTimeout(200); await run(t); } for (const id of await p.$$eval('#lab-pick option', o => o.map(x => x.value))) { await p.evaluate(id => openLab(id), id); await p.waitForTimeout(120); await run('lab ' + id); } assert.deepEqual(bad, {});

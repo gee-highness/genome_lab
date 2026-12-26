@@ -6,6 +6,90 @@
   const TERM = (q, ans) => ({ t: 'term', q, g: [ans], m: 1 });
   const W = (q, g, m) => ({ t: 'w', q, g, m: m || g.length });
   window.GL_NSC = [
+    { id: 'g10-1', grade: '10', topic: 'Chemistry of life', title: 'Testing a food', intro: 'A learner tests a sample of food. Iodine turns blue-black and biuret reagent turns purple.', parts: [
+      W('Name the TWO nutrients shown to be present.', ['starch', 'protein'], 2),
+      TERM('Name the small units that proteins are built from.', 'Amino acids'),
+      W('Give TWO functions of water in living things.', ['solvent for reactions', 'transport', 'temperature control', 'a reactant'], 2)] },
+    { id: 'g10-2', grade: '10', topic: 'Cells', title: 'Plant and animal cells', intro: 'A learner views onion cells and cheek cells with a microscope.', parts: [
+      W('Name TWO structures the onion cell has that the cheek cell does not.', ['cell wall', 'large central vacuole'], 2),
+      TERM('Name the organelle where aerobic respiration takes place.', 'Mitochondrion'),
+      W('Calculate the real length, in micrometres, of a cell drawn 40 mm long at 400 times magnification. Show your working.', ['40 ÷ 400 = 0.1 mm', '= 100 µm'], 2)] },
+    { id: 'g10-3', grade: '10', topic: 'Mitosis', title: 'The cell cycle', intro: 'A root tip is stained and examined.', parts: [
+      TERM('Name the stage in which chromosomes line up at the equator.', 'Metaphase'),
+      W('State TWO reasons why mitosis is important.', ['growth', 'repair', 'asexual reproduction', 'same number of chromosomes kept'], 2),
+      W('Explain how cancer is linked to mitosis.', ['control of the cell cycle is lost', 'cells divide without stopping and form a tumour'], 2)] },
+    { id: 'g10-4', grade: '10', topic: 'Plant and animal tissues', title: 'Tissues', intro: 'Tissues are groups of similar cells.', parts: [
+      TERM('Name the plant tissue that carries water.', 'Xylem'),
+      TERM('Name the animal tissue that carries impulses.', 'Nervous tissue'),
+      W('Explain how xylem vessels are suited to their job.', ['hollow, no cell contents', 'end walls gone so a continuous tube', 'thick lignified walls for support'], 3)] },
+    { id: 'g10-5', grade: '10', topic: 'Leaf', title: 'The leaf', intro: 'A cross-section of a dicot leaf is drawn.', parts: [
+      TERM('Name the layer where most photosynthesis takes place.', 'Palisade mesophyll'),
+      W('Give TWO functions of stomata.', ['let carbon dioxide in', 'let oxygen out', 'let water vapour out'], 2),
+      W('Explain how the spongy mesophyll helps gas exchange.', ['air spaces let gases diffuse', 'large moist surface area'], 2)] },
+    { id: 'g10-6', grade: '10', topic: 'Support and transport in plants', title: 'Water loss', intro: 'A potometer is used in still air and then in front of a fan.', parts: [
+      W('State the independent and dependent variables.', ['independent: wind (air movement)', 'dependent: rate of water uptake'], 2),
+      W('Explain the result you expect.', ['uptake is faster with the fan', 'water vapour is blown away, so the diffusion gradient stays steep'], 2),
+      TERM('Name the tissue that transports sugar.', 'Phloem')] },
+    { id: 'g10-7', grade: '10', topic: 'Support in animals', title: 'The elbow', intro: 'The arm bends and straightens.', parts: [
+      TERM('Name the muscle that contracts to bend the elbow.', 'Biceps'),
+      W('Explain what antagonistic muscles are.', ['a pair that act in opposite directions', 'muscles can only pull'], 2),
+      W('Give the difference between a tendon and a ligament.', ['tendon joins muscle to bone', 'ligament joins bone to bone'], 2)] },
+    { id: 'g10-8', grade: '10', topic: 'Transport in mammals', title: 'The heart', intro: 'Blood passes through the heart twice in one trip round the body.', parts: [
+      TERM('Name this kind of circulation.', 'Double circulation'),
+      W('Explain why the left ventricle wall is thicker than the right.', ['pumps blood to the whole body', 'needs higher pressure'], 2),
+      W('Give TWO differences between arteries and veins.', ['arteries have thicker muscular walls', 'veins have valves', 'arteries carry blood away from the heart', 'veins have a wider lumen'], 2)] },
+    { id: 'g10-9', grade: '10', topic: 'Biosphere to ecosystems', title: 'Ecosystems', intro: 'A pond has water plants, insects, fish and birds.', parts: [
+      TERM('Name the term for all the fish of one species in the pond.', 'Population'),
+      W('Name TWO abiotic factors that affect the pond.', ['temperature', 'light', 'oxygen', 'pH', 'water'], 2),
+      W('Explain why energy is lost along a food chain.', ['used in respiration and lost as heat', 'not all parts are eaten or digested'], 2)] },
+    { id: 'g10-10', grade: '10', topic: 'Biodiversity and classification', title: 'Classifying', intro: 'A scientist finds a small animal with six legs.', parts: [
+      TERM('Name the system of giving each species two names.', 'Binomial nomenclature'),
+      TERM('Name the phylum this animal belongs to.', 'Arthropoda'),
+      W('Give TWO differences between prokaryotic and eukaryotic cells.', ['prokaryotes have no nucleus', 'no membrane-bound organelles', 'usually smaller'], 2)] },
+    { id: 'g10-11', grade: '10', topic: 'History of life', title: 'Fossils', intro: 'Rock layers contain different fossils.', parts: [
+      W('Explain how the layers show relative age.', ['lower layers were laid down first', 'so their fossils are older'], 2),
+      TERM('Name the event in which many species die out in a short time.', 'Mass extinction'),
+      W('Give TWO causes suggested for mass extinctions.', ['asteroid impact', 'large volcanic eruptions', 'climate change', 'changes in sea level or oxygen'], 2)] },
+    { id: 'g11-1', grade: '11', topic: 'Photosynthesis', title: 'Limiting factors', intro: 'The rate of photosynthesis of a water plant is measured by counting bubbles.', parts: [
+      TERM('Name the gas in the bubbles.', 'Oxygen'),
+      W('State TWO factors that must be kept constant when testing light intensity.', ['temperature', 'carbon dioxide concentration', 'the same plant'], 2),
+      W('Explain why the rate stops rising at high light intensity.', ['another factor is now limiting', 'for example carbon dioxide or temperature'], 2)] },
+    { id: 'g11-2', grade: '11', topic: 'Animal nutrition', title: 'Digestion', intro: 'Food moves along the alimentary canal.', parts: [
+      TERM('Name the enzyme that digests fats.', 'Lipase'),
+      TERM('Name the organ that produces bile.', 'Liver'),
+      W('Explain TWO ways villi are suited to absorption.', ['large surface area', 'thin wall (one cell thick)', 'many capillaries', 'lacteal for fats'], 2)] },
+    { id: 'g11-3', grade: '11', topic: 'Respiration', title: 'Releasing energy', intro: 'Yeast is kept with sugar solution without oxygen.', parts: [
+      TERM('Name this type of respiration.', 'Anaerobic respiration (alcoholic fermentation)'),
+      W('Name the TWO products formed by the yeast.', ['alcohol (ethanol)', 'carbon dioxide'], 2),
+      W('Compare the energy released with and without oxygen.', ['much more ATP with oxygen', 'because glucose is broken down completely'], 2)] },
+    { id: 'g11-4', grade: '11', topic: 'Gas exchange', title: 'Surfaces', intro: 'Fish, insects and mammals exchange gases in different ways.', parts: [
+      TERM('Name the gas exchange structures of an insect.', 'Tracheae'),
+      W('Give THREE features of an efficient gas exchange surface.', ['large surface area', 'thin', 'moist', 'good transport or ventilation'], 3),
+      W('Explain the advantage of countercurrent flow in gills.', ['blood always meets water with more oxygen', 'diffusion happens along the whole gill'], 2)] },
+    { id: 'g11-5', grade: '11', topic: 'Excretion', title: 'The nephron', intro: 'Urine is formed in the kidney.', parts: [
+      TERM('Name the process that filters blood in the glomerulus.', 'Ultrafiltration (glomerular filtration)'),
+      W('Explain why there is no glucose in the urine of a healthy person.', ['glucose is filtered', 'all of it is reabsorbed in the proximal convoluted tubule'], 2),
+      W('Describe the effect of ADH on a hot day.', ['more ADH is released', 'collecting ducts become more permeable', 'more water is reabsorbed', 'less, more concentrated urine'], 3)] },
+    { id: 'g11-6', grade: '11', topic: 'Population ecology', title: 'Estimating', intro: 'Forty fish are caught, marked and released. Later 50 are caught and 8 are marked.', parts: [
+      W('Estimate the size of the population. Show your working.', ['40 × 50 ÷ 8', '= 250'], 2),
+      W('State TWO assumptions of this method.', ['marked fish mix evenly', 'no births, deaths or movement', 'marks stay on and do no harm'], 2),
+      TERM('Name the largest population an environment can support.', 'Carrying capacity')] },
+    { id: 'g11-7', grade: '11', topic: 'Micro-organisms', title: 'Disease', intro: 'A child is vaccinated against measles.', parts: [
+      TERM('Name the type of micro-organism that causes measles.', 'Virus'),
+      W('Explain why antibiotics do not treat measles.', ['antibiotics act on bacteria', 'viruses live inside host cells and lack those targets'], 2),
+      W('Explain how the vaccine gives immunity.', ['weakened or dead germ (or part) is given', 'antibodies and memory cells are made', 'fast, strong response on real infection'], 3)] },
+    { id: 'g11-8', grade: '11', topic: 'Plant diversity and reproduction', title: 'Plant groups', intro: 'Mosses, ferns, conifers and flowering plants are compared.', parts: [
+      TERM('Name a group that has no vascular tissue.', 'Mosses (bryophytes)'),
+      W('Give TWO advantages of seeds.', ['food store', 'protective coat', 'can stay dormant', 'dispersal'], 2),
+      W('Explain why mosses need water to reproduce.', ['sperm swim to the egg'], 1)] },
+    { id: 'g11-9', grade: '11', topic: 'Animal diversity', title: 'Body plans', intro: 'An earthworm and a jellyfish are compared.', parts: [
+      TERM('Name the symmetry of the jellyfish.', 'Radial symmetry'),
+      TERM('Name the fluid-filled body cavity of the earthworm.', 'Coelom'),
+      W('Explain one advantage of bilateral symmetry.', ['a head end with sense organs', 'directed movement to find food'], 2)] },
+    { id: 'g11-10', grade: '11', topic: 'Human impact', title: 'Water pollution', intro: 'Fertiliser washes into a dam.', parts: [
+      TERM('Name the process of nutrient enrichment.', 'Eutrophication'),
+      W('Explain how this leads to the death of fish.', ['algae bloom blocks light', 'plants die', 'bacteria decompose them and use up oxygen', 'fish suffocate'], 3),
+      W('Suggest TWO ways to reduce it.', ['use less fertiliser', 'do not apply before heavy rain', 'plant buffer strips', 'treat sewage'], 2)] },
     { id: 'n-ner1', topic: 'Nervous system and senses', title: 'A reflex and the eye', intro: 'A learner touches a hot pot and pulls their hand away before feeling pain.', parts: [
       TERM('Name this kind of fast, automatic response.', 'Reflex action'),
       W('List, in order, the parts of the pathway from the receptor to the effector.', ['receptor', 'sensory neurone', 'interneurone in the spinal cord', 'motor neurone', 'effector (muscle)'], 5),
@@ -158,5 +242,6 @@
       W('Suggest how the learner can make the results more reliable.', ['Repeat each temperature several times and calculate the mean', 'Use more temperatures'], 1)] },
   ];
   // number the parts
+  for (const q of window.GL_NSC) { q.grade = q.grade || '12'; }
   for (const q of window.GL_NSC) q.parts.forEach((p, i) => { p.n = (window.GL_NSC.indexOf(q) + 1) + '.' + (i + 1); p.m = p.m || 1; });
 })();

@@ -82,10 +82,10 @@
     clock.textContent = 'Time left: ' + fmt(left);
     qs.forEach(q => { const sub = h('div', { class: 'card' }); box.append(sub); examView(sub, q, () => {}); sub.firstChild.remove(); });
   }
-  function paperCard(box, back) {
+  function paperCard(box, back, from) {
     const n = h('input', { type: 'number', min: 5, max: 150, value: 30, 'aria-label': 'Marks for the paper' });
     return h('div', { class: 'card' }, h('b', { text: 'Build a timed paper' }), h('br'), h('label', {}, 'Marks: ', n), ' ', h('button', { text: 'Start', onclick: () => {
-      const want = Math.max(5, +n.value || 30), pool = (window.GL_NSC || []).slice().sort(() => Math.random() - 0.5), pick = []; let sum = 0;
+      const want = Math.max(5, +n.value || 30), pool = from().slice().sort(() => Math.random() - 0.5), pick = []; let sum = 0;
       for (const q of pool) { const m = q.parts.reduce((a, x) => a + x.m, 0); if (sum + m <= want) { pick.push(q); sum += m; } }
       if (!pick.length) return; paperView(box, pick, back);
     } }), h('p', { class: 'hint', text: 'Random questions up to that many marks. About one minute per mark, like the real paper.' }));
@@ -108,17 +108,20 @@
     const sel = h('select', { id: 'learn-syl', 'aria-label': 'Syllabus' }); for (const [v, t] of SYL) sel.append(new Option(t, v));
     const fromCourse = c => !c ? '' : c.s === 'egcse' ? 'EGCSE' : c.s === 'ieb' ? 'IEB' : +c.g >= 10 ? 'CAPS' : +c.g >= 7 ? 'CAPS-SP' : 'CAPS-IP';
     try { sel.value = localStorage.getItem('gl-syl') || fromCourse(window.GSS_COURSE && GSS_COURSE.get()); } catch (e) { }
-    if (window.GSS_COURSE) GSS_COURSE.on(c => { if (c) { sel.value = fromCourse(c); sel.dispatchEvent(new Event('change')); } });
-    const list = h('div'), exam = h('div'), prog = h('div');
-    const examList = () => { const p = load(); exam.replaceChildren(h('h3', { text: 'Exam practice (NSC style, Grade 12 Life Sciences)' }), h('p', { class: 'hint', text: 'Questions with marks and a marking guideline, written fresh for Genome Lab (not past papers). Answer, then compare with the guideline and tick the points you earned.' })); exam.append(paperCard(exam, examList)); for (const q of window.GL_NSC || []) { const m = q.parts.reduce((a, x) => a + x.m, 0); exam.append(h('div', { class: 'card' }, h('b', { text: q.title }), ' ', h('span', { class: 'hint', text: q.topic + ' \u00b7 ' + m + ' marks' + (p['nsc:' + q.id] ? ' \u00b7 last ' + p['nsc:' + q.id].right + '/' + p['nsc:' + q.id].of : '') }), h('br'), h('button', { text: 'Practise', onclick: () => { list.hidden = true; prog.hidden = true; const box = h('div'); exam.replaceChildren(box); examView(box, q, () => { list.hidden = false; prog.hidden = false; home(); }); } }))); } };
+    if (window.GSS_COURSE) GSS_COURSE.on(c => { if (c) { sel.value = fromCourse(c); mine.checked = true; home(); } });
+    const list = h('div'), exam = h('div'), prog = h('div'), mine = h('input', { type: 'checkbox', id: 'learn-mine' }); mine.checked = true;
+    const course = () => window.GSS_COURSE && GSS_COURSE.get(), topicNames = l => window.GSS_COURSE ? GSS_COURSE.topicsOf(l.topicLab || l.lab) : [];
+    const mineLabel = h('label', { class: 'chk' }, mine, ' Only my grade');
+    const examPool = () => { const c = course(); return (window.GL_NSC || []).filter(q => !(mine.checked && c && c.s !== 'egcse' && +c.g >= 10) || q.grade === c.g); };
+    const examList = () => { const p = load(); exam.replaceChildren(h('h3', { text: 'Exam practice (NSC style, Grades 10 to 12 Life Sciences)' }), h('p', { class: 'hint', text: 'Questions with marks and a marking guideline, written fresh for Genome Lab (not past papers). Answer, then compare with the guideline and tick the points you earned.' })); exam.append(paperCard(exam, examList, examPool)); for (const q of examPool()) { const m = q.parts.reduce((a, x) => a + x.m, 0); exam.append(h('div', { class: 'card' }, h('b', { text: q.title }), ' ', h('span', { class: 'hint', text: 'Grade ' + q.grade + ' \u00b7 ' + q.topic + ' \u00b7 ' + m + ' marks' + (p['nsc:' + q.id] ? ' \u00b7 last ' + p['nsc:' + q.id].right + '/' + p['nsc:' + q.id].of : '') }), h('br'), h('button', { text: 'Practise', onclick: () => { list.hidden = true; prog.hidden = true; const box = h('div'); exam.replaceChildren(box); examView(box, q, () => { list.hidden = false; prog.hidden = false; home(); }); } }))); } };
     const home = () => {
       const p = load(); list.replaceChildren(); try { localStorage.setItem('gl-syl', sel.value); } catch (e) { }
-      const ls = window.GL_LESSONS.filter(l => !sel.value || tagOf(l));
-      list.append(h('p', { class: 'hint', text: ls.length + ' lessons' + (sel.value ? ' linked to ' + sel.options[sel.selectedIndex].text : '') + '. Links are at topic level; always check your own syllabus document.' }));
-      for (const l of ls) list.append(h('div', { class: 'card' }, h('b', { text: l.title }), ' ', h('span', { class: 'hint', text: l.min + ' min' + (sel.value ? ' · ' + sel.value + ' ' + tagOf(l) : '') + (p[l.id] ? ' · score ' + p[l.id].right + '/' + p[l.id].of : '') }), h('br'), h('button', { text: p[l.id] ? 'Review' : 'Start', onclick: () => lessonView(list, l, home) })));
+      mineLabel.hidden = !course(); const only = mine.checked && !!course(), ls = window.GL_LESSONS.filter(l => only ? topicNames(l).length : !sel.value || tagOf(l));
+      list.append(h('p', { class: 'hint', text: ls.length + ' lessons' + (only ? ' for your grade' : sel.value ? ' linked to ' + sel.options[sel.selectedIndex].text : '') + '. Links are at topic level; always check your own syllabus document.' }));
+      for (const l of ls) list.append(h('div', { class: 'card' }, h('b', { text: l.title }), ' ', h('span', { class: 'hint', text: l.min + ' min' + (topicNames(l).length ? ' · ' + GSS_COURSE.gradeName(course().g) + ': ' + topicNames(l).join(', ') : sel.value && tagOf(l) ? ' · ' + sel.value + ' ' + tagOf(l) : '') + (p[l.id] ? ' · score ' + p[l.id].right + '/' + p[l.id].of : '') }), h('br'), h('button', { text: p[l.id] ? 'Review' : 'Start', onclick: () => lessonView(list, l, home) })));
       examList();
       summary(prog);
     };
-    sel.onchange = home; pane.replaceChildren(h('label', {}, h('span', { text: 'My syllabus' }), h('br'), sel), list, exam, prog); home();
+    sel.onchange = () => { mine.checked = false; home(); }; mine.onchange = home; pane.replaceChildren(h('label', {}, h('span', { text: 'My syllabus' }), h('br'), sel), mineLabel, list, exam, prog); home();
   };
 })();

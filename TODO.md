@@ -11,7 +11,8 @@ Plan and topic-by-topic list: `docs/COVERAGE_PLAN.md`. Update this section whene
 - [x] Progress by topic in the Family tab and printed report
 - [x] Wording: only claim what the content covers
 - [x] Age levels replaced by grade; "5 to 7" removed
-- [ ] Tag every lesson and exam question with grade and topic
+- [x] Biology lessons and exam questions show grade and topic
+- [ ] Geography: tag lessons and exam questions with grade and topic
 - [ ] Separate Cambridge IGCSE 2027 topics from EGCSE
 
 ### Stage 1: finish EGCSE
@@ -22,7 +23,8 @@ Plan and topic-by-topic list: `docs/COVERAGE_PLAN.md`. Update this section whene
 - [x] Biology: tissues, skeleton, immunity, plant and animal diversity, population ecology, vertebrate reproduction, human evolution, chemistry of life, mitosis, senses (63 labs)
 - [x] Biology: CAPS Grades 4 to 9 topic headings (69 labs; six simple activities for Grades 4 to 6)
 - [x] Biology: history of life, gas exchange, Grade 5 and 6 activities (76 labs); 6 more Grade 12 exam questions for the timed paper
-- [ ] Biology: Grade 10 and 11 exam questions; a teacher check
+- [x] Biology: Grade 10 and 11 exam questions (one per topic)
+- [ ] Biology: a teacher check of all new content [owner]
 - [ ] Biology: a teacher check of every Grade 10 to 12 topic
 - [ ] Practice papers in the current exam format
 - [ ] Check the IEB assessment guidelines for anything beyond CAPS

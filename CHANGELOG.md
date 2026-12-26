@@ -7,6 +7,7 @@
 - Eleven CAPS and IEB Grade 10 to 12 biology labs with lessons (63 labs).
 - Six activities for Grades 4 to 6 (69 labs); Grade 4 to 9 topic ratings updated.
 - History of life, gas exchange and five Grade 5 and 6 activities (76 labs); six new Grade 12 exam questions.
+- One exam question for every Grade 10 and 11 topic; lessons and questions show grade and topic, with an “Only my grade” filter.
 - Choose your syllabus and grade (CAPS, IEB or EGCSE): see your topics, which the app covers, and progress by topic in Family.
 - Age levels are replaced by the grade choice.
 - New design for both labs (`docs/DESIGN.md`): searchable lab catalogue, progress strip, bottom navigation on phones, readable self-hosted fonts, light and dark themes.

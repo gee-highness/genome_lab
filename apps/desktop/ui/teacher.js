@@ -29,7 +29,7 @@
     const body = h('div'); d.append(body);
     // assignment builder
     const cls = h('input', { value: 'Class 1', 'aria-label': 'Class name' }), due = h('input', { type: 'date', 'aria-label': 'Due date' });
-    const items = [...(window.GL_LESSONS || []).map(l => ['l:' + l.id, l.title + ' (lesson)']), ...(window.GL_NSC || []).map(q => ['e:' + q.id, q.title + ' (exam, ' + examTotal(q) + ' marks)'])];
+    const items = [...(window.GL_LESSONS || []).map(l => ['l:' + l.id, l.title + ' (lesson)']), ...(window.GL_NSC || []).map(q => ['e:' + q.id, q.title + ' (Grade ' + q.grade + ' exam, ' + examTotal(q) + ' marks)'])];
     const checks = items.map(([id, t]) => { const c = h('input', { type: 'checkbox', value: id }); return [c, h('label', { class: 'chk' }, c, ' ' + t, h('br'))]; });
     body.append(h('h4', { text: 'Make an assignment file' }), h('label', {}, 'Class: ', cls), ' ', h('label', {}, 'Due: ', due), h('div', { style: 'max-height:180px;overflow:auto;border:1px solid #ccc;padding:6px;margin:6px 0' }, checks.map(c => c[1])),
       h('button', { text: 'Save assignment file', onclick: () => { const sel = checks.filter(c => c[0].checked).map(c => c[0].value); if (!sel.length) return; dl('assignment-' + cls.value.replace(/\W+/g, '-') + '.json', JSON.stringify({ format: 'gl-assignment', v: 1, class: cls.value, due: due.value, items: sel }, null, 1), 'application/json'); } }),

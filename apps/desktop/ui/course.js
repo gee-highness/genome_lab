@@ -49,5 +49,7 @@
     return el('div', {}, el('h4', { text: 'Progress by topic: ' + name(c) }), el('p', { class: 'hint', text: 'Trying a lab is a start, not proof the topic is learnt. ' + honest(c) }),
       el('div', { style: 'overflow-x:auto' }, el('table', { class: 'bytopic' }, el('thead', {}, el('tr', {}, ['Topic', 'Content', 'Labs tried'].map(x => el('th', { scope: 'col', text: x })))), el('tbody', {}, rows.map(x => el('tr', {}, x.map(v => el('td', { text: v }))))))));
   }
-  window.GSS_COURSE = { get, set, on, topics, panel, report, SYL };
+  // the chosen grade's topic names that use this lab
+  const topicsOf = id => { const c = get(); return c ? topics(c).filter(t => t[2].includes(id)).map(t => t[0]) : []; };
+  window.GSS_COURSE = { get, set, on, topics, topicsOf, gradeName, panel, report, SYL };
 })();
