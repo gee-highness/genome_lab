@@ -39,7 +39,7 @@ Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs t
 - [x] C8 New labs carry evidence wording (illustrative picture, thought experiment, guideline-level evidence, fictional cases, reference data)
 
 ## D. Learning layer
-- [ ] D1 Gr 10 to 11 and primary/senior-phase content once CAPS documents are provided [blocked: needs official CAPS PDFs]
+- [ ] D1 Gr 4 to 11 content: the official CAPS documents were read in December 2026, so this is no longer blocked. See `docs/COVERAGE_PLAN.md`
 - [~] D2 Hand-picked, PubMed-verified references added for kids, cells, sexrepro and trials (pack 2026.12.4); the chi-square lesson (unigen) still has none, as no suitable article was found
 - [x] D3 Exam practice: timed mode and "build a paper" (random questions up to N marks)
 - [x] D4 NSC-style bank: 25 questions, 162 marks (Gr 12 genetics, meiosis, evolution, DNA, skills)

@@ -13,6 +13,7 @@ Read this before touching anything a person sees. Then read only the parts of th
 |---|---|
 | Either lab app | `docs/DESIGN.md` (rules and tokens) and `docs/PRODUCT.md` (who it is for). In `gss-lms` both are under `geography-lab/docs/` |
 | What was already found and what is still open | `docs/CRITIQUE.md`, same folder |
+| Adding or planning content | `docs/COVERAGE_PLAN.md`, same folder: what each syllabus needs, what is missing, and the order of work |
 | GSS LMS screens | The "GSS LMS" part of `CLAUDE.md` in the `gss-lms` repository. It has no design document yet: write one before redesigning it |
 | Which outside reference helps | `references/repos.md` beside this file |
 
