@@ -63,7 +63,13 @@
     population: [['The most a habitat can support is the…', ['carrying capacity', 'birth rate', 'biome', 'niche']], ['Mark 20, catch 20, 5 marked. Estimate?', ['80', '100', '45', '400']]],
     vertrepro: [['Laying shelled eggs is called…', ['oviparous', 'viviparous', 'ovoviviparous', 'precocial']], ['Which young can move about soon after hatching?', ['precocial', 'altricial', 'larval', 'none']]],
     humanevo: [['Which came first?', ['walking upright', 'a very large brain', 'farming', 'writing']], ['Homo naledi was found in…', ['South Africa', 'Europe', 'Asia', 'America']]],
-    senses: [['For near vision the lens becomes…', ['rounder', 'flatter', 'darker', 'smaller']], ['Balance is controlled mainly by the…', ['cerebellum', 'cerebrum', 'medulla', 'pituitary']]]
+    senses: [['For near vision the lens becomes…', ['rounder', 'flatter', 'darker', 'smaller']], ['Balance is controlled mainly by the…', ['cerebellum', 'cerebrum', 'medulla', 'pituitary']]],
+    living: [['Which is living?', ['a tree', 'a rock', 'a spoon', 'a cloud']], ['Paper in a book was…', ['once living', 'never living', 'still living', 'an animal']]],
+    parts: [['Which part takes in water?', ['roots', 'flower', 'leaves', 'fruit']], ['Where are most seeds made?', ['flower', 'root', 'stem', 'bark']]],
+    plantneeds: [['A plant kept in a dark box turns…', ['yellow', 'blue', 'red', 'black']], ['Which does a plant not need to grow?', ['music', 'water', 'light', 'air']]],
+    habitats: [['A frog’s eggs need…', ['water', 'sand', 'snow', 'a nest in a tree']], ['Which is a desert animal?', ['gemsbok', 'frog', 'fish', 'monkey']]],
+    lifecycle: [['A young frog with a tail and no legs is a…', ['tadpole', 'pupa', 'larva of a fly', 'chick']], ['What comes after a caterpillar?', ['pupa', 'egg', 'adult', 'seed']]],
+    foodprocess: [['Why does a fridge help?', ['cold slows germs', 'cold adds water', 'it adds salt', 'it cooks food']], ['Which keeps food by removing water?', ['drying', 'boiling', 'washing', 'chopping']]]
   };
   root.GL_CHECKPOINTS = Q; if (typeof module !== 'undefined') module.exports = Q;
 })(typeof window !== 'undefined' ? window : globalThis);

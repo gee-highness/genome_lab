@@ -5,6 +5,7 @@
 - New EGCSE labs: transpiration, diet and digestion, respiration (43 labs).
 - New labs: cells, classification, heart, kidneys, coordination, plant responses, reproduction, food chains, pollution (52 labs). Every EGCSE biology topic now has a lab.
 - Eleven CAPS and IEB Grade 10 to 12 biology labs with lessons (63 labs).
+- Six activities for Grades 4 to 6 (69 labs); Grade 4 to 9 topic ratings updated.
 - Choose your syllabus and grade (CAPS, IEB or EGCSE): see your topics, which the app covers, and progress by topic in Family.
 - Age levels are replaced by the grade choice.
 - New design for both labs (`docs/DESIGN.md`): searchable lab catalogue, progress strip, bottom navigation on phones, readable self-hosted fonts, light and dark themes.

@@ -78,7 +78,7 @@ In EGCSE Biology, half the teaching time is Section II (how the body and plants 
 
 ### Faults found on the way
 
-Since the figures below: EGCSE biology is complete at topic level (52 labs, a lesson for every topic), not yet checked by a teacher. CAPS Grade 10 to 12 life sciences ratings in the app have since been re-judged (all covered except gas exchange, partly; history of life, partly).
+Since the figures below: EGCSE biology is complete at topic level (52 labs, a lesson for every topic), not yet checked by a teacher. CAPS Grade 10 to 12 life sciences ratings in the app have since been re-judged (all covered except gas exchange, partly; history of life, partly). Grades 4 to 9: covered at heading level, with skeletons, food chains, photosynthesis, nutrition and ecosystems in Grades 5 and 6 only partly (those labs are written for older learners).
 
 Faults 1 to 4 are fixed: syllabus and grade replaced the age levels, and the site wording is corrected.
 
