@@ -69,7 +69,14 @@
     plantneeds: [['A plant kept in a dark box turns…', ['yellow', 'blue', 'red', 'black']], ['Which does a plant not need to grow?', ['music', 'water', 'light', 'air']]],
     habitats: [['A frog’s eggs need…', ['water', 'sand', 'snow', 'a nest in a tree']], ['Which is a desert animal?', ['gemsbok', 'frog', 'fish', 'monkey']]],
     lifecycle: [['A young frog with a tail and no legs is a…', ['tadpole', 'pupa', 'larva of a fly', 'chick']], ['What comes after a caterpillar?', ['pupa', 'egg', 'adult', 'seed']]],
-    foodprocess: [['Why does a fridge help?', ['cold slows germs', 'cold adds water', 'it adds salt', 'it cooks food']], ['Which keeps food by removing water?', ['drying', 'boiling', 'washing', 'chopping']]]
+    foodprocess: [['Why does a fridge help?', ['cold slows germs', 'cold adds water', 'it adds salt', 'it cooks food']], ['Which keeps food by removing water?', ['drying', 'boiling', 'washing', 'chopping']]],
+    lifehistory: [['Which came first on Earth?', ['bacteria', 'dinosaurs', 'mammals', 'land plants']], ['After two half-lives, how much is left?', ['25 percent', '50 percent', '75 percent', 'none']]],
+    gasexchange: [['Insects take air to their cells through…', ['tracheae', 'gills', 'lungs', 'skin only']], ['Countercurrent flow means blood and water…', ['move in opposite directions', 'move together', 'stand still', 'mix']]],
+    bones: [['The ribs protect the…', ['heart and lungs', 'brain', 'feet', 'eyes']], ['A crab has its skeleton…', ['outside', 'inside', 'in its head', 'nowhere']]],
+    foodchain: [['A food chain starts with a…', ['plant', 'lion', 'frog', 'snake']], ['Where does a plant get its energy?', ['the Sun', 'the soil only', 'animals', 'the Moon']]],
+    plantfood: [['Which gas do plants give out in light?', ['oxygen', 'smoke', 'helium', 'steam only']], ['Food is mostly made in the…', ['leaves', 'roots', 'flowers', 'bark']]],
+    healthyfood: [['Which is a protein food?', ['eggs', 'sugar', 'oil', 'juice']], ['Which do we need every day?', ['clean water', 'sweets', 'salt snacks', 'fizzy drinks']]],
+    ecosystem: [['Which is non-living?', ['sunlight', 'a fish', 'a reed', 'a fungus']], ['Pollution in a pond mostly…', ['harms living things', 'helps fish', 'adds sunlight', 'does nothing']]]
   };
   root.GL_CHECKPOINTS = Q; if (typeof module !== 'undefined') module.exports = Q;
 })(typeof window !== 'undefined' ? window : globalThis);

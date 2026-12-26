@@ -6,6 +6,36 @@
   const TERM = (q, ans) => ({ t: 'term', q, g: [ans], m: 1 });
   const W = (q, g, m) => ({ t: 'w', q, g, m: m || g.length });
   window.GL_NSC = [
+    { id: 'n-ner1', topic: 'Nervous system and senses', title: 'A reflex and the eye', intro: 'A learner touches a hot pot and pulls their hand away before feeling pain.', parts: [
+      TERM('Name this kind of fast, automatic response.', 'Reflex action'),
+      W('List, in order, the parts of the pathway from the receptor to the effector.', ['receptor', 'sensory neurone', 'interneurone in the spinal cord', 'motor neurone', 'effector (muscle)'], 5),
+      MC('Which part of the brain controls balance?', ['cerebrum', 'cerebellum', 'medulla', 'hypothalamus'], 1, 'The cerebellum.'),
+      W('Explain how the eye adjusts to look at a near object.', ['ciliary muscles contract', 'suspensory ligaments slacken', 'lens becomes more convex', 'light is bent more onto the retina'], 4)] },
+    { id: 'n-end1', topic: 'Endocrine system and homeostasis', title: 'Blood glucose', intro: 'A person eats a meal rich in carbohydrate.', parts: [
+      TERM('Name the hormone released when blood glucose rises.', 'Insulin'),
+      TERM('Name the organ that releases this hormone.', 'Pancreas'),
+      W('Describe how the hormone brings blood glucose back to normal.', ['cells take up more glucose', 'liver (and muscles) store glucose as glycogen', 'blood glucose falls, so less hormone is released (negative feedback)'], 3),
+      W('Explain how the body loses more heat on a hot day.', ['sweat evaporates and cools the skin', 'blood vessels near the skin widen (vasodilation)', 'more heat is lost from the blood'], 3)] },
+    { id: 'n-rep1', topic: 'Human reproduction', title: 'The menstrual cycle', intro: 'A cycle lasts 28 days.', parts: [
+      TERM('Name the hormone whose surge causes ovulation.', 'Luteinising hormone (LH)'),
+      MC('Where does fertilisation usually take place?', ['ovary', 'oviduct (fallopian tube)', 'uterus', 'vagina'], 1, 'In the oviduct.'),
+      W('Describe the role of progesterone.', ['keeps the uterus lining thick', 'ready for implantation', 'inhibits FSH (and LH)'], 2),
+      W('Give THREE functions of the placenta.', ['passes oxygen to the fetus', 'passes nutrients', 'removes carbon dioxide and urea', 'passes antibodies', 'makes hormones'], 3)] },
+    { id: 'n-ver1', topic: 'Reproduction in vertebrates', title: 'Strategies', intro: 'A frog lays thousands of eggs in water; an elephant has one calf after a long pregnancy.', parts: [
+      TERM('Name the type of fertilisation in a frog.', 'External fertilisation'),
+      TERM('Name the term for giving birth to live young fed through a placenta.', 'Vivipary'),
+      W('Explain why the frog produces so many eggs.', ['fertilisation is external so many gametes are lost', 'little parental care', 'few offspring survive'], 3),
+      W('Give TWO advantages of the amniotic egg for life on land.', ['shell stops drying out', 'fluid protects the embryo', 'food stored in the yolk', 'gas exchange through the shell'], 2)] },
+    { id: 'n-pla1', topic: 'Plant responses', title: 'Auxins', intro: 'Young shoots are lit from one side.', parts: [
+      TERM('Name the growth response towards light.', 'Phototropism'),
+      W('Explain how auxin causes the shoot to bend.', ['auxin is made in the tip', 'more moves to the shaded side', 'cells there elongate more', 'shoot bends towards the light'], 4),
+      W('Describe the control needed in this investigation.', ['identical shoots lit evenly (or with covered tips)', 'all other conditions the same'], 2),
+      MC('Which hormone helps seeds germinate?', ['gibberellin', 'insulin', 'abscisic acid', 'adrenaline'], 0, 'Gibberellins.')] },
+    { id: 'n-hev1', topic: 'Human evolution', title: 'Fossils and features', intro: 'Scientists compare the skulls and pelvises of apes and early hominins.', parts: [
+      W('Give THREE differences between a human skull and a chimpanzee skull.', ['larger braincase in humans', 'flatter face', 'smaller jaws and canines', 'foramen magnum further forward', 'smaller brow ridges'], 3),
+      W('Explain what a forward foramen magnum shows.', ['the skull sat on top of the spine', 'the animal walked upright on two legs'], 2),
+      TERM('Name the hypothesis that modern humans spread from Africa.', 'Out of Africa hypothesis'),
+      W('State TWO kinds of evidence for that hypothesis.', ['fossils: the oldest are in Africa', 'mitochondrial DNA is most varied in Africa', 'Y chromosome evidence'], 2)] },
     { id: 'n-dna1', topic: 'DNA: the code of life', title: 'Protein synthesis', intro: 'Part of a gene has this template strand of DNA: TAC CCT GGA ACT.\nUse this part of the genetic code: AUG = methionine, GGA = glycine, CCU = proline, CCC = proline, UGA = stop.', parts: [
       TERM('Name the process in which mRNA is made from a DNA template.', 'Transcription'),
       W('Write down the base sequence of the mRNA made from this template strand.', ['AUG GGA CCU UGA', 'every base is the complement of the template, with U instead of T (mark for correct complement; the second mark is for U in place of T)'].slice(0, 1).concat(['U used (not T) in the mRNA']), 2),
