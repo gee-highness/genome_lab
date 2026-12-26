@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- Choose your syllabus and grade (CAPS, IEB or EGCSE): see your topics, which the app covers, and progress by topic in Family.
+- Age levels are replaced by the grade choice.
 - New design for both labs (`docs/DESIGN.md`): searchable lab catalogue, progress strip, bottom navigation on phones, readable self-hosted fonts, light and dark themes.
 - Charts: round axis numbers, legends clear of the data, labels that fit on a phone, bars below zero.
 - Number fields correct empty or out-of-range values and say so, instead of showing NaN or an engine error.

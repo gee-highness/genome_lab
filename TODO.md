@@ -3,6 +3,41 @@
 Last audit: 2026-12-09 (branch `build/full`). This file is the single tracker. Rules: offline first on every device; online only for updates and optional downloads; safety rules in `docs/UPDATED_PLAN.md` section 5; merge to `main` only when section Z is all ticked (owner items aside).
 Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs the owner's accounts, devices or people · [blocked] needs an input I do not have.
 
+## Now: syllabus coverage (CAPS, IEB, EGCSE)
+Plan and topic-by-topic list: `docs/COVERAGE_PLAN.md`. Update this section whenever an item starts, finishes or appears.
+
+### Stage 0: easy to find and honest
+- [x] Ask for syllabus and grade; show the topics covered, partly covered and missing
+- [x] Progress by topic in the Family tab and printed report
+- [x] Wording: only claim what the content covers
+- [x] Age levels replaced by grade; "5 to 7" removed
+- [ ] Tag every lesson and exam question with grade and topic
+- [ ] Separate Cambridge IGCSE 2027 topics from EGCSE
+
+### Stage 1: finish EGCSE
+- [ ] Biology: classification, microscope, movement in cells, photosynthesis, plant transport, diet and digestion, heart, breathing and respiration, kidney, nerves, hormones, plant responses, reproduction and HIV, food webs, pollution
+- [ ] A lesson and 3 exam-style questions for every topic
+
+### Stage 2: finish CAPS and IEB Grades 10 to 12
+- [ ] Biology: tissues, skeleton and muscles, micro-organisms and immunity, plant and animal diversity, population ecology, vertebrate reproduction, human evolution
+- [ ] Practice papers in the current exam format
+- [ ] Check the IEB assessment guidelines for anything beyond CAPS
+
+### Stage 3: Grades 4 to 9
+- [ ] Simpler versions of labs, new activities and lessons
+
+### Stage 4: every user
+- [ ] Real learners, parents and teachers; a screen reader; slow phones [owner]
+- [ ] A biology and a geography teacher check the topic ratings [owner]
+
+### Waiting on the owner
+- [ ] Say yes to merging the working branch into main
+- [ ] Sync the `gsolutionssquared/gss-lms` fork so the live site updates
+- [ ] Publish Geography Lab installers (tag `geo-v0.0.2`), then re-tag `v0.0.2`
+
+### Open design items (docs/CRITIQUE.md)
+- [ ] Long introductions on phones; "reset this lab"; first-use guide; one way of updating; wide table; sliders
+
 ## Audit summary (what exists today)
 - Rust workspace: genome-core (22 teaching modules), genome-data (7 live sources, offline cache and bundled snapshot, Evidence pack), genome-api (JSON gateway), genome-wasm, genome-cli. Tests, clippy and fmt pass locally.
 - Desktop app (Tauri v2): Gene lab, Learn (26 lessons, 75 questions, 11 NSC-style exam questions, syllabus picker incl. South Africa), Inheritance (Cross lab), Labs (18), Evolution, Cancer, Medicine (variants, drugs, trials explorer), Data (offline, evidence pack, export).

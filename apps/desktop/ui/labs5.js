@@ -1,4 +1,4 @@
-// L4 population scenarios, L5 medicine concepts, G5 organisms, G2/R4 content packs, G3 region finder, P3 challenges, P1 age bands, P4 read aloud.
+// L4 population scenarios, L5 medicine concepts, G5 organisms, G2/R4 content packs, G3 region finder, P3 challenges, plain words for young grades, P4 read aloud.
 (function () {
   const { h, field, num, canvas, lineChart, table, note, out, button, $ } = GLH;
   const L = window.GL_EXTRA_LABS = window.GL_EXTRA_LABS || [];
@@ -131,23 +131,17 @@
     }
   });
 
-  // ---------- wrap setupLabs: P1 age bands and P4 read aloud ----------
-  const BAND = ['5 to 7', '8 to 11', '12 to 15', '16 to 18', 'University', 'Researcher'];
-  const MINB = { zoom: 0, challenges: 0, organisms: 1, dna: 1, breeding: 1, timeline: 1, variation: 2, pedigree: 2, course: 2, karyotype: 2, browser: 2, whereexpressed: 2, region: 2, align: 4, pgx: 4, yourdna: 4, medconcepts: 4, packs: 4, proteinchange: 3, genetree: 3 };
+  // ---------- wrap setupLabs: plain words for young grades and P4 read aloud ----------
   const PLAIN = { zoom: 'Your body is made of tiny cells. Inside each cell is a long string of letters called DNA. This lab zooms in to show you.', challenges: 'Games with the letters of DNA. Answer ten questions and beat your best score!', organisms: 'Every living thing has DNA, even plants, cows and tiny germs. See how big each one’s DNA is.', dna: 'DNA is made of four letters. They pair up like puzzle pieces. Build some and see what they make.', breeding: 'Farmers pick the best plants and animals to be parents. Over time the babies change.', timeline: 'Life on Earth is very, very old. Scroll through its story.', variation: 'Why are no two people exactly alike? Some things come from genes and some from how we live.', pedigree: 'A family tree can show who carries a trait. Square and circle shapes show boys and girls.', course: 'Medicine only works if you finish the course. See what happens to germs if you stop early.', karyotype: 'Chromosomes are the packages that hold DNA. People usually have 46. Count them here.', browser: 'A map of the DNA packages, with dots where some genes live.', whereexpressed: 'Every cell has the same DNA, but each part of the body uses different genes. See which gene works where.', region: 'Zoom into a small stretch of a chromosome and see which genes are there.' };
   const wrap = window.setupLabs;
   window.setupLabs = function () {
     wrap();
     const pickEl = $('lab-pick'), syl = $('lab-syl'); if (!pickEl || !syl) return;
-    const all = [...pickEl.options], bsel = h('select', { id: 'lab-band', 'aria-label': 'Age band' }, ...BAND.map((b, i) => new Option(b, i)));
-    bsel.value = store('gl-band') != null ? store('gl-band') : 5;
     const hint = h('p', { class: 'note', id: 'lab-plain', 'aria-live': 'polite' });
-    const apply = () => { const b = +bsel.value; store('gl-band', b); all.forEach(op => { const need = MINB[op.value] != null ? MINB[op.value] : 3; op.hidden = op.disabled = need > b; });
-      if (pickEl.selectedOptions[0] && pickEl.selectedOptions[0].hidden) { const f = all.find(op => !op.hidden); if (f) { pickEl.value = f.value; pickEl.onchange(); } }
-      hint.textContent = b <= 1 && PLAIN[pickEl.value] ? 'In plain words: ' + PLAIN[pickEl.value] : ''; };
-    bsel.onchange = apply; const oc = pickEl.onchange; pickEl.onchange = function () { oc.call(this); apply(); };
+    const apply = () => { const c = window.GSS_COURSE && GSS_COURSE.get(); hint.textContent = c && +c.g >= 4 && +c.g <= 6 && PLAIN[pickEl.value] ? 'In plain words: ' + PLAIN[pickEl.value] : ''; };
+    const oc = pickEl.onchange; pickEl.onchange = function () { oc.call(this); apply(); }; if (window.GSS_COURSE) GSS_COURSE.on(apply);
     const say = button('Read this lab aloud', () => { if (!window.speechSynthesis) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance($('lab-body').innerText.slice(0, 6000)); u.lang = (document.documentElement.lang || 'en'); stop.hidden = false; u.onend = u.onerror = () => { stop.hidden = true; }; speechSynthesis.speak(u); }), stop = button('Stop reading', () => { if (window.speechSynthesis) speechSynthesis.cancel(); stop.hidden = true; }); stop.hidden = true;
     if (!window.speechSynthesis) { say.disabled = stop.disabled = true; say.title = 'This device has no speech voices.'; }
-    syl.parentNode.parentNode.insertBefore(h('div', { class: 'row' }, h('label', {}, 'Level ', bsel), ' ', say, ' ', stop, hint), syl.parentNode); apply();
+    syl.parentNode.parentNode.insertBefore(h('div', { class: 'row' }, say, ' ', stop, hint), syl.parentNode); apply();
   };
 })();

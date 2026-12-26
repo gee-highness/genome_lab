@@ -31,8 +31,7 @@ This is one reviewer's judgement, at heading level. A subject teacher should che
 | Quiz questions in lessons | 78 | 42 |
 | Exam-style questions with marking guides | 25 | 8 |
 | Questions under the labs | 74 | 72 |
-| Choose your syllabus | Lessons only | Eswatini or CAPS, wording only |
-| Choose your grade or age | Age level on labs | None |
+| Choose your syllabus and grade | CAPS, IEB, EGCSE | CAPS, IEB, EGCSE |
 
 ## Coverage: biology
 
@@ -78,6 +77,8 @@ In EGCSE Biology, half the teaching time is Section II (how the body and plants 
 | Learner who is not strong in English | Fair | English only, by decision. A picture glossary in simple English would help |
 
 ### Faults found on the way
+
+Faults 1 to 4 are fixed: syllabus and grade replaced the age levels, and the site wording is corrected.
 
 1. **Age level starts at "Researcher"**, so a new young learner sees every lab, with no hint to change it.
 2. **"12 to 15" shows only 13 of 37 labs.** It hides enzymes, meiosis and natural selection, which learners of 14 and 15 study.
