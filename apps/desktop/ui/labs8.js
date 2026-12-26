@@ -5,6 +5,11 @@
   const lab = (id, title, syl, build) => L.push({ id, title, syl, build });
   const f = (v, d) => (+v.toFixed(d)).toLocaleString('en');
   const list = (items, tag) => h(tag || 'ul', {}, items.map(t => h('li', { text: t })));
+  // the question stays on screen, the right choice is marked, then Next
+  const answer = (o, question, choices, right, why, next) => { const msg = h('p', { role: 'status' }), row = h('div', { class: 'row' });
+    for (const c of choices) row.append(h('button', { class: 'opt', text: c, onclick: e => { if (row.dataset.done) return; row.dataset.done = '1'; const good = c === right; e.currentTarget.classList.add(good ? 'ok' : 'bad'); [...row.children].find(x => x.textContent === right).classList.add('ok'); msg.textContent = (good ? 'Yes. ' : 'Not quite: it is “' + right + '”. ') + why; const b = button('Next', () => next(good)); o.append(b); b.focus(); } }));
+    o.replaceChildren(h('p', {}, h('b', { text: question })), row, msg); };
+  window.GL_ANSWER = answer;
   const pick = (id, label, opts) => field(id, label, 'select', opts[0][0], { options: opts });
 
   lab('cellbasics', 'Cells and living things', 'EGCSE 1 and 2; IGCSE 1 and 2; CAPS Gr 10', body => {
@@ -44,7 +49,7 @@
       h('div', { class: 'row' }, field('ki-w', 'Water taken in today (litres)', 'number', 2.5, { min: 0, max: 8, step: 0.1 }), field('ki-s', 'Water lost as sweat (litres)', 'number', 0.5, { min: 0, max: 6, step: 0.1 })));
     const o = out(), run = () => { const w = num('ki-w'), s = num('ki-s'), u = w - s - 0.7, urine = Math.max(0.5, u);
       o.replaceChildren(h('p', { text: 'About ' + f(urine, 1) + ' litres of urine. ' + (u < 0.5 ? 'Water is short: the kidneys save all they can, urine is small in amount and dark, and you should feel thirsty.' : urine > 2 ? 'Plenty of water: urine is pale and dilute.' : 'Water is roughly in balance.') })); };
-    body.append(button('Work out the urine', run), o, note('A teaching model: about 0.7 litres is lost in breath, skin and faeces. Not health advice.'),
+    body.append(button('Check the urine', run), o, note('A teaching model: about 0.7 litres is lost in breath, skin and faeces. Not health advice.'),
       h('h4', { text: 'Inside a kidney tubule' }), table(['Substance', 'Filtered out of blood?', 'Taken back?'], [['Glucose', 'yes', 'all of it in a healthy person'], ['Water', 'yes', 'most of it'], ['Salts', 'yes', 'as much as needed'], ['Urea', 'yes', 'little, most leaves in urine'], ['Proteins and blood cells', 'no, too large', 'not needed']]),
       h('p', { text: 'If kidneys fail, dialysis cleans the blood through a partially permeable membrane, or a donated kidney can be transplanted.' })); run();
   });
@@ -75,7 +80,7 @@
     const run = () => { const s = val('tp-s'), c = val('tp-c'), hr = num('tp-h'), dir = s === 'r' ? 1 : s === 'l' ? -1 : 0, a = c === 'on' ? dir * 60 * (1 - Math.exp(-hr / 18)) : 0;
       const x = prep(cv), len = c === 'off' ? 90 : 90 + hr * (s === 'n' ? 1.1 : 0.7), end = a * Math.PI / 180; let px = 160, py = 210; x.fillStyle = '#8a6d3b'; x.fillRect(110, 208, 100, 12); x.strokeStyle = s === 'n' ? '#c9c34a' : C.green; x.lineWidth = 8; x.beginPath(); x.moveTo(px, py); for (let i = 1; i <= 20; i++) { px += Math.sin(end * i / 20) * len / 20; py -= Math.cos(end * i / 20) * len / 20; x.lineTo(px, py); } x.stroke();
       o.textContent = c === 'off' ? 'No tip, no auxin: the shoot barely grows or bends.' : c === 'cap' ? 'The covered tip cannot detect light, so the shoot grows straight.' : s === 'n' ? 'In the dark it grows tall, thin and yellow, searching for light.' : dir ? 'The shoot has bent ' + f(Math.abs(a), 0) + '° towards the light: positive phototropism.' : 'Light from above: auxin is even, so it grows straight.'; };
-    body.append(button('Grow the shoot', run), o, cv, h('p', { text: 'Roots grow downwards with gravity (positive gravitropism); shoots grow upwards. Gardeners use plant hormones to help cuttings root and to kill weeds.' }));
+    body.append(button('Test the shoot', run), o, cv, note('A teaching model: real shoots bend by different amounts.'), h('p', { text: 'Roots grow downwards with gravity (positive gravitropism); shoots grow upwards. Gardeners use plant hormones to help cuttings root and to kill weeds.' }));
     for (const id of ['tp-s', 'tp-c']) body.querySelector('#' + id).onchange = run; run();
   });
 
@@ -90,7 +95,7 @@
     body.append(button('Show this day', run), o, cv, note('Simplified shapes. Do not use this to prevent or plan a pregnancy.'),
       h('h4', { text: 'From egg to baby' }), list(['Fertilisation in the oviduct', 'The embryo implants in the uterus lining', 'The placenta passes oxygen and food in, and waste out', 'Birth after about 9 months'], 'ol'),
       h('h4', { text: 'Birth control' }), table(['Method', 'Protects against STIs?'], [['Abstinence', 'yes'], ['Condom', 'yes, it lowers the risk'], ['Pill, injection, implant', 'no'], ['IUD (coil)', 'no'], ['Sterilisation', 'no']]),
-      h('h4', { text: 'HIV and other STIs' }), list(['HIV passes through unprotected sex, infected blood, and from mother to baby. Not through hugging, sharing cups or insect bites.', 'It attacks white blood cells. Without treatment this can lead to AIDS.', 'Antiretroviral treatment lets people live long lives and greatly lowers passing it on.', 'Testing, condoms and early treatment protect you and others. A clinic can help in private.'])); run();
+      h('h4', { text: 'HIV and other STIs' }), list(['HIV passes through unprotected sex, infected blood, and from mother to baby (also in breast milk). Not through hugging, sharing cups or insect bites.', 'It attacks white blood cells. Without treatment this can lead to AIDS.', 'Antiretroviral treatment lets people live long lives and greatly lowers passing it on.', 'Testing, condoms and early treatment protect you and others. A clinic can help in private.'])); run();
   });
 
   lab('foodweb', 'Food chains, energy and nutrient cycles', 'EGCSE 16; IGCSE 19; CAPS Gr 10', body => {
@@ -111,7 +116,7 @@
     const run = () => { const v = num('po-f'), xs = Array.from({ length: 101 }, (_, i) => i / 10);
       lineChart(cv, [{ name: 'oxygen (mg per litre)', color: C.blue, xs, ys: xs.map(oxy), width: 2 }, { name: 'algae (0 to 10)', color: C.green, xs, ys: xs.map(x => algae(x) / 10), width: 2 }, { name: 'your pond', color: '#999', xs: [v, v], ys: [0, 10], dash: [4, 4] }], { ymin: 0, ymax: 10, xmax: 10, xlabel: 'fertiliser' });
       o.textContent = 'Oxygen is about ' + f(oxy(v), 1) + ' mg per litre. ' + (oxy(v) < 4 ? 'Most fish cannot live here.' : 'Fish can live here.'); };
-    body.append(button('Test the pond', run), o, cv, h('h4', { text: 'Count with quadrats' }), h('div', { class: 'row' }, field('po-n', 'Plants counted in all quadrats', 'number', 36, { min: 0, max: 10000, step: 1 }), field('po-q', 'Number of 1 m² quadrats', 'number', 12, { min: 1, max: 100, step: 1 }), field('po-a', 'Field area (m²)', 'number', 500, { min: 1, max: 100000, step: 1 })));
+    body.append(button('Test the pond', run), o, cv, note('A teaching model: real ponds also depend on depth, flow and weather.'), h('h4', { text: 'Count with quadrats' }), h('div', { class: 'row' }, field('po-n', 'Plants counted in all quadrats', 'number', 36, { min: 0, max: 10000, step: 1 }), field('po-q', 'Number of 1 m² quadrats', 'number', 12, { min: 1, max: 100, step: 1 }), field('po-a', 'Field area (m²)', 'number', 500, { min: 1, max: 100000, step: 1 })));
     const s = out(), est = () => { s.textContent = 'Estimate: ' + f(num('po-n') / num('po-q') * num('po-a'), 0) + ' plants in the field. Place quadrats at random so the sample is fair.'; };
     body.append(button('Estimate the number', est), s, h('h4', { text: 'Other harm, and what helps' }), list(['Carbon dioxide and methane add to global warming.', 'Sulfur dioxide causes acid rain.', 'Deforestation loses habitats and soil; plastic waste harms wildlife.', 'Helping: protected areas, replanting, seed banks, breeding programmes, recycling and fishing limits.'])); run(); est();
   });

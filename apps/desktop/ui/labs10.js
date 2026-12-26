@@ -11,7 +11,7 @@
     const o = out(); let i = 0, right = 0;
     const show = () => { if (i === items.length) { o.replaceChildren(p('You sorted ' + right + ' of ' + items.length + ' correctly.'), button('Play again', () => { i = right = 0; show(); })); return; }
       const [name, g, why] = items[i];
-      o.replaceChildren(h('p', {}, h('b', { text: (i + 1) + ' of ' + items.length + ': ' + name })), h('div', { class: 'row' }, ...groups.map(x => button(x, () => { if (x === g) right++; i++; o.replaceChildren(p((x === g ? 'Yes. ' : 'Not quite: it is “' + g + '”. ') + why), button('Next', show)); })))); };
+      GL_ANSWER(o, (i + 1) + ' of ' + items.length + ': ' + name, groups, g, why, good => { if (good) right++; i++; show(); }); };
     body.append(o); show();
   }
 
@@ -48,7 +48,7 @@
     body.append(p('A life cycle goes round: the adult makes the start of the next one.'), field('lc-a', 'Living thing', 'select', 'Butterfly', { options: Object.keys(S).map(k => [k, k]) }));
     const o = out(), s = body.querySelector('#lc-a'); let i = 0;
     const show = () => { const c = S[s.value]; o.replaceChildren(p('Stage ' + (i + 1) + ' of 4: ' + c[i] + (i === 3 ? '. Then it starts again at ' + c[0] + '.' : '.'))); };
-    s.onchange = () => { i = 0; show(); }; body.append(o, button('Next stage', () => { i = (i + 1) % 4; show(); })); show();
+    s.onchange = () => { i = 0; show(); }; body.append(o, button('Show the next stage', () => { i = (i + 1) % 4; show(); })); show();
   });
 
   lab('foodprocess', 'Keeping and processing food', 'CAPS Gr 6', body => {

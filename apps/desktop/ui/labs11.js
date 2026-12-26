@@ -18,7 +18,7 @@
     body.append(head('Five mass extinctions'), list(['445 million years ago (end Ordovician)', 'about 372 (late Devonian)', '252 (end Permian, the largest)', '201 (end Triassic)', '66 (end Cretaceous)']),
       head('Dating with carbon-14'), field('lh-c', 'Percent of carbon-14 left', 'number', 25, { min: 0.2, max: 100, step: 0.1 }));
     const o = out(), run = () => { const c = num('lh-c'); o.textContent = 'Age about ' + f(5730 * Math.log(100 / c) / Math.LN2, 0) + ' years (half-life 5730 years). Carbon-14 only works up to about 50 000 years; older rocks need other elements.'; };
-    body.append(button('Work out the age', run), o, head('Evidence'), list(['Fossils in layers: deeper layers are usually older', 'Mesosaurus fossils in both Africa and South America: the land was once joined', 'Living “old” forms such as the coelacanth'])); run();
+    body.append(button('Check the age', run), o, head('Evidence'), list(['Fossils in layers: deeper layers are usually older', 'Mesosaurus fossils in both Africa and South America: the land was once joined', 'Living “old” forms such as the coelacanth'])); run();
   });
 
   lab('gasexchange', 'Gas exchange in animals', 'CAPS Gr 11', body => {
@@ -38,7 +38,7 @@
     const o = out(); let i = 0, right = 0;
     const show = () => { if (i === items.length) { o.replaceChildren(p('You got ' + right + ' of ' + items.length + '.'), button('Play again', () => { i = right = 0; show(); })); return; }
       const [q, opts, why] = items[i];
-      o.replaceChildren(h('p', {}, h('b', { text: (i + 1) + ' of ' + items.length + ': ' + q })), h('div', { class: 'row' }, ...opts.map((x, n) => ({ x, n, k: Math.random() })).sort((a, b) => a.k - b.k).map(({ x, n }) => button(x, () => { if (!n) right++; i++; o.replaceChildren(p((n ? 'Not quite: it is “' + opts[0] + '”. ' : 'Yes. ') + why), button('Next', show)); })))); };
+      GL_ANSWER(o, (i + 1) + ' of ' + items.length + ': ' + q, opts.map(x => [x, Math.random()]).sort((a, b) => a[1] - b[1]).map(x => x[0]), opts[0], why, good => { if (good) right++; i++; show(); }); };
     body.append(o); show();
   }
 
@@ -57,7 +57,7 @@
   lab('plantfood', 'How plants make food', 'CAPS Gr 6', body => {
     body.append(p('Leaves use light, water and a gas from the air (carbon dioxide) to make sugar. They give out oxygen. This is photosynthesis.'), h('div', { class: 'row' }, ...[['pf-l', 'Sunlight'], ['pf-w', 'Water'], ['pf-c', 'Carbon dioxide']].map(([i, t]) => field(i, t, 'check', true))));
     const o = out(), run = () => { const no = [['pf-l', 'sunlight'], ['pf-w', 'water'], ['pf-c', 'carbon dioxide']].filter(x => !val(x[0])).map(x => x[1]); o.textContent = no.length ? 'No food is made: the leaf is missing ' + no.join(' and ') + '.' : 'The leaf makes sugar and gives out oxygen. Extra sugar is stored as starch.'; };
-    body.append(button('Make food', run), o, head('Where the food goes'), list(['Roots: carrot, sweet potato', 'Stems: sugar cane', 'Seeds: maize, beans', 'Fruit: orange, banana'])); run();
+    body.append(button('Test the leaf', run), o, head('Where the food goes'), list(['Roots: carrot, sweet potato', 'Stems: sugar cane', 'Seeds: maize, beans', 'Fruit: orange, banana'])); run();
   });
 
   lab('healthyfood', 'Food groups and my plate', 'CAPS Gr 6', body => {

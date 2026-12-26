@@ -37,6 +37,7 @@ Plan and topic-by-topic list: `docs/COVERAGE_PLAN.md`. Update this section whene
 - [ ] A biology and a geography teacher check the topic ratings [owner]
 
 ### Waiting on the owner
+- [ ] Confirm the report address `gssolutions@gmail.com` is ours
 - [ ] Say yes to merging the working branch into main
 - [ ] Sync the `gsolutionssquared/gss-lms` fork so the live site updates
 - [ ] Publish Geography Lab installers (tag `geo-v0.0.2`), then re-tag `v0.0.2`

@@ -72,6 +72,8 @@ Flat. Only menus have a shadow. Space and thin rules separate sections.
 - **Errors.** Say what is wrong and what to do about it. Never show raw engine text.
 - **Landing pages** (`land.css`). Open with a working piece of the lab.
 
+- **Report a mistake** (`report.js`). Every learning page ends with it. It writes an email; it never sends by itself.
+
 ## Do's and Don'ts
 
 - Do try a new lab at 320px, in dark mode, with every field blank, before calling it done.

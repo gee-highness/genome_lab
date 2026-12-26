@@ -12,7 +12,7 @@
       o.replaceChildren(h('p', { text: 'Actual size = ' + f(i, 1) + ' mm ÷ ' + f(m, 0) + ' = ' + f(a, 6) + ' mm = ' + f(a * 1000, 3) + ' µm.' })); };
     const q = out(); let ask;
     const next = () => { const um = [7, 10, 20, 50, 80, 100][Math.random() * 6 | 0], m = [100, 200, 400, 1000][Math.random() * 4 | 0]; ask = um * m / 1000; q.replaceChildren(h('p', { text: 'A cell is ' + um + ' µm across. How wide, in mm, is its drawing at ' + m + ' times magnification?' })); };
-    body.append(button('Work it out', run), o, h('h4', { text: 'Now you try' }), q, h('div', { class: 'row' }, field('mg-a', 'Your answer (mm)', 'number', '', { min: 0, max: 1000, step: 0.1 })));
+    body.append(button('Check the size', run), o, h('h4', { text: 'Now you try' }), q, h('div', { class: 'row' }, field('mg-a', 'Your answer (mm)', 'number', '', { min: 0, max: 1000, step: 0.1 })));
     const r = out();
     body.append(button('Check my answer', () => { const t = $('mg-a').value; r.textContent = t === '' ? 'Type a number first.' : Math.abs(+t - ask) < 0.051 ? 'Right: image size = actual size × magnification.' : 'Not yet. Multiply the actual size by the magnification, then divide micrometres by 1000.'; }), button('New question', () => { next(); r.textContent = ''; $('mg-a').value = ''; }), r);
     run(); next();
@@ -72,7 +72,7 @@
       o.replaceChildren(h('p', { text: 'Energy ' + f(sum[0] * 4.184, 0) + ' kJ (' + f(sum[0], 0) + ' kcal). Protein ' + f(sum[1], 0) + ' g, fat ' + f(sum[2], 0) + ' g, carbohydrate ' + f(sum[3], 0) + ' g.' }), h('p', { text: num('di-orange') < 50 && num('di-spinach') < 50 ? 'Very little fruit or greens: watch vitamin C, iron and fibre.' : 'Fruit or greens are there for vitamins, minerals and fibre.' })); };
     body.append(button('Check this day', run), o, note('Rounded typical values, for learning only. It is not advice about your own diet.'),
       h('h4', { text: 'Where food is broken down' }), h('ol', {}, ['Mouth: teeth break food up; amylase starts on starch.', 'Stomach: acid kills germs; protease starts on protein.', 'Small intestine: bile spreads fat into droplets; amylase, protease and lipase finish the job; villi absorb the products.', 'Large intestine: water is absorbed. What is left leaves the body.'].map(x => h('li', { text: x }))),
-      h('h4', { text: 'Food tests' }), h('ul', {}, ['Starch: iodine solution turns blue-black.', 'Reducing sugar: heat with Benedict’s solution, green to brick red.', 'Protein: biuret test turns purple.', 'Fat: ethanol then water gives a cloudy white layer.'].map(x => h('li', { text: x })))); run();
+      h('h4', { text: 'Food tests' }), h('ul', {}, ['Starch: iodine solution turns blue-black.', 'Reducing sugar: heat with Benedict’s solution; blue turns green, orange or brick red.', 'Protein: biuret test turns purple.', 'Fat: ethanol then water gives a cloudy white layer.'].map(x => h('li', { text: x })))); run();
   });
 
   lab('respiration', 'Respiration and breathing: the oxygen debt', 'EGCSE 9.0; IGCSE 11 and 12; CAPS Gr 9', body => {

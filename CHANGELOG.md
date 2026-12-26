@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- “Report a mistake” on every learning page writes an email to the makers.
+- Quizzes keep the question and mark the right answer; experiment buttons are highlighted in every new lab.
 - New EGCSE labs: magnification, diffusion and osmosis, photosynthesis, each with a lesson and questions (40 labs).
 - New EGCSE labs: transpiration, diet and digestion, respiration (43 labs).
 - New labs: cells, classification, heart, kidneys, coordination, plant responses, reproduction, food chains, pollution (52 labs). Every EGCSE biology topic now has a lab.

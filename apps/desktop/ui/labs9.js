@@ -27,14 +27,14 @@
       const four = (pts, both) => [[40, C.blue], [40, C.red], [24, C.blue], [24, C.red]].forEach(([len, col], i) => chr(pts[i][0], pts[i][1], len, col, both));
       if (k === 'Telophase') { blob(90, 100, 70); blob(230, 100, 70); four([[75, 80], [105, 85], [80, 130], [105, 125]]); four([[215, 80], [245, 85], [220, 130], [245, 125]]); return; }
       blob(160, 100, 90);
-      if (k === 'Interphase') { blob(160, 100, 45); x.strokeStyle = C.purple; x.beginPath(); for (let i = 0; i < 40; i++) x.lineTo(160 + 34 * Math.sin(i * 2.3), 100 + 34 * Math.cos(i * 1.7)); x.stroke(); }
+      if (k === 'Interphase') { blob(160, 100, 45); x.strokeStyle = C.purple; x.lineWidth = 2; for (const [a, b, c] of [[-28, -12, 14], [-22, 14, -16], [-6, -26, 12], [2, 20, -14]]) { x.beginPath(); x.moveTo(160 + a, 100 + b); x.bezierCurveTo(160 + a + 10, 100 + b + c, 160 + a + 20, 100 + b - c, 160 + a + 30, 100 + b); x.stroke(); } }
       else if (k === 'Prophase') four([[130, 80], [190, 75], [135, 135], [185, 130]], true);
       else if (k === 'Metaphase') four([[115, 100], [150, 100], [180, 100], [210, 100]], true);
       else { four([[105, 70], [140, 65], [175, 68], [210, 70]]); four([[105, 135], [140, 140], [175, 137], [210, 135]]); } };
     chooser(body, 'mi-s', 'Stage', S, (t, k) => { draw(k); return p(t); }); body.querySelector('#mi-s').parentNode.after(cv);
     body.append(head('Mitotic index'), h('div', { class: 'row' }, field('mi-d', 'Cells seen dividing', 'number', 12, { min: 0, max: 10000, step: 1 }), field('mi-n', 'All cells counted', 'number', 100, { min: 1, max: 10000, step: 1 })));
     const o = out(), run = () => { const d = num('mi-d'), n = num('mi-n'); o.textContent = d > n ? 'Dividing cells cannot be more than all the cells counted.' : 'Mitotic index: ' + f(d / n * 100, 1) + ' %. A high value means fast growth, as at a root tip or in a tumour.'; };
-    body.append(button('Work out the index', run), o); run();
+    body.append(button('Check the index', run), o); run();
   });
 
   lab('tissues', 'Tissues of plants and animals, and the leaf', 'CAPS Gr 10', body => {
@@ -49,7 +49,7 @@
     body.append(p('Muscles can only pull, so they work in pairs. To bend the elbow the biceps contracts and the triceps relaxes. The biceps pulls very close to the joint.'),
       h('div', { class: 'row' }, field('sk-m', 'Mass in your hand (kg)', 'number', 5, { min: 0, max: 100, step: 0.5 }), field('sk-l', 'Elbow to hand (cm)', 'number', 35, { min: 15, max: 60, step: 1 }), field('sk-d', 'Elbow to biceps (cm)', 'number', 4, { min: 2, max: 10, step: 0.5 })));
     const o = out(), run = () => { const m = num('sk-m'), l = num('sk-l'), d = num('sk-d'), w = m * 9.8; o.textContent = 'The load weighs ' + f(w, 0) + ' N. The biceps must pull with about ' + f(w * l / d, 0) + ' N, ' + f(l / d, 1) + ' times as much. In return, the hand moves far and fast.'; };
-    body.append(button('Work out the pull', run), o, note('Forearm held level; the arm’s own weight is left out.'), head('Parts'), table(['Part', 'Job'], [['Axial skeleton', 'skull, spine, ribs: protect'], ['Appendicular skeleton', 'limbs and girdles: move'], ['Ligament', 'joins bone to bone'], ['Tendon', 'joins muscle to bone'], ['Cartilage', 'cushions the ends of bones'], ['Synovial fluid', 'lubricates a joint']]),
+    body.append(button('Test the pull', run), o, note('Forearm held level; the arm’s own weight is left out.'), head('Parts'), table(['Part', 'Job'], [['Axial skeleton', 'skull, spine, ribs: protect'], ['Appendicular skeleton', 'limbs and girdles: move'], ['Ligament', 'joins bone to bone'], ['Tendon', 'joins muscle to bone'], ['Cartilage', 'cushions the ends of bones'], ['Synovial fluid', 'lubricates a joint']]),
       p('Animals support themselves with water pressure (worms), an outer skeleton (insects) or an inner skeleton (vertebrates).')); run();
   });
 
@@ -96,7 +96,7 @@
       v => table(['Fertilisation', 'Development', 'Parental care'], [v]));
     body.append(p('The amniotic egg, with its shell and membranes, freed reptiles and birds from laying in water. Precocial young can move and feed soon after birth; altricial young are helpless.'), head('Two strategies'), h('div', { class: 'row' }, field('vr-n', 'Young produced', 'number', 2000, { min: 1, max: 1000000, step: 1 }), field('vr-s', 'Percent that become adults', 'number', 0.5, { min: 0, max: 100, step: 0.1 })));
     const o = out(), run = () => { o.textContent = 'About ' + f(num('vr-n') * num('vr-s') / 100, 1) + ' reach adulthood.'; };
-    body.append(button('Count the survivors', run), o); run();
+    body.append(button('Compare the survivors', run), o); run();
   });
 
   lab('humanevo', 'Human evolution', 'CAPS Gr 12', body => {
@@ -110,7 +110,7 @@
   lab('senses', 'Senses, brain and hormone glands', 'CAPS Gr 12', body => {
     body.append(p('See how the eye adjusts.'), h('div', { class: 'row' }, field('se-d', 'Distance to the object (metres)', 'number', 0.3, { min: 0.1, max: 100, step: 0.1 }), field('se-l', 'Brightness (0 dark to 10 glare)', 'number', 8, { min: 0, max: 10, step: 1 })));
     const o = out(), run = () => { const near = num('se-d') < 6, br = num('se-l'); o.textContent = (near ? 'Near object: ciliary muscles contract, suspensory ligaments slacken, the lens becomes rounder. ' : 'Distant object: ciliary muscles relax, ligaments pull tight, the lens is flatter. ') + (br > 6 ? 'Bright light: the pupil narrows.' : br < 4 ? 'Dim light: the pupil widens.' : 'The pupil is in between.'); };
-    body.append(button('Look', run), o, head('Hearing'), list(['Ear canal → eardrum vibrates', 'Three small bones pass it on', 'Cochlea hair cells make impulses', 'Auditory nerve → brain'], 'ol'),
+    body.append(button('Test the eye', run), o, head('Hearing'), list(['Ear canal → eardrum vibrates', 'Three small bones pass it on', 'Cochlea hair cells make impulses', 'Auditory nerve → brain'], 'ol'),
       head('Brain'), table(['Part', 'Job'], [['Cerebrum', 'thinking, memory, voluntary movement'], ['Cerebellum', 'balance and smooth movement'], ['Medulla oblongata', 'breathing and heart rate'], ['Hypothalamus', 'temperature and water balance']]),
       head('Glands'), table(['Gland', 'Hormone', 'Effect'], [['Pituitary', 'growth hormone, TSH, ADH (released)', 'growth, controls glands, saves water'], ['Thyroid', 'thyroxine', 'metabolic rate'], ['Adrenal', 'adrenaline, aldosterone', 'fight or flight, salt balance'], ['Pancreas', 'insulin, glucagon', 'blood glucose'], ['Ovaries and testes', 'oestrogen, progesterone, testosterone', 'sexual development']])); run();
   });
