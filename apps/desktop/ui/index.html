@@ -222,6 +222,7 @@ table.punnett td,table.punnett th{min-width:90px;text-align:center;padding:10px;
 <script src="labs5.js"></script>
 <script src="protein-tools.js"></script>
 <script src="labs6.js"></script>
+<script src="labs7.js"></script>
 <script src="family-core.js"></script>
 <script src="checkpoints.js"></script>
 <script src="activity.js"></script>
@@ -393,7 +394,7 @@ async function init() {
   if (window.setupLearn) setupLearn(); if (window.setupTeacher) setupTeacher(); if (window.setupDisplay) setupDisplay();
   window.KIT_CFG = { key: 'gl', strip: 'dna', nav: ['labs', 'lab', 'learn', 'family'], find: 'Try “cancer” or “family tree”', start: 'Each lab you try adds the partner of one more letter of the HBB gene.',
     needs: Object.assign({ genetree: 'Needs internet', proteinchange: 'Needs internet' }, window.GL_WEB ? { tree: 'Desktop app' } : {}),
-    topics: [['dna', 'DNA, genes and proteins', ['dna', 'zoom', 'lac', 'browser', 'region', 'smallgenomes', 'whereexpressed', 'proteinchange', 'align']], ['family', 'Families and inheritance', ['dihybrid', 'pedigree', 'cases', 'karyotype', 'variation']], ['cells', 'Cells, enzymes and lab methods', ['meiosis', 'cellmodel', 'enzyme', 'gel', 'biotech', 'planner']], ['evo', 'Evolution and populations', ['selection', 'drift', 'popscenarios', 'hw', 'breeding', 'timeline', 'conservation', 'tree', 'genetree', 'organisms']], ['health', 'Health and medicine', ['fix', 'course', 'pgx', 'medconcepts']], ['tools', 'Challenges and your own data', ['challenges', 'yourdna', 'packs']]] };
+    topics: [['dna', 'DNA, genes and proteins', ['dna', 'zoom', 'magnify', 'lac', 'browser', 'region', 'smallgenomes', 'whereexpressed', 'proteinchange', 'align']], ['family', 'Families and inheritance', ['dihybrid', 'pedigree', 'cases', 'karyotype', 'variation']], ['cells', 'Cells, enzymes and lab methods', ['osmosis', 'photosynthesis', 'meiosis', 'cellmodel', 'enzyme', 'gel', 'biotech', 'planner']], ['evo', 'Evolution and populations', ['selection', 'drift', 'popscenarios', 'hw', 'breeding', 'timeline', 'conservation', 'tree', 'genetree', 'organisms']], ['health', 'Health and medicine', ['fix', 'course', 'pgx', 'medconcepts']], ['tools', 'Challenges and your own data', ['challenges', 'yourdna', 'packs']]] };
   KIT.nav(); KIT.catalogue();
   if (window.setupTrials) setupTrials();
   $('go').onclick = mutate; $('runf').onclick = runFactor;

@@ -78,6 +78,8 @@ In EGCSE Biology, half the teaching time is Section II (how the body and plants 
 
 ### Faults found on the way
 
+Since the figures below: magnification, movement in and out of cells and photosynthesis labs were added.
+
 Faults 1 to 4 are fixed: syllabus and grade replaced the age levels, and the site wording is corrected.
 
 1. **Age level starts at "Researcher"**, so a new young learner sees every lab, with no hint to change it.
