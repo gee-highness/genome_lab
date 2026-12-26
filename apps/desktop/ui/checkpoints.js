@@ -52,7 +52,18 @@
     tropism: [['A shoot bends to light because auxin gathers on the', ['shaded side', 'lit side', 'roots only', 'leaves']], ['Roots growing downwards show', ['positive gravitropism', 'positive phototropism', 'transpiration', 'negative gravitropism']]],
     reproduction: [['Ovulation in a 28-day cycle is usually about day', ['14', '1', '5', '27']], ['Which method lowers the risk of HIV?', ['condom', 'the pill', 'implant', 'coil']]],
     foodweb: [['Energy enters most food chains through', ['producers', 'decomposers', 'top predators', 'soil']], ['Nitrates are taken into plants by the', ['roots', 'stomata', 'flowers', 'phloem']]],
-    pollution: [['In eutrophication, fish die mainly because of', ['low oxygen', 'too much light', 'cold water', 'too much oxygen']], ['Quadrats should be placed', ['at random', 'where plants are thickest', 'only in shade', 'on the path']]]
+    pollution: [['In eutrophication, fish die mainly because of', ['low oxygen', 'too much light', 'cold water', 'too much oxygen']], ['Quadrats should be placed', ['at random', 'where plants are thickest', 'only in shade', 'on the path']]],
+    chemlife: [['Proteins are built from…', ['amino acids', 'fatty acids', 'glucose', 'nucleotides']], ['Iodine turns blue-black with…', ['starch', 'protein', 'fat', 'water']]],
+    mitosis: [['Chromosomes line up in the middle at…', ['metaphase', 'prophase', 'anaphase', 'telophase']], ['A human body cell dividing by mitosis gives cells with how many chromosomes?', ['46', '23', '92', '2']]],
+    tissues: [['Which tissue is dead when working?', ['xylem', 'phloem', 'meristem', 'epithelium']], ['Where are most chloroplasts in a leaf?', ['palisade mesophyll', 'cuticle', 'upper epidermis', 'xylem']]],
+    skeleton: [['To bend your elbow the biceps…', ['contracts', 'relaxes', 'stretches', 'does nothing']], ['Which joins bone to bone?', ['ligament', 'tendon', 'cartilage', 'muscle']]],
+    immunity: [['Antibiotics work against…', ['bacteria', 'viruses', 'all germs', 'nothing']], ['Memory cells make the second response…', ['faster and larger', 'slower', 'the same', 'weaker']]],
+    plantrepro: [['Which group has no vascular tissue?', ['mosses', 'ferns', 'conifers', 'flowering plants']], ['After fertilisation the ovary becomes the…', ['fruit', 'anther', 'petal', 'stigma']]],
+    animals: [['Jellyfish have which symmetry?', ['radial', 'bilateral', 'none', 'spiral']], ['Which has a coelom?', ['earthworm', 'sponge', 'jellyfish', 'flatworm']]],
+    population: [['The most a habitat can support is the…', ['carrying capacity', 'birth rate', 'biome', 'niche']], ['Mark 20, catch 20, 5 marked. Estimate?', ['80', '100', '45', '400']]],
+    vertrepro: [['Laying shelled eggs is called…', ['oviparous', 'viviparous', 'ovoviviparous', 'precocial']], ['Which young can move about soon after hatching?', ['precocial', 'altricial', 'larval', 'none']]],
+    humanevo: [['Which came first?', ['walking upright', 'a very large brain', 'farming', 'writing']], ['Homo naledi was found in…', ['South Africa', 'Europe', 'Asia', 'America']]],
+    senses: [['For near vision the lens becomes…', ['rounder', 'flatter', 'darker', 'smaller']], ['Balance is controlled mainly by the…', ['cerebellum', 'cerebrum', 'medulla', 'pituitary']]]
   };
   root.GL_CHECKPOINTS = Q; if (typeof module !== 'undefined') module.exports = Q;
 })(typeof window !== 'undefined' ? window : globalThis);

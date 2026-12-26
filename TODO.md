@@ -19,7 +19,8 @@ Plan and topic-by-topic list: `docs/COVERAGE_PLAN.md`. Update this section whene
 - [ ] A lesson and 3 exam-style questions for every topic
 
 ### Stage 2: finish CAPS and IEB Grades 10 to 12
-- [ ] Biology: tissues, skeleton and muscles, micro-organisms and immunity, plant and animal diversity, population ecology, vertebrate reproduction, human evolution
+- [x] Biology: tissues, skeleton, immunity, plant and animal diversity, population ecology, vertebrate reproduction, human evolution, chemistry of life, mitosis, senses (63 labs)
+- [ ] Biology: gas exchange in other animals; a teacher check of every Grade 10 to 12 topic
 - [ ] Practice papers in the current exam format
 - [ ] Check the IEB assessment guidelines for anything beyond CAPS
 
